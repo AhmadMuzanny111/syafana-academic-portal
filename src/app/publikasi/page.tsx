@@ -94,13 +94,12 @@ export default function PublikasiPage() {
   return (
     <AppShell onActorChange={setActor}>
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="no-print bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="no-print bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-lg font-bold text-[#0F172A]">
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight">
               Publikasi, Distribusi 6 Unit & Arsip Kalender
             </h1>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-slate-500 mt-1">
               Pantau konfirmasi unit kerja, cetak dokumen resmi berkop Syafana, dan akses arsip
               tahun ajaran sebelumnya.
             </p>
@@ -108,7 +107,7 @@ export default function PublikasiPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="h-9 px-3.5 rounded-[6px] bg-[#1F567D] hover:bg-[#163E5B] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+            className="h-9 px-4 rounded-[8px] bg-[#0F5132] hover:bg-[#064E3B] text-white text-xs font-semibold inline-flex items-center gap-2 transition-colors shrink-0"
           >
             <Printer className="w-4 h-4" />
             <span>Cetak Dokumen Resmi (PDF)</span>
@@ -116,12 +115,12 @@ export default function PublikasiPage() {
         </div>
 
         {/* 6 Unit Distribution Table */}
-        <div className="no-print bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[#0F172A]">
+        <div className="no-print bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+          <div className="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
+            <h2 className="text-sm font-bold text-slate-900">
               Status Distribusi ke 6 Unit Terkait
             </h2>
-            <span className="text-[11px] text-[#64748B] tabular-nums">
+            <span className="text-xs text-slate-500 font-mono-code">
               {distributions.filter((d) => d.status === "DIKONFIRMASI").length} /{" "}
               {distributions.length} unit terkonfirmasi
             </span>
@@ -130,41 +129,41 @@ export default function PublikasiPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569]">
-                  <th className="py-2.5 px-4 font-semibold">Unit Kerja</th>
-                  <th className="py-2.5 px-4 font-semibold">PIC</th>
-                  <th className="py-2.5 px-4 font-semibold">Status</th>
-                  <th className="py-2.5 px-4 font-semibold">Catatan</th>
-                  {canManageDist && <th className="py-2.5 px-4 font-semibold text-right">Aksi</th>}
+                <tr className="bg-[#F6F7F5] border-b border-slate-200/80 text-slate-500 uppercase text-[11px] tracking-wider">
+                  <th className="py-3 px-6 font-semibold">Unit Kerja</th>
+                  <th className="py-3 px-6 font-semibold">PIC</th>
+                  <th className="py-3 px-6 font-semibold">Status</th>
+                  <th className="py-3 px-6 font-semibold">Catatan</th>
+                  {canManageDist && <th className="py-3 px-6 font-semibold text-right">Aksi</th>}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0]">
+              <tbody className="divide-y divide-slate-200/80">
                 {distributions.map((d) => (
-                  <tr key={d.id} className="hover:bg-[#F8FAFC]">
-                    <td className="py-2.5 px-4 font-medium text-[#0F172A]">{d.unitName}</td>
-                    <td className="py-2.5 px-4 text-[#475569]">{d.picName}</td>
-                    <td className="py-2.5 px-4">
+                  <tr key={d.id} className="hover:bg-slate-50/70">
+                    <td className="py-3 px-6 font-semibold text-slate-900">{d.unitName}</td>
+                    <td className="py-3 px-6 text-slate-600">{d.picName}</td>
+                    <td className="py-3 px-6">
                       <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[11px] font-semibold ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                           d.status === "DIKONFIRMASI"
-                            ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                            ? "bg-emerald-50 text-[#0F5132] border-emerald-200"
                             : d.status === "TERKIRIM"
-                            ? "bg-[#2B7BB9]/10 text-[#2B7BB9] border border-[#2B7BB9]/25"
-                            : "bg-[#F1F5F9] text-[#64748B]"
+                            ? "bg-indigo-50 text-indigo-800 border-indigo-200"
+                            : "bg-slate-100 text-slate-600 border-slate-200"
                         }`}
                       >
                         {d.status === "DIKONFIRMASI" && <CheckCircle2 className="w-3 h-3" />}
                         {d.status}
                       </span>
                     </td>
-                    <td className="py-2.5 px-4 text-[#64748B]">{d.notes ?? "-"}</td>
+                    <td className="py-3 px-6 text-slate-500">{d.notes ?? "-"}</td>
                     {canManageDist && (
-                      <td className="py-2.5 px-4 text-right space-x-1.5">
+                      <td className="py-3 px-6 text-right space-x-2">
                         {d.status === "MENUNGGU" && (
                           <button
                             type="button"
                             onClick={() => updateDistStatus(d.id, "TERKIRIM")}
-                            className="px-2.5 py-1 rounded-[4px] border border-[#CBD5E1] text-[11px] font-medium hover:bg-[#F1F5F9] inline-flex items-center gap-1"
+                            className="px-3 py-1 rounded-[6px] border border-slate-200 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 inline-flex items-center gap-1"
                           >
                             <Send className="w-3 h-3" />
                             <span>Kirim</span>
@@ -174,7 +173,7 @@ export default function PublikasiPage() {
                           <button
                             type="button"
                             onClick={() => updateDistStatus(d.id, "DIKONFIRMASI")}
-                            className="px-2.5 py-1 rounded-[4px] bg-[#1F567D] text-white text-[11px] font-medium hover:bg-[#163E5B]"
+                            className="px-3 py-1 rounded-[6px] bg-[#0F5132] text-white text-[11px] font-semibold hover:bg-[#064E3B]"
                           >
                             Konfirmasi
                           </button>
@@ -189,91 +188,89 @@ export default function PublikasiPage() {
         </div>
 
         {/* Printable Official Letterhead Document */}
-        <div className="print-only-area bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-8 space-y-6">
-          {/* Kop Surat Resmi Syafana */}
-          <div className="border-b-2 border-[#1F567D] pb-4 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-[6px] bg-[#1F567D] text-white flex items-center justify-center font-bold text-lg">
+        <div className="print-only-area bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-8 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-6">
+          <div className="border-b-2 border-[#0F5132] pb-4 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-[8px] bg-[#0F5132] text-white flex items-center justify-center font-bold text-lg">
                 SY
               </div>
               <div>
-                <h2 className="text-base font-bold text-[#1F567D] uppercase tracking-wide">
+                <h2 className="text-base font-bold text-[#0F5132] uppercase tracking-wide">
                   Syafana Islamic School — Secondary BSD
                 </h2>
-                <p className="text-xs text-[#475569]">
+                <p className="text-xs text-slate-600">
                   Jl. BSD Boulevard Utara, Tangerang Selatan • Terintegrasi Sistem SPARK
                 </p>
-                <p className="text-[11px] text-[#64748B]">
+                <p className="text-[11px] text-slate-500">
                   Kurikulum Nasional • Cambridge Assessment International • Ma&apos;had Al-Azhar
                 </p>
               </div>
             </div>
-            <div className="text-right text-xs tabular-nums">
-              <div className="font-bold text-[#0F172A]">
+            <div className="text-right text-xs font-mono-code">
+              <div className="font-bold text-slate-900">
                 {currentYear?.label ?? "TA 2026/2027"}
               </div>
-              <div className="text-[#64748B]">
-                Dokumen Versi {currentYear?.version ?? "v1.0"} •{" "}
+              <div className="text-slate-500">
+                Versi {currentYear?.version ?? "v1.0"} •{" "}
                 {currentYear ? CALENDAR_STATUS_LABELS[currentYear.status] : "DRAFT"}
               </div>
             </div>
           </div>
 
           <div className="text-center">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#0F172A]">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900">
               Lampiran Keputusan Kalender Akademik Terpadu {currentYear?.code ?? "2026/2027"}
             </h3>
           </div>
 
-          <table className="w-full text-left border-collapse text-xs border border-[#CBD5E1]">
+          <table className="w-full text-left border-collapse text-xs border border-slate-300">
             <thead>
-              <tr className="bg-[#F8FAFC] border-b border-[#CBD5E1]">
-                <th className="py-2 px-3 border-r border-[#CBD5E1]">Tanggal</th>
-                <th className="py-2 px-3 border-r border-[#CBD5E1]">Agenda Akademik</th>
-                <th className="py-2 px-3 border-r border-[#CBD5E1]">Kurikulum</th>
-                <th className="py-2 px-3 border-r border-[#CBD5E1]">Jenjang</th>
-                <th className="py-2 px-3">Kampus</th>
+              <tr className="bg-[#F6F7F5] border-b border-slate-300">
+                <th className="py-2.5 px-3 border-r border-slate-300">Tanggal</th>
+                <th className="py-2.5 px-3 border-r border-slate-300">Agenda Akademik</th>
+                <th className="py-2.5 px-3 border-r border-slate-300">Kurikulum</th>
+                <th className="py-2.5 px-3 border-r border-slate-300">Jenjang</th>
+                <th className="py-2.5 px-3">Kampus</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#CBD5E1]">
+            <tbody className="divide-y divide-slate-200">
               {events.map((ev) => (
                 <tr key={ev.id}>
-                  <td className="py-1.5 px-3 border-r border-[#CBD5E1] tabular-nums whitespace-nowrap">
+                  <td className="py-2 px-3 border-r border-slate-200 font-mono-code whitespace-nowrap">
                     {new Date(ev.startDate).toISOString().slice(0, 10)}
                   </td>
-                  <td className="py-1.5 px-3 border-r border-[#CBD5E1] font-medium">
+                  <td className="py-2 px-3 border-r border-slate-200 font-medium text-slate-900">
                     {ev.title}
                   </td>
-                  <td className="py-1.5 px-3 border-r border-[#CBD5E1]">
+                  <td className="py-2 px-3 border-r border-slate-200">
                     {CURRICULUM_META[ev.curriculum].shortLabel}
                   </td>
-                  <td className="py-1.5 px-3 border-r border-[#CBD5E1]">
+                  <td className="py-2 px-3 border-r border-slate-200">
                     {GRADE_LABELS[ev.grade]}
                   </td>
-                  <td className="py-1.5 px-3">{ev.campus}</td>
+                  <td className="py-2 px-3">{ev.campus}</td>
                 </tr>
               ))}
             </tbody>
           </table>
 
-          {/* Signature Columns */}
           <div className="pt-8 grid grid-cols-2 gap-8 text-xs text-center">
             <div className="space-y-16">
               <div>
-                <p className="text-[#475569]">Mengetahui,</p>
-                <p className="font-bold text-[#0F172A]">Principal Secondary BSD</p>
+                <p className="text-slate-600">Mengetahui,</p>
+                <p className="font-bold text-slate-900">Principal Secondary BSD</p>
               </div>
-              <div className="border-t border-[#0F172A] pt-1.5 max-w-[220px] mx-auto">
+              <div className="border-t border-slate-900 pt-1.5 max-w-[220px] mx-auto">
                 <p className="font-semibold">H. Ahmad Fauzi, M.Pd</p>
               </div>
             </div>
 
             <div className="space-y-16">
               <div>
-                <p className="text-[#475569]">Mengesahkan,</p>
-                <p className="font-bold text-[#0F172A]">Ketua Yayasan Syafana</p>
+                <p className="text-slate-600">Mengesahkan,</p>
+                <p className="font-bold text-slate-900">Ketua Yayasan Syafana</p>
               </div>
-              <div className="border-t border-[#0F172A] pt-1.5 max-w-[220px] mx-auto">
+              <div className="border-t border-slate-900 pt-1.5 max-w-[220px] mx-auto">
                 <p className="font-semibold">Dr. H. Nanang Firdaus, M.A</p>
               </div>
             </div>
@@ -281,26 +278,26 @@ export default function PublikasiPage() {
         </div>
 
         {/* Archives */}
-        <div className="no-print bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-4 space-y-3">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#0F172A]">
-            <Archive className="w-4 h-4 text-[#1F567D]" />
+        <div className="no-print bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
+          <div className="inline-flex items-center gap-2 text-sm font-bold text-slate-900">
+            <Archive className="w-4 h-4 text-[#0F5132]" />
             <span>Arsip Tahun Ajaran Sebelumnya</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {archives.map((arc) => (
               <div
                 key={arc.id}
-                className="p-3.5 rounded-[6px] border border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between"
+                className="p-4 rounded-[8px] border border-slate-200/80 bg-[#F6F7F5] flex items-center justify-between"
               >
                 <div>
-                  <p className="text-xs font-bold text-[#0F172A] tabular-nums">
+                  <p className="text-xs font-bold text-slate-900 font-mono-code">
                     {arc.label} ({arc.version})
                   </p>
-                  <p className="text-[11px] text-[#64748B]">
+                  <p className="text-[11px] text-slate-500 mt-0.5">
                     {arc._count.events} agenda • {arc.approvedBy ?? "Disahkan Yayasan"}
                   </p>
                 </div>
-                <span className="px-2 py-0.5 rounded-[4px] bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-semibold">
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#0F5132] border border-emerald-200 text-[11px] font-semibold">
                   {CALENDAR_STATUS_LABELS[arc.status]}
                 </span>
               </div>

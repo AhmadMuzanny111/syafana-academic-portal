@@ -115,7 +115,7 @@ export default function ApprovalPage() {
     if (status === "DRAFT" || status === "REJECTED") return 0;
     if (status === "REVIEW_GURU") return 1;
     if (status === "PENGAJUAN_VP") return 2;
-    if (status === "APPROVED") return 4; // Both step 4 & 5 completed/active
+    if (status === "APPROVED") return 4;
     return 0;
   }
 
@@ -123,20 +123,19 @@ export default function ApprovalPage() {
 
   return (
     <AppShell onActorChange={setActor}>
-      <div className="max-w-7xl mx-auto space-y-5">
-        {/* Header */}
-        <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div className="max-w-7xl mx-auto space-y-6">
+        <div className="bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 className="text-lg font-bold text-[#0F172A]">
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight">
               Pengesahan Yayasan & Immutable Audit Trail
             </h1>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-slate-500 mt-1">
               Alur pengesahan 5 tahap dengan penguncian dokumen (HTTP 423 Locked) dan log audit
               append-only.
             </p>
           </div>
           {academicYear && (
-            <span className="px-3 py-1.5 rounded-[6px] bg-[#1F567D]/10 text-[#1F567D] text-xs font-bold tabular-nums">
+            <span className="px-3.5 py-1.5 rounded-full bg-emerald-50 text-[#0F5132] border border-emerald-200/90 text-xs font-bold font-mono-code shrink-0">
               {academicYear.code} • {academicYear.version} •{" "}
               {CALENDAR_STATUS_LABELS[academicYear.status]}
             </span>
@@ -144,7 +143,7 @@ export default function ApprovalPage() {
         </div>
 
         {/* 5-Stage Stepper */}
-        <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-5">
+        <div className="bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
             {STEPPER_STAGES.map((stage, idx) => {
               const done = idx < activeIdx || academicYear?.status === "APPROVED";
@@ -152,20 +151,20 @@ export default function ApprovalPage() {
               return (
                 <div
                   key={stage.key}
-                  className={`p-3 rounded-[6px] border text-xs ${
+                  className={`p-3.5 rounded-[8px] border text-xs transition-colors ${
                     done
-                      ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+                      ? "bg-emerald-50/90 border-emerald-200 text-[#064E3B]"
                       : current
-                      ? "bg-[#1F567D]/10 border-[#1F567D] text-[#1F567D] font-semibold"
-                      : "bg-[#F8FAFC] border-[#E2E8F0] text-[#64748B]"
+                      ? "bg-amber-50/70 border-[#D97706] text-[#B45309] font-semibold"
+                      : "bg-[#F6F7F5] border-slate-200/80 text-slate-500"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-semibold">{stage.label}</span>
-                    {done && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />}
+                    <span className="font-bold">{stage.label}</span>
+                    {done && <CheckCircle2 className="w-4 h-4 text-[#0F5132]" />}
                   </div>
-                  <p className="text-[11px] opacity-80">
-                    {done ? "Selesai" : current ? "Tahap Aktif" : "Menunggu"}
+                  <p className="text-[11px] opacity-85">
+                    {done ? "Terverifikasi" : current ? "Tahap Aktif" : "Menunggu"}
                   </p>
                 </div>
               );
@@ -173,7 +172,7 @@ export default function ApprovalPage() {
           </div>
 
           {academicYear?.rejectionNote && (
-            <div className="mt-4 p-3 rounded-[6px] bg-[#FF642F]/10 border border-[#FF642F]/35 text-xs text-[#9A3412] flex items-start gap-2">
+            <div className="p-3.5 rounded-[8px] bg-rose-50 border border-rose-200 text-xs text-rose-800 flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <div>
                 <strong>Catatan Revisi Penolakan:</strong> {academicYear.rejectionNote}
@@ -182,8 +181,8 @@ export default function ApprovalPage() {
           )}
 
           {conflictCount > 0 && academicYear?.status !== "APPROVED" && (
-            <div className="mt-4 p-3 rounded-[6px] bg-[#FB9344]/10 border border-[#FB9344]/35 text-xs text-[#9A3412] flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 shrink-0" />
+            <div className="p-3.5 rounded-[8px] bg-amber-50 border border-amber-200 text-xs text-[#92400E] flex items-center gap-2.5">
+              <ShieldAlert className="w-4 h-4 shrink-0 text-[#B45309]" />
               <span>
                 Terdapat <strong>{conflictCount} bentrok jadwal</strong> di Kalender Kerja.
                 Disarankan menyelesaikan bentrok sebelum pengesahan final Yayasan.
@@ -193,23 +192,22 @@ export default function ApprovalPage() {
 
           {feedback && (
             <div
-              className={`mt-4 p-3 rounded-[6px] border text-xs ${
+              className={`p-3.5 rounded-[8px] border text-xs font-medium ${
                 feedback.type === "ok"
-                  ? "bg-emerald-50 border-emerald-200 text-emerald-900"
-                  : "bg-[#FF642F]/10 border-[#FF642F]/30 text-[#B91C1C]"
+                  ? "bg-emerald-50 border-emerald-200 text-[#064E3B]"
+                  : "bg-rose-50 border-rose-200 text-rose-800"
               }`}
             >
               {feedback.msg}
             </div>
           )}
 
-          {/* Action Buttons */}
-          <div className="mt-4 pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center gap-2.5">
+          <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2.5">
             {(academicYear?.status === "DRAFT" || academicYear?.status === "REJECTED") && (
               <button
                 type="button"
                 onClick={() => runAction("SUBMIT_TO_REVIEW")}
-                className="h-9 px-3.5 rounded-[6px] bg-[#2B7BB9] hover:bg-[#1F567D] text-white text-xs font-semibold"
+                className="h-9 px-4 rounded-[8px] bg-[#0F5132] hover:bg-[#064E3B] text-white text-xs font-semibold transition-colors"
               >
                 Ajukan ke Review Guru
               </button>
@@ -219,7 +217,7 @@ export default function ApprovalPage() {
               <button
                 type="button"
                 onClick={() => runAction("SUBMIT_TO_VP")}
-                className="h-9 px-3.5 rounded-[6px] bg-[#2B7BB9] hover:bg-[#1F567D] text-white text-xs font-semibold"
+                className="h-9 px-4 rounded-[8px] bg-[#0F5132] hover:bg-[#064E3B] text-white text-xs font-semibold transition-colors"
               >
                 Ajukan ke VP & Yayasan
               </button>
@@ -230,7 +228,7 @@ export default function ApprovalPage() {
                 <button
                   type="button"
                   onClick={() => runAction("APPROVE")}
-                  className="h-9 px-4 rounded-[6px] bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                  className="h-9 px-4 rounded-[8px] bg-[#0F5132] hover:bg-[#064E3B] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>Approve & Kunci Kalender (Yayasan)</span>
@@ -238,7 +236,7 @@ export default function ApprovalPage() {
                 <button
                   type="button"
                   onClick={() => setShowRejectBox((v) => !v)}
-                  className="h-9 px-3.5 rounded-[6px] border border-[#FF642F] text-[#FF642F] hover:bg-[#FF642F]/10 text-xs font-semibold inline-flex items-center gap-1.5"
+                  className="h-9 px-4 rounded-[8px] border border-rose-300 text-rose-700 hover:bg-rose-50 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                 >
                   <XCircle className="w-3.5 h-3.5" />
                   <span>Reject dengan Catatan</span>
@@ -250,7 +248,7 @@ export default function ApprovalPage() {
               <button
                 type="button"
                 onClick={() => runAction("POLICY_REVISION")}
-                className="h-9 px-3.5 rounded-[6px] bg-[#FB9344] hover:bg-[#e58032] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                className="h-9 px-4 rounded-[8px] bg-[#D97706] hover:bg-[#B45309] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Buka Policy Revision (Versi Baru)</span>
@@ -259,8 +257,8 @@ export default function ApprovalPage() {
           </div>
 
           {showRejectBox && (
-            <div className="mt-3 p-3 rounded-[6px] bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
-              <label className="block text-xs font-semibold text-[#0F172A]">
+            <div className="p-4 rounded-[8px] bg-[#F6F7F5] border border-slate-200 space-y-2.5">
+              <label className="block text-xs font-semibold text-slate-900">
                 Catatan Revisi Wajib (Minimal 5 karakter)
               </label>
               <textarea
@@ -268,20 +266,20 @@ export default function ApprovalPage() {
                 value={rejectNote}
                 onChange={(e) => setRejectNote(e.target.value)}
                 placeholder="Tuliskan alasan penolakan atau bagian jadwal yang harus direvisi..."
-                className="w-full p-2.5 text-xs border border-[#CBD5E1] rounded-[6px] bg-white"
+                className="w-full p-3 text-xs border border-slate-200 rounded-[8px] bg-white focus:outline-none focus:border-[#0F5132]"
               />
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowRejectBox(false)}
-                  className="h-8 px-3 rounded-[6px] border border-[#CBD5E1] text-xs"
+                  className="h-8 px-3 rounded-[6px] border border-slate-200 text-xs font-medium"
                 >
                   Batal
                 </button>
                 <button
                   type="button"
                   onClick={() => runAction("REJECT", rejectNote)}
-                  className="h-8 px-3 rounded-[6px] bg-[#FF642F] text-white text-xs font-semibold"
+                  className="h-8 px-3.5 rounded-[6px] bg-rose-600 text-white text-xs font-semibold"
                 >
                   Konfirmasi Tolak Draf
                 </button>
@@ -291,12 +289,12 @@ export default function ApprovalPage() {
         </div>
 
         {/* Immutable Audit Trail Table */}
-        <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[#0F172A]">
+        <div className="bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+          <div className="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
+            <h2 className="text-sm font-bold text-slate-900">
               Audit Trail (Append-Only / Immutable)
             </h2>
-            <span className="text-[11px] text-[#64748B] tabular-nums">
+            <span className="text-xs text-slate-500 font-mono-code">
               {auditLogs.length} catatan aktivitas
             </span>
           </div>
@@ -304,37 +302,39 @@ export default function ApprovalPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569]">
-                  <th className="py-2.5 px-4 font-semibold">Waktu</th>
-                  <th className="py-2.5 px-4 font-semibold">Aktor</th>
-                  <th className="py-2.5 px-4 font-semibold">Aksi</th>
-                  <th className="py-2.5 px-4 font-semibold">Ringkasan</th>
-                  <th className="py-2.5 px-4 font-semibold text-right">Snapshot</th>
+                <tr className="bg-[#F6F7F5] border-b border-slate-200/80 text-slate-500 uppercase text-[11px] tracking-wider">
+                  <th className="py-3 px-6 font-semibold">Waktu</th>
+                  <th className="py-3 px-6 font-semibold">Aktor</th>
+                  <th className="py-3 px-6 font-semibold">Aksi</th>
+                  <th className="py-3 px-6 font-semibold">Ringkasan</th>
+                  <th className="py-3 px-6 font-semibold text-right">Snapshot</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E2E8F0]">
+              <tbody className="divide-y divide-slate-200/80">
                 {auditLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-[#F8FAFC]">
-                    <td className="py-2.5 px-4 text-[#64748B] tabular-nums whitespace-nowrap">
+                  <tr key={log.id} className="hover:bg-slate-50/70">
+                    <td className="py-3 px-6 text-slate-500 font-mono-code whitespace-nowrap">
                       {new Date(log.createdAt).toLocaleString("id-ID")}
                     </td>
-                    <td className="py-2.5 px-4">
-                      <div className="font-medium text-[#0F172A]">{log.actorName}</div>
-                      <div className="text-[10px] text-[#64748B]">{log.actorRole}</div>
+                    <td className="py-3 px-6">
+                      <div className="font-semibold text-slate-900">{log.actorName}</div>
+                      <div className="text-[10px] text-slate-500 font-mono-code">
+                        {log.actorRole}
+                      </div>
                     </td>
-                    <td className="py-2.5 px-4">
-                      <span className="px-2 py-0.5 rounded-[4px] bg-[#F1F5F9] text-[#1F567D] font-mono text-[11px]">
+                    <td className="py-3 px-6">
+                      <span className="px-2 py-0.5 rounded-[6px] bg-emerald-50 text-[#0F5132] border border-emerald-200/70 font-mono-code text-[11px]">
                         {log.action}
                       </span>
                     </td>
-                    <td className="py-2.5 px-4 text-[#334155]">{log.summary}</td>
-                    <td className="py-2.5 px-4 text-right">
+                    <td className="py-3 px-6 text-slate-700">{log.summary}</td>
+                    <td className="py-3 px-6 text-right">
                       <button
                         type="button"
                         onClick={() => setDiffLog(log)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[4px] border border-[#CBD5E1] text-[11px] font-medium hover:bg-[#F1F5F9]"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[6px] border border-slate-200 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
                       >
-                        <Eye className="w-3 h-3" />
+                        <Eye className="w-3.5 h-3.5" />
                         <span>Diff</span>
                       </button>
                     </td>
@@ -348,34 +348,34 @@ export default function ApprovalPage() {
 
       {/* Snapshot & Diff Modal */}
       {diffLog && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] overflow-hidden">
-            <div className="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between">
-              <h3 className="text-sm font-bold text-[#0F172A]">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+          <div className="w-full max-w-2xl bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] overflow-hidden shadow-xl">
+            <div className="px-6 py-4 border-b border-slate-200/80 flex items-center justify-between">
+              <h3 className="text-sm font-bold text-slate-900 font-mono-code">
                 Snapshot & Diff — {diffLog.action}
               </h3>
               <button
                 type="button"
                 onClick={() => setDiffLog(null)}
-                className="p-1 rounded hover:bg-[#F1F5F9]"
+                className="p-1.5 rounded-[6px] hover:bg-slate-100 text-slate-500"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <p className="text-[11px] font-semibold text-[#64748B] uppercase mb-1">
+                <p className="text-[11px] font-bold text-slate-500 uppercase mb-1.5">
                   Sebelum (Before)
                 </p>
-                <pre className="p-3 rounded-[6px] bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] overflow-auto max-h-64 font-mono">
+                <pre className="p-3.5 rounded-[8px] bg-[#F6F7F5] border border-slate-200 text-[11px] overflow-auto max-h-64 font-mono-code">
                   {JSON.stringify(diffLog.beforeSnapshot ?? { info: "Tidak ada data" }, null, 2)}
                 </pre>
               </div>
               <div>
-                <p className="text-[11px] font-semibold text-[#1F567D] uppercase mb-1">
+                <p className="text-[11px] font-bold text-[#0F5132] uppercase mb-1.5">
                   Sesudah (After)
                 </p>
-                <pre className="p-3 rounded-[6px] bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] overflow-auto max-h-64 font-mono">
+                <pre className="p-3.5 rounded-[8px] bg-emerald-50/40 border border-emerald-200/70 text-[11px] overflow-auto max-h-64 font-mono-code">
                   {JSON.stringify(diffLog.afterSnapshot ?? { info: "Dihapus / Kosong" }, null, 2)}
                 </pre>
               </div>

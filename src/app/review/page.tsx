@@ -29,12 +29,9 @@ export default function ReviewPage() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // New Thread
   const [newTitle, setNewTitle] = useState("");
   const [newBody, setNewBody] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
-  // Reply drafts per thread
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
 
   const loadThreads = useCallback(async () => {
@@ -133,29 +130,28 @@ export default function ReviewPage() {
 
   return (
     <AppShell onActorChange={setActor}>
-      <div className="max-w-5xl mx-auto space-y-5">
-        <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-4">
-          <h1 className="text-lg font-bold text-[#0F172A]">
+      <div className="max-w-5xl mx-auto space-y-6">
+        <div className="bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+          <h1 className="text-xl font-bold text-slate-900 tracking-tight">
             Review & Masukan Kolaboratif
           </h1>
-          <p className="text-xs text-[#64748B] mt-0.5">
+          <p className="text-xs text-slate-500 mt-1">
             Koordinasi Guru, Head Level, dan VP Akademik untuk sinkronisasi jadwal TA 2026/2027.
           </p>
         </div>
 
         {errorMsg && (
-          <div className="p-3 rounded-[8px] bg-[#FF642F]/10 border border-[#FF642F]/30 text-xs text-[#B91C1C]">
+          <div className="p-4 rounded-[10px] bg-rose-50 border border-rose-200 text-xs text-rose-800 font-medium">
             {errorMsg}
           </div>
         )}
 
-        {/* New Thread Form */}
         {actor && actor.role !== "ORANG_TUA" && (
           <form
             onSubmit={handleCreateThread}
-            className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-4 space-y-3"
+            className="bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-3.5"
           >
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#1F567D]">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-[#0F5132]">
               <MessageSquarePlus className="w-4 h-4" />
               <span>Buka Utas Masukan Baru</span>
             </div>
@@ -165,7 +161,7 @@ export default function ReviewPage() {
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Topik masukan atau penyesuaian jadwal..."
-              className="w-full h-9 px-3 text-xs border border-[#CBD5E1] rounded-[6px]"
+              className="w-full h-10 px-3.5 text-xs border border-slate-200 rounded-[8px] focus:outline-none focus:border-[#0F5132]"
             />
             <textarea
               rows={2}
@@ -173,13 +169,13 @@ export default function ReviewPage() {
               value={newBody}
               onChange={(e) => setNewBody(e.target.value)}
               placeholder="Jelaskan detail usulan atau potensi bentrok..."
-              className="w-full p-2.5 text-xs border border-[#CBD5E1] rounded-[6px]"
+              className="w-full p-3 text-xs border border-slate-200 rounded-[8px] focus:outline-none focus:border-[#0F5132]"
             />
             <div className="flex justify-end">
               <button
                 type="submit"
                 disabled={submitting}
-                className="h-8 px-3.5 rounded-[6px] bg-[#1F567D] hover:bg-[#163E5B] text-white text-xs font-semibold"
+                className="h-9 px-4 rounded-[8px] bg-[#0F5132] hover:bg-[#064E3B] text-white text-xs font-semibold transition-colors"
               >
                 {submitting ? "Mengirim..." : "Kirim Utas Review"}
               </button>
@@ -187,9 +183,8 @@ export default function ReviewPage() {
           </form>
         )}
 
-        {/* Threads List */}
         {loading ? (
-          <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-8 text-center text-xs text-[#64748B]">
+          <div className="bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-10 text-center text-xs text-slate-500">
             Memuat utas review...
           </div>
         ) : (
@@ -197,16 +192,16 @@ export default function ReviewPage() {
             {threads.map((t) => (
               <div
                 key={t.id}
-                className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-4 space-y-3"
+                className="bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#E2E8F0]">
-                  <div>
-                    <div className="flex items-center gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[11px] font-semibold ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${
                           t.status === "RESOLVED"
-                            ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                            : "bg-[#FB9344]/15 text-[#B45309] border border-[#FB9344]/35"
+                            ? "bg-emerald-50 text-[#0F5132] border-emerald-200"
+                            : "bg-amber-50 text-[#B45309] border-amber-200"
                         }`}
                       >
                         {t.status === "RESOLVED" ? (
@@ -216,11 +211,12 @@ export default function ReviewPage() {
                         )}
                         {t.status === "RESOLVED" ? "Selesai" : "Perlu Tindak Lanjut"}
                       </span>
-                      <span className="text-[11px] text-[#64748B]">
-                        Oleh {t.author.name} ({ROLE_META[t.authorRole]?.shortLabel})
+                      <span className="text-[11px] text-slate-500">
+                        Oleh <strong className="text-slate-700">{t.author.name}</strong> (
+                        {ROLE_META[t.authorRole]?.shortLabel})
                       </span>
                     </div>
-                    <h2 className="text-sm font-bold text-[#0F172A] mt-1">{t.title}</h2>
+                    <h2 className="text-base font-bold text-slate-900">{t.title}</h2>
                   </div>
 
                   {canResolve && (
@@ -232,36 +228,34 @@ export default function ReviewPage() {
                           t.status === "RESOLVED" ? "NEEDS_FOLLOWUP" : "RESOLVED"
                         )
                       }
-                      className="h-8 px-3 rounded-[6px] border border-[#CBD5E1] text-xs font-medium hover:bg-[#F1F5F9] shrink-0"
+                      className="h-9 px-3.5 rounded-[8px] border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shrink-0 transition-colors"
                     >
                       {t.status === "RESOLVED" ? "Buka Kembali" : "Tandai Selesai"}
                     </button>
                   )}
                 </div>
 
-                {/* Replies */}
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   {t.replies.map((r) => (
                     <div
                       key={r.id}
-                      className="p-2.5 rounded-[6px] bg-[#F8FAFC] border border-[#E2E8F0]"
+                      className="p-3.5 rounded-[8px] bg-[#F6F7F5] border border-slate-200/70"
                     >
-                      <div className="flex items-center justify-between text-[11px] text-[#64748B] mb-1">
-                        <span className="font-semibold text-[#0F172A]">
+                      <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1.5">
+                        <span className="font-semibold text-slate-800">
                           {r.author.name} • {ROLE_META[r.authorRole]?.shortLabel}
                         </span>
-                        <span className="tabular-nums">
+                        <span className="font-mono-code">
                           {new Date(r.createdAt).toLocaleString("id-ID")}
                         </span>
                       </div>
-                      <p className="text-xs text-[#334155]">{r.body}</p>
+                      <p className="text-xs text-slate-700 leading-relaxed">{r.body}</p>
                     </div>
                   ))}
                 </div>
 
-                {/* Reply Input */}
                 {actor && actor.role !== "ORANG_TUA" && (
-                  <div className="flex gap-2 pt-1">
+                  <div className="flex gap-2.5 pt-1">
                     <input
                       type="text"
                       value={replyDrafts[t.id] ?? ""}
@@ -269,14 +263,14 @@ export default function ReviewPage() {
                         setReplyDrafts((prev) => ({ ...prev, [t.id]: e.target.value }))
                       }
                       placeholder="Tulis tanggapan atau keputusan tindak lanjut..."
-                      className="flex-1 h-8 px-3 text-xs border border-[#CBD5E1] rounded-[6px]"
+                      className="flex-1 h-9 px-3.5 text-xs border border-slate-200 rounded-[8px] focus:outline-none focus:border-[#0F5132]"
                     />
                     <button
                       type="button"
                       onClick={() => handleSendReply(t.id)}
-                      className="h-8 px-3 rounded-[6px] bg-[#2B7BB9] hover:bg-[#1F567D] text-white text-xs font-medium inline-flex items-center gap-1"
+                      className="h-9 px-4 rounded-[8px] bg-[#0F5132] hover:bg-[#064E3B] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
                     >
-                      <Send className="w-3 h-3" />
+                      <Send className="w-3.5 h-3.5" />
                       <span>Balas</span>
                     </button>
                   </div>

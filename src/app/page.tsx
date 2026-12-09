@@ -8,6 +8,7 @@ import {
   Calendar,
   CheckCircle2,
   FileText,
+  Globe,
   Lock,
   MessageSquare,
   Printer,
@@ -64,132 +65,160 @@ export default function DashboardOverviewPage() {
   return (
     <AppShell onActorChange={setActor}>
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#1F567D] uppercase tracking-wider mb-1">
+        {/* Executive Header Card */}
+        <div className="bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#0F5132] uppercase tracking-wider">
               <span>Operational Workspace</span>
-              <span>•</span>
-              <span className="tabular-nums">{data.academicYear?.code ?? "2026/2027"}</span>
+              <span className="text-slate-300">•</span>
+              <span className="font-mono-code">TA {data.academicYear?.code ?? "2026/2027"}</span>
             </div>
-            <h1 className="text-xl font-bold text-[#0F172A] tracking-tight">
-              Sistem Kalender Akademik Terpadu & Rapor Subbab 2.5
+            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+              Kalender Akademik Terpadu & Rapor Subbab 2.5
             </h1>
-            <p className="text-xs text-[#64748B] mt-1">
-              Syafana Islamic School Secondary-BSD • Pelengkap Sistem SPARK Lintas Kurikulum
-              Nasional, Cambridge, dan Al-Azhar.
+            <p className="text-sm text-slate-600 max-w-2xl">
+              Pusat kendali akademik Syafana Islamic School Secondary-BSD — pelengkap sistem SPARK
+              lintas Kurikulum Nasional, Cambridge, dan Al-Azhar.
             </p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             {data.academicYear && (
               <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-semibold border tabular-nums ${
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border font-mono-code ${
                   isLocked
-                    ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                    : "bg-[#1F567D]/10 text-[#1F567D] border-[#1F567D]/25"
+                    ? "bg-emerald-50 text-[#064E3B] border-emerald-200/90"
+                    : "bg-amber-50 text-[#B45309] border-amber-200/90"
                 }`}
               >
-                {isLocked ? <Lock className="w-3.5 h-3.5" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
-                {CALENDAR_STATUS_LABELS[data.academicYear.status]} ({data.academicYear.version})
+                {isLocked ? (
+                  <Lock className="w-3.5 h-3.5" />
+                ) : (
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                )}
+                <span>
+                  {CALENDAR_STATUS_LABELS[data.academicYear.status]} ({data.academicYear.version})
+                </span>
               </span>
             )}
           </div>
         </div>
 
-        {/* KPI Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-4">
-            <div className="flex items-center justify-between text-xs text-[#64748B] mb-2">
-              <span>Agenda Terdaftar</span>
-              <Calendar className="w-4 h-4 text-[#1F567D]" />
+        {/* 4 KPI Cards with Top Border Accent & Soft Icon Backgrounds */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="bg-[#FFFFFF] border border-slate-200/80 border-t-2 border-t-[#0F5132] rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                Agenda Terdaftar
+              </span>
+              <div className="w-9 h-9 rounded-[8px] bg-emerald-50 text-[#0F5132] flex items-center justify-center">
+                <Calendar className="w-4 h-4" />
+              </div>
             </div>
-            <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
+            <div className="text-3xl font-bold text-slate-900 tabular-nums">
               {data.eventCount}
             </div>
-            <p className="text-[11px] text-[#64748B] mt-1">Lintas 3 Kurikulum & 7 Kampus</p>
+            <p className="text-xs text-slate-500 mt-1.5">Lintas 3 Kurikulum & 7 Kampus</p>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-4">
-            <div className="flex items-center justify-between text-xs text-[#64748B] mb-2">
-              <span>Deteksi Bentrok Aktif</span>
-              <AlertTriangle
-                className={`w-4 h-4 ${
-                  data.conflictCount > 0 ? "text-[#FF642F]" : "text-emerald-600"
+          <div
+            className={`bg-[#FFFFFF] border border-slate-200/80 border-t-2 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] ${
+              data.conflictCount > 0 ? "border-t-rose-600" : "border-t-emerald-600"
+            }`}
+          >
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                Deteksi Bentrok
+              </span>
+              <div
+                className={`w-9 h-9 rounded-[8px] flex items-center justify-center ${
+                  data.conflictCount > 0
+                    ? "bg-rose-50 text-rose-600"
+                    : "bg-emerald-50 text-emerald-700"
                 }`}
-              />
+              >
+                <AlertTriangle className="w-4 h-4" />
+              </div>
             </div>
             <div
-              className={`text-2xl font-bold tabular-nums ${
-                data.conflictCount > 0 ? "text-[#FF642F]" : "text-emerald-700"
+              className={`text-3xl font-bold tabular-nums ${
+                data.conflictCount > 0 ? "text-rose-600" : "text-emerald-700"
               }`}
             >
               {data.conflictCount}
             </div>
-            <p className="text-[11px] text-[#64748B] mt-1">
+            <p className="text-xs text-slate-500 mt-1.5">
               {data.conflictCount > 0
                 ? "Perlu resolusi di Kalender Kerja"
                 : "Seluruh jadwal bebas bentrok"}
             </p>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-4">
-            <div className="flex items-center justify-between text-xs text-[#64748B] mb-2">
-              <span>Utas Review Terbuka</span>
-              <MessageSquare className="w-4 h-4 text-[#2B7BB9]" />
+          <div className="bg-[#FFFFFF] border border-slate-200/80 border-t-2 border-t-indigo-600 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                Utas Review Aktif
+              </span>
+              <div className="w-9 h-9 rounded-[8px] bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                <MessageSquare className="w-4 h-4" />
+              </div>
             </div>
-            <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
+            <div className="text-3xl font-bold text-slate-900 tabular-nums">
               {data.openThreads}
             </div>
-            <p className="text-[11px] text-[#64748B] mt-1">Status Perlu Tindak Lanjut</p>
+            <p className="text-xs text-slate-500 mt-1.5">Status Perlu Tindak Lanjut</p>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-4">
-            <div className="flex items-center justify-between text-xs text-[#64748B] mb-2">
-              <span>Rapor Siswa (Subbab 2.5)</span>
-              <FileText className="w-4 h-4 text-[#FB9344]" />
+          <div className="bg-[#FFFFFF] border border-slate-200/80 border-t-2 border-t-[#D97706] rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                Rapor Subbab 2.5
+              </span>
+              <div className="w-9 h-9 rounded-[8px] bg-amber-50 text-[#B45309] flex items-center justify-center">
+                <FileText className="w-4 h-4" />
+              </div>
             </div>
-            <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
+            <div className="text-3xl font-bold text-slate-900 tabular-nums">
               {data.raporCount}
             </div>
-            <p className="text-[11px] text-[#64748B] mt-1">
-              {actor ? `Akses: ${ROLE_META[actor.role].shortLabel}` : "Memuat akses..."}
+            <p className="text-xs text-slate-500 mt-1.5">
+              {actor ? `Akses: ${ROLE_META[actor.role].shortLabel}` : "Memuat hak akses..."}
             </p>
           </div>
         </div>
 
-        {/* Module Shortcuts */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-5 flex flex-col justify-between gap-4">
-            <div>
-              <span className="inline-block px-2 py-0.5 text-[11px] font-semibold rounded-[4px] bg-[#1F567D]/10 text-[#1F567D] mb-2">
-                MODUL A
+        {/* Two Main Module Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between gap-6">
+            <div className="space-y-3">
+              <span className="inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-[#0F5132] border border-emerald-200/80">
+                MODUL A • KALENDER AKADEMIK
               </span>
-              <h2 className="text-base font-bold text-[#0F172A]">
-                Penyusunan & Pengesahan Kalender Akademik
+              <h2 className="text-lg font-bold text-slate-900">
+                Penyusunan & Pengesahan Kalender Terpadu
               </h2>
-              <p className="text-xs text-[#475569] mt-1 leading-relaxed">
-                Kelola jadwal terpadu Nasional, Cambridge, dan Al-Azhar dengan Conflict Engine
-                real-time, review kolaboratif, pengesahan 5 tahap Yayasan, audit trail, serta
-                dokumen cetak resmi.
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Kelola agenda lintas Kurikulum Nasional, Cambridge, dan Al-Azhar dengan Conflict
+                Engine real-time, utas review kolaboratif, pengesahan 5 tahap Yayasan, audit trail
+                immutable, dan cetak berkop resmi.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-100">
               <Link
                 href="/kalender"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[6px] bg-[#1F567D] text-white text-xs font-medium hover:bg-[#163E5B] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[8px] bg-[#0F5132] hover:bg-[#064E3B] text-white text-xs font-semibold transition-colors"
               >
                 <span>Buka Kalender Kerja</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/approval"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[6px] border border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] text-xs font-medium hover:bg-[#F1F5F9] transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[8px] border border-slate-200/90 bg-[#FFFFFF] text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-colors"
               >
-                <span>Approval & Audit Trail</span>
+                <span>Approval & Audit</span>
               </Link>
               <Link
                 href="/publikasi"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[6px] border border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] text-xs font-medium hover:bg-[#F1F5F9] transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[8px] border border-slate-200/90 bg-[#FFFFFF] text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-colors"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Publikasi</span>
@@ -197,33 +226,34 @@ export default function DashboardOverviewPage() {
             </div>
           </div>
 
-          <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-[8px] p-5 flex flex-col justify-between gap-4">
-            <div>
-              <span className="inline-block px-2 py-0.5 text-[11px] font-semibold rounded-[4px] bg-[#FB9344]/15 text-[#B45309] mb-2">
+          <div className="bg-[#FFFFFF] border border-slate-200/80 rounded-[10px] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] flex flex-col justify-between gap-6">
+            <div className="space-y-3">
+              <span className="inline-flex items-center px-2.5 py-1 text-[11px] font-bold rounded-full bg-amber-50 text-[#B45309] border border-amber-200/80">
                 MODUL B • SUBBAB 2.5
               </span>
-              <h2 className="text-base font-bold text-[#0F172A]">
+              <h2 className="text-lg font-bold text-slate-900">
                 Pengolahan & Pembagian Rapor Hasil Belajar
               </h2>
-              <p className="text-xs text-[#475569] mt-1 leading-relaxed">
-                Alur status berjenjang ketat mulai dari Input Guru, Verifikasi Wali Kelas, Review VP
-                Akademik, Pengesahan Principal, hingga diterbitkan ke aplikasi mobile PPB Orang Tua
-                dengan proteksi Anti-IDOR.
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Alur status berjenjang ketat mulai dari Input Guru Bidang Studi, Verifikasi Wali
+                Kelas, Review VP Akademik, Pengesahan Principal, hingga diterbitkan ke aplikasi
+                mobile PPB Orang Tua dengan proteksi Anti-IDOR.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-100">
               <Link
                 href="/rapor"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[6px] bg-[#2B7BB9] text-white text-xs font-medium hover:bg-[#1F567D] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[8px] bg-[#0F5132] hover:bg-[#064E3B] text-white text-xs font-semibold transition-colors"
               >
-                <span>Buka Modul Rapor & Mobile Preview</span>
+                <span>Buka Rapor & Mobile Preview</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/publik/kalender"
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[6px] border border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] text-xs font-medium hover:bg-[#F1F5F9] transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[8px] border border-slate-200/90 bg-[#FFFFFF] text-slate-700 text-xs font-semibold hover:bg-slate-50 transition-colors"
               >
-                <span>Portal Publik Orang Tua</span>
+                <Globe className="w-3.5 h-3.5" />
+                <span>Portal Publik</span>
               </Link>
             </div>
           </div>

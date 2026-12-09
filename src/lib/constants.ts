@@ -18,20 +18,20 @@ export const CURRICULUM_META: Record<
   NASIONAL: {
     label: "Kurikulum Nasional",
     shortLabel: "Nasional",
-    badgeClass: "bg-[#1F567D]/10 text-[#1F567D] border-[#1F567D]/25",
-    dotColor: "#1F567D",
+    badgeClass: "bg-emerald-50 text-[#0F5132] border-emerald-200/90",
+    dotColor: "#0F5132",
   },
   CAMBRIDGE: {
     label: "Cambridge Assessment",
     shortLabel: "Cambridge",
-    badgeClass: "bg-[#2B7BB9]/10 text-[#2B7BB9] border-[#2B7BB9]/25",
-    dotColor: "#2B7BB9",
+    badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200/90",
+    dotColor: "#3730A3",
   },
   AL_AZHAR: {
     label: "Al-Azhar & Tahfidz",
     shortLabel: "Al-Azhar",
-    badgeClass: "bg-[#FB9344]/15 text-[#B45309] border-[#FB9344]/35",
-    dotColor: "#FB9344",
+    badgeClass: "bg-amber-50 text-[#B45309] border-amber-200/90",
+    dotColor: "#B45309",
   },
 };
 
