@@ -3,6 +3,7 @@
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { signIn } from "next-auth/react";
 import { ArrowLeft, Globe, KeyRound, Lock, UserCheck } from "lucide-react";
 import { formatHumanLabel, ROLE_META } from "@/lib/constants";
 import { Role } from "@prisma/client";
@@ -22,36 +23,24 @@ function LoginFormContent() {
     e.preventDefault();
     setLoading(true);
     setError(null);
+    const targetUrl = callbackUrl.startsWith("/") ? callbackUrl : "/";
     try {
-      const csrfRes = await fetch("/api/auth/csrf");
-      const { csrfToken } = await csrfRes.json();
-
-      const res = await fetch("/api/auth/callback/credentials", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({
-          csrfToken,
-          email,
-          password,
-          json: "true",
-        }),
+      const res = await signIn("credentials", {
+        email: email.trim().toLowerCase(),
+        password,
+        redirect: false,
+        callbackUrl: targetUrl,
       });
 
-      if (!res.ok) {
-        setError("Email atau kata sandi tidak valid.");
+      if (!res || res.error) {
+        setError("Email atau kata sandi tidak sesuai. Silakan periksa kembali.");
         return;
       }
 
-      const data = await res.json().catch(() => ({}));
-      if (data.url && String(data.url).includes("error")) {
-        setError("Email atau kata sandi tidak valid.");
-        return;
-      }
-
-      router.push(callbackUrl.startsWith("/") ? callbackUrl : "/");
+      router.push(targetUrl);
       router.refresh();
     } catch {
-      setError("Gagal menghubungi server autentikasi.");
+      setError("Tidak dapat terhubung ke layanan autentikasi. Silakan coba lagi.");
     } finally {
       setLoading(false);
     }
@@ -128,7 +117,7 @@ function LoginFormContent() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[44px] bg-[#163A63] hover:bg-[#1E3A5F] text-white text-base font-semibold rounded-[8px] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+                className="w-full min-h-[44px] bg-[#163A63] hover:bg-[#0F294A] text-white text-base font-semibold rounded-[8px] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
               >
                 <Lock className="w-4 h-4" />
                 <span>{loading ? "Memverifikasi..." : "Masuk ke Portal"}</span>

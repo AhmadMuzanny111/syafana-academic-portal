@@ -11,7 +11,10 @@ const loginSchema = z.object({
 });
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  secret: process.env.AUTH_SECRET || "syafana-academic-portal-fallback-secret-2026",
+  secret:
+    process.env.AUTH_SECRET ||
+    process.env.NEXTAUTH_SECRET ||
+    "syafana-bsd-academic-portal-secret-key-2026",
   trustHost: true,
   session: {
     strategy: "jwt",
