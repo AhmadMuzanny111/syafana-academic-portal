@@ -95,7 +95,7 @@ export default function PublicCalendarPage() {
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-[#1D4ED8] shrink-0" />
               <span className="text-xs font-bold text-[#0F172A] font-mono-code">
-                {academicYear.label} • {academicYear.version} • APPROVED
+                {academicYear.label} • {academicYear.version} • Disahkan
               </span>
             </div>
             <span className="text-xs font-semibold text-slate-500 font-mono-code">
@@ -110,6 +110,7 @@ export default function PublicCalendarPage() {
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"
+              aria-label="Cari agenda resmi"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari agenda..."
@@ -118,6 +119,7 @@ export default function PublicCalendarPage() {
           </div>
 
           <select
+            aria-label="Filter Kurikulum"
             value={curriculum}
             onChange={(e) => setCurriculum(e.target.value)}
             className="h-9 px-3 text-xs border border-slate-200 rounded-[8px] bg-[#FFFFFF]"
@@ -129,6 +131,7 @@ export default function PublicCalendarPage() {
           </select>
 
           <select
+            aria-label="Filter Jenjang"
             value={grade}
             onChange={(e) => setGrade(e.target.value)}
             className="h-9 px-3 text-xs border border-slate-200 rounded-[8px] bg-[#FFFFFF]"

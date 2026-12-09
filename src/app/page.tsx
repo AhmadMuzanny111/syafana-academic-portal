@@ -5,13 +5,16 @@ import Link from "next/link";
 import {
   AlertTriangle,
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Calendar,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   FileText,
+  Globe,
   Layers,
+  Lock,
   Send,
   Smartphone,
 } from "lucide-react";
@@ -54,16 +57,28 @@ const MONTH_NAMES = [
   "Desember",
 ];
 
-const RAPOR_DOTS = ["Input Guru", "Verifikasi", "Review", "Pengesahan", "Diterbitkan"];
+const RAPOR_DOTS = ["Input Guru", "Verifikasi", "Tinjauan", "Pengesahan", "Diterbitkan"];
 
 export default function DashboardOverviewPage() {
   const [actor, setActor] = useState<ClientActor | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [events, setEvents] = useState<PreviewEvent[]>([]);
   const [conflictCount, setConflictCount] = useState(0);
   const [raporList, setRaporList] = useState<PreviewRapor[]>([]);
   const [calMonth, setCalMonth] = useState({ year: 2026, month: 9 });
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      fetch("/api/public/calendar")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((pub) => {
+          setEvents(pub?.events ?? []);
+          setConflictCount(0);
+        })
+        .catch(() => {});
+      return;
+    }
+
     Promise.all([
       fetch("/api/calendar/events").then((r) => (r.ok ? r.json() : null)),
       fetch("/api/rapor").then((r) => (r.ok ? r.json() : null)),
@@ -74,7 +89,7 @@ export default function DashboardOverviewPage() {
         setRaporList(rap?.reportCards ?? []);
       })
       .catch(() => {});
-  }, [actor?.role]);
+  }, [actor?.role, isAuthenticated]);
 
   const monthCells = useMemo(() => {
     const first = new Date(Date.UTC(calMonth.year, calMonth.month, 1));
@@ -112,33 +127,81 @@ export default function DashboardOverviewPage() {
     : "88.5";
 
   return (
-    <AppShell onActorChange={setActor}>
+    <AppShell onActorChange={setActor} onAuthChange={setIsAuthenticated}>
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Top Row: 4 Compact KPI Cards */}
+        {/* Prominent Login CTA when Unauthenticated */}
+        {!isAuthenticated && (
+          <div className="bg-[#FFFFFF] border border-blue-200 rounded-[10px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center shrink-0">
+                <Lock className="w-5 h-5" />
+              </div>
+              <div>
+                <h1 className="text-sm font-bold text-[#0F172A]">
+                  Portal Akademik Syafana Secondary-BSD
+                </h1>
+                <p className="text-xs text-slate-600">
+                  Masuk untuk mengelola kalender kerja, persetujuan, dan rapor hasil belajar.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <Link
+                href="/publik/kalender"
+                className="h-9 px-3.5 rounded-[8px] border border-slate-200 bg-[#FFFFFF] hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5"
+              >
+                <Globe className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                <span>Portal Publik</span>
+              </Link>
+              <Link
+                href="/login"
+                className="h-9 px-4 rounded-[8px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>Masuk ke Portal</span>
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {/* Top Row: 4 Interactive KPI Cards with ArrowUpRight & Hover Affordance */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-5 flex items-center justify-between">
+          <Link
+            href="/kalender"
+            className="group relative bg-[#FFFFFF] border border-slate-200 hover:border-blue-400 hover:shadow-sm transition rounded-[10px] p-5 flex items-center justify-between"
+          >
+            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1D4ED8] absolute top-3 right-3 transition-colors" />
             <div>
               <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
                 {events.length}
               </div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Agenda Terdaftar</div>
             </div>
-            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mr-2">
               <Calendar className="w-5 h-5" />
             </div>
-          </div>
+          </Link>
 
-          <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-5 flex items-center justify-between">
+          <Link
+            href="/kalender"
+            className="group relative bg-[#FFFFFF] border border-slate-200 hover:border-blue-400 hover:shadow-sm transition rounded-[10px] p-5 flex items-center justify-between"
+          >
+            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1D4ED8] absolute top-3 right-3 transition-colors" />
             <div>
               <div className="text-2xl font-bold text-[#0F172A] tabular-nums">3</div>
               <div className="text-xs font-medium text-slate-500 mt-0.5">Kurikulum</div>
             </div>
-            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mr-2">
               <BookOpen className="w-5 h-5" />
             </div>
-          </div>
+          </Link>
 
-          <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-5 flex items-center justify-between">
+          <Link
+            href="/kalender"
+            className="group relative bg-[#FFFFFF] border border-slate-200 hover:border-blue-400 hover:shadow-sm transition rounded-[10px] p-5 flex items-center justify-between"
+          >
+            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1D4ED8] absolute top-3 right-3 transition-colors" />
             <div>
               <div
                 className={`text-2xl font-bold tabular-nums ${
@@ -150,23 +213,27 @@ export default function DashboardOverviewPage() {
               <div className="text-xs font-medium text-slate-500 mt-0.5">Bentrok Jadwal</div>
             </div>
             <div
-              className={`w-10 h-10 rounded-[8px] flex items-center justify-center ${
+              className={`w-10 h-10 rounded-[8px] flex items-center justify-center mr-2 ${
                 conflictCount > 0 ? "bg-rose-50 text-rose-600" : "bg-[#EFF6FF] text-[#1D4ED8]"
               }`}
             >
               <AlertTriangle className="w-5 h-5" />
             </div>
-          </div>
+          </Link>
 
-          <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-5 flex items-center justify-between">
+          <Link
+            href="/approval"
+            className="group relative bg-[#FFFFFF] border border-slate-200 hover:border-blue-400 hover:shadow-sm transition rounded-[10px] p-5 flex items-center justify-between"
+          >
+            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1D4ED8] absolute top-3 right-3 transition-colors" />
             <div>
               <div className="text-2xl font-bold text-[#0F172A] tabular-nums">5</div>
-              <div className="text-xs font-medium text-slate-500 mt-0.5">Tahap Approval</div>
+              <div className="text-xs font-medium text-slate-500 mt-0.5">Tahap Persetujuan</div>
             </div>
-            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mr-2">
               <Layers className="w-5 h-5" />
             </div>
-          </div>
+          </Link>
         </div>
 
         {/* Bottom Row: Balanced 2-Column Split View */}
@@ -195,7 +262,7 @@ export default function DashboardOverviewPage() {
               </span>
             </div>
 
-            {/* < Today > Navigation */}
+            {/* < Hari Ini > Navigation */}
             <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between bg-[#F8FAFC]">
               <span className="text-xs font-bold text-[#0F172A] font-mono-code">
                 {MONTH_NAMES[calMonth.month]} {calMonth.year}
@@ -214,7 +281,7 @@ export default function DashboardOverviewPage() {
                   onClick={() => setCalMonth({ year: 2026, month: 9 })}
                   className="h-7 px-2.5 rounded-[6px] border border-slate-200 bg-white text-[11px] font-semibold text-[#1E40AF] hover:bg-[#EFF6FF]"
                 >
-                  Today
+                  Hari Ini
                 </button>
                 <button
                   type="button"
@@ -292,20 +359,18 @@ export default function DashboardOverviewPage() {
             </div>
           </div>
 
-          {/* Right: Modul Rapor 2.5 • Mobile Preview */}
+          {/* Right: Pratinjau Rapor Orang Tua */}
           <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Smartphone className="w-4 h-4 text-[#1D4ED8]" />
-                <h2 className="text-sm font-bold text-[#0F172A]">
-                  Modul Rapor 2.5 • Mobile Preview
-                </h2>
+                <h2 className="text-sm font-bold text-[#0F172A]">Pratinjau Rapor Orang Tua</h2>
               </div>
               <Link
                 href="/rapor"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D4ED8] hover:text-[#1E40AF]"
               >
-                <span>Kelola</span>
+                <span>Kelola Rapor</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -331,14 +396,14 @@ export default function DashboardOverviewPage() {
                 ))}
               </div>
 
-              {/* 390px Mobile Viewport Frame */}
+              {/* 390px Viewport Frame */}
               <div className="mx-auto w-full max-w-[390px] border-[6px] border-slate-800 rounded-[28px] bg-[#F8FAFC] overflow-hidden shadow-sm">
                 <div className="bg-[#1E40AF] text-white px-4 py-3 flex items-center justify-between">
                   <div>
                     <div className="text-[10px] font-semibold text-blue-200 uppercase">
-                      PPB Mobile
+                      Portal Orang Tua
                     </div>
-                    <div className="text-xs font-bold">Rapor Semester Ganjil</div>
+                    <div className="text-xs font-bold">Rapor Hasil Belajar</div>
                   </div>
                   <FileText className="w-4 h-4 text-blue-200" />
                 </div>

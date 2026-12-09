@@ -132,7 +132,7 @@ export default function ReviewPage() {
     <AppShell onActorChange={setActor}>
       <div className="max-w-5xl mx-auto space-y-5">
         <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-5 flex items-center justify-between">
-          <h1 className="text-lg font-bold text-[#0F172A]">Review & Masukan</h1>
+          <h1 className="text-lg font-bold text-[#0F172A]">Tinjauan & Masukan</h1>
           <span className="px-2.5 py-1 rounded-full bg-[#EFF6FF] text-[#1E40AF] text-xs font-semibold font-mono-code">
             {threads.length} Utas
           </span>
@@ -184,6 +184,11 @@ export default function ReviewPage() {
         {loading ? (
           <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-8 text-center text-xs text-slate-500">
             Memuat...
+          </div>
+        ) : threads.length === 0 ? (
+          <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-10 text-center space-y-2">
+            <MessageSquarePlus className="w-8 h-8 text-slate-300 mx-auto" />
+            <p className="text-xs font-medium text-slate-500">Belum ada utas tinjauan</p>
           </div>
         ) : (
           <div className="space-y-4">

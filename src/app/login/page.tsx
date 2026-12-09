@@ -1,14 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowLeft, KeyRound, Lock, ShieldCheck } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowLeft, Globe, KeyRound, Lock, UserCheck } from "lucide-react";
 import { ROLE_META } from "@/lib/constants";
 import { Role } from "@prisma/client";
 
-export default function LoginPage() {
+function LoginFormContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const callbackUrl = searchParams.get("callbackUrl") || "/";
+
   const [email, setEmail] = useState("admin@syafana.sch.id");
   const [password, setPassword] = useState("Syafana2026!");
   const [loading, setLoading] = useState(false);
@@ -34,17 +37,17 @@ export default function LoginPage() {
       });
 
       if (!res.ok) {
-        setError("Kredensial tidak valid.");
+        setError("Email atau kata sandi tidak valid.");
         return;
       }
 
       const data = await res.json().catch(() => ({}));
       if (data.url && String(data.url).includes("error")) {
-        setError("Kredensial tidak valid.");
+        setError("Email atau kata sandi tidak valid.");
         return;
       }
 
-      router.push("/kalender");
+      router.push(callbackUrl.startsWith("/") ? callbackUrl : "/");
       router.refresh();
     } catch {
       setError("Gagal menghubungi server autentikasi.");
@@ -64,17 +67,18 @@ export default function LoginPage() {
                 SY
               </div>
               <div>
-                <h1 className="text-base font-bold text-[#0F172A]">Syafana SSO</h1>
-                <p className="text-xs text-slate-500">Portal Akademik</p>
+                <h1 className="text-base font-bold text-[#0F172A]">Masuk ke Portal</h1>
+                <p className="text-xs text-slate-500">Syafana Islamic School • Secondary-BSD</p>
               </div>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Email
+                <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700 mb-1">
+                  Email Sekolah
                 </label>
                 <input
+                  id="login-email"
                   type="email"
                   required
                   value={email}
@@ -85,10 +89,11 @@ export default function LoginPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700 mb-1">
                   Kata Sandi
                 </label>
                 <input
+                  id="login-password"
                   type="password"
                   required
                   value={password}
@@ -109,7 +114,7 @@ export default function LoginPage() {
                 className="w-full h-10 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold rounded-[8px] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
               >
                 <Lock className="w-3.5 h-3.5" />
-                <span>{loading ? "Memproses..." : "Masuk"}</span>
+                <span>{loading ? "Memverifikasi..." : "Masuk ke Portal"}</span>
               </button>
             </form>
           </div>
@@ -120,10 +125,14 @@ export default function LoginPage() {
               className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0F172A] font-medium"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Mode Demo</span>
+              <span>Kembali ke Beranda</span>
             </Link>
-            <Link href="/publik/kalender" className="text-[#1D4ED8] font-semibold hover:underline">
-              Portal Publik
+            <Link
+              href="/publik/kalender"
+              className="inline-flex items-center gap-1 text-[#1D4ED8] font-semibold hover:underline"
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>Portal Publik</span>
             </Link>
           </div>
         </div>
@@ -132,8 +141,8 @@ export default function LoginPage() {
         <div className="p-7 bg-[#F8FAFC]">
           <div className="flex items-center justify-between mb-4">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E40AF]">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Quick-Fill Peran</span>
+              <UserCheck className="w-4 h-4" />
+              <span>Pilih Peran Cepat</span>
             </div>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-blue-200 text-[10px] font-semibold text-[#1E40AF] font-mono-code">
               <KeyRound className="w-3 h-3" />
@@ -154,7 +163,7 @@ export default function LoginPage() {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-[#0F172A]">
-                    {ROLE_META[role].shortLabel}
+                    {ROLE_META[role].label}
                   </span>
                   <span className="text-[10px] text-slate-500 font-mono-code">
                     {ROLE_META[role].demoEmail}
@@ -166,5 +175,19 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center text-xs text-slate-500">
+          Memuat halaman masuk...
+        </div>
+      }
+    >
+      <LoginFormContent />
+    </Suspense>
   );
 }

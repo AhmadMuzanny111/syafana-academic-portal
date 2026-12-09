@@ -38,9 +38,9 @@ interface AuditLogItem {
 }
 
 const STEPPER_STAGES = [
-  { key: "DRAFT", label: "1. Draft Admin" },
-  { key: "REVIEW_GURU", label: "2. Review Guru" },
-  { key: "PENGAJUAN_VP", label: "3. Pengajuan VP" },
+  { key: "DRAFT", label: "1. Draf Admin" },
+  { key: "REVIEW_GURU", label: "2. Tinjauan Guru" },
+  { key: "PENGAJUAN_VP", label: "3. Pengajuan Waka" },
   { key: "APPROVED", label: "4. Yayasan" },
   { key: "PUBLISHED", label: "5. Publikasi" },
 ];
@@ -127,7 +127,7 @@ export default function ApprovalPage() {
     <AppShell onActorChange={setActor}>
       <div className="max-w-7xl mx-auto space-y-5">
         <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <h1 className="text-lg font-bold text-[#0F172A]">Approval Yayasan</h1>
+          <h1 className="text-lg font-bold text-[#0F172A]">Persetujuan Yayasan</h1>
           {academicYear && (
             <span className="px-3 py-1 rounded-full bg-[#EFF6FF] text-[#1E40AF] border border-blue-200 text-xs font-bold font-mono-code">
               {academicYear.code} • {academicYear.version} •{" "}
@@ -195,7 +195,7 @@ export default function ApprovalPage() {
                 onClick={() => runAction("SUBMIT_TO_REVIEW")}
                 className="h-9 px-4 rounded-[8px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold"
               >
-                Ajukan Review
+                Ajukan Tinjauan
               </button>
             )}
 
@@ -205,7 +205,7 @@ export default function ApprovalPage() {
                 onClick={() => runAction("SUBMIT_TO_VP")}
                 className="h-9 px-4 rounded-[8px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold"
               >
-                Ajukan ke VP
+                Ajukan ke Waka
               </button>
             )}
 
@@ -344,7 +344,7 @@ export default function ApprovalPage() {
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] border border-slate-200 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
                       >
                         <Eye className="w-3 h-3" />
-                        <span>Diff</span>
+                        <span>Lihat</span>
                       </button>
                     </td>
                   </tr>
@@ -373,13 +373,13 @@ export default function ApprovalPage() {
             </div>
             <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <p className="text-[11px] font-bold text-slate-500 uppercase mb-1">Before</p>
+                <p className="text-[11px] font-bold text-slate-500 uppercase mb-1">Sebelum</p>
                 <pre className="p-3 rounded-[8px] bg-[#F8FAFC] border border-slate-200 text-[11px] overflow-auto max-h-64 font-mono-code">
                   {JSON.stringify(diffLog.beforeSnapshot ?? {}, null, 2)}
                 </pre>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-[#1E40AF] uppercase mb-1">After</p>
+                <p className="text-[11px] font-bold text-[#1E40AF] uppercase mb-1">Sesudah</p>
                 <pre className="p-3 rounded-[8px] bg-[#EFF6FF] border border-blue-200 text-[11px] overflow-auto max-h-64 font-mono-code">
                   {JSON.stringify(diffLog.afterSnapshot ?? {}, null, 2)}
                 </pre>

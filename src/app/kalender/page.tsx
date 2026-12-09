@@ -432,7 +432,7 @@ export default function KalenderWorkspacePage() {
                       className="h-8 px-3 rounded-[8px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>Auto-Resolve</span>
+                      <span>Atur Ulang Otomatis</span>
                     </button>
                   )}
                 </div>
@@ -447,6 +447,7 @@ export default function KalenderWorkspacePage() {
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"
+              aria-label="Cari agenda"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari agenda..."
@@ -455,6 +456,7 @@ export default function KalenderWorkspacePage() {
           </div>
 
           <select
+            aria-label="Filter Kurikulum"
             value={curriculumFilter}
             onChange={(e) => setCurriculumFilter(e.target.value)}
             className="h-9 px-3 text-xs border border-slate-200 rounded-[8px] bg-[#FFFFFF]"
@@ -466,6 +468,7 @@ export default function KalenderWorkspacePage() {
           </select>
 
           <select
+            aria-label="Filter Jenjang"
             value={gradeFilter}
             onChange={(e) => setGradeFilter(e.target.value)}
             className="h-9 px-3 text-xs border border-slate-200 rounded-[8px] bg-[#FFFFFF]"
@@ -477,6 +480,7 @@ export default function KalenderWorkspacePage() {
           </select>
 
           <select
+            aria-label="Filter Kampus"
             value={campusFilter}
             onChange={(e) => setCampusFilter(e.target.value)}
             className="h-9 px-3 text-xs border border-slate-200 rounded-[8px] bg-[#FFFFFF]"
@@ -514,7 +518,7 @@ export default function KalenderWorkspacePage() {
                   onClick={() => setCurrentMonth({ year: 2026, month: 9 })}
                   className="h-8 px-3 rounded-[6px] border border-slate-200 text-xs font-semibold text-[#1E40AF] hover:bg-[#EFF6FF]"
                 >
-                  Today
+                  Hari Ini
                 </button>
                 <button
                   type="button"
@@ -601,7 +605,25 @@ export default function KalenderWorkspacePage() {
           </div>
         ) : (
           <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] divide-y divide-slate-200">
-            {events.map((ev) => (
+            {events.length === 0 ? (
+              <div className="p-10 text-center space-y-3">
+                <CalendarIcon className="w-8 h-8 text-slate-300 mx-auto" />
+                <p className="text-xs font-medium text-slate-500">
+                  Belum ada agenda terdaftar
+                </p>
+                {canMutate && (
+                  <button
+                    type="button"
+                    onClick={() => openNewDrawer()}
+                    className="h-8 px-3.5 rounded-[8px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Tambah Agenda</span>
+                  </button>
+                )}
+              </div>
+            ) : (
+              events.map((ev) => (
               <div
                 key={ev.id}
                 onClick={() => openEditDrawer(ev)}
@@ -628,7 +650,8 @@ export default function KalenderWorkspacePage() {
                   {new Date(ev.endDate).toISOString().slice(0, 10)}
                 </div>
               </div>
-            ))}
+              ))
+            )}
           </div>
         )}
       </div>
@@ -643,6 +666,7 @@ export default function KalenderWorkspacePage() {
               </h2>
               <button
                 type="button"
+                aria-label="Tutup panel agenda"
                 onClick={() => setDrawerOpen(false)}
                 className="p-1 rounded-[6px] hover:bg-slate-100"
               >

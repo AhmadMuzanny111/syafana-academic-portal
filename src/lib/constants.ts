@@ -48,58 +48,58 @@ export const ROLE_META: Record<
 > = {
   ADMIN_AKADEMIK: {
     label: "Admin Akademik",
-    shortLabel: "Admin",
+    shortLabel: "Admin Akademik",
     demoEmail: "admin@syafana.sch.id",
-    description: "Penyusun draf kalender & operator SPARK",
+    description: "Penyusun draf kalender akademik",
   },
   GURU: {
     label: "Guru Bidang Studi",
     shortLabel: "Guru",
     demoEmail: "guru@syafana.sch.id",
-    description: "Review kalender & input nilai rapor 2.5",
+    description: "Tinjauan kalender & input nilai rapor",
   },
   WALI_KELAS: {
     label: "Wali Kelas",
     shortLabel: "Wali Kelas",
     demoEmail: "walikelas@syafana.sch.id",
-    description: "Verifikasi rapor & catatan perkembangan siswa",
+    description: "Verifikasi rapor & catatan siswa",
   },
   HEAD_LEVEL: {
-    label: "Head Level",
-    shortLabel: "Head Level",
+    label: "Koordinator Jenjang",
+    shortLabel: "Koord. Jenjang",
     demoEmail: "headlevel@syafana.sch.id",
-    description: "Koordinator jenjang Grade 7-9",
+    description: "Koordinator jenjang Kelas 7–9",
   },
   VP_AKADEMIK: {
-    label: "VP Akademik",
-    shortLabel: "VP Akademik",
+    label: "Wakil Kepala Akademik",
+    shortLabel: "Waka Akademik",
     demoEmail: "vp@syafana.sch.id",
-    description: "Pengajuan kalender & review rapor lintas kurikulum",
+    description: "Pengajuan kalender & tinjauan rapor",
   },
   PRINCIPAL: {
-    label: "Principal Secondary",
-    shortLabel: "Principal",
+    label: "Kepala Sekolah",
+    shortLabel: "Kepala Sekolah",
     demoEmail: "principal@syafana.sch.id",
-    description: "Pengesahan rapor & penandatangan kalender",
+    description: "Pengesahan rapor & kalender sekolah",
   },
   YAYASAN: {
     label: "Ketua Yayasan",
     shortLabel: "Yayasan",
     demoEmail: "yayasan@syafana.sch.id",
-    description: "Pengesahan final kalender & pembukaan revisi kebijakan",
+    description: "Pengesahan final kalender akademik",
   },
   ORANG_TUA: {
     label: "Orang Tua / Wali",
     shortLabel: "Orang Tua",
     demoEmail: "ortu.ahmad@syafana.sch.id",
-    description: "Akses jadwal resmi & rapor anak (Anti-IDOR)",
+    description: "Akses jadwal resmi & rapor anak",
   },
 };
 
 export const CALENDAR_STATUS_LABELS: Record<CalendarStatus, string> = {
-  DRAFT: "Draft Admin",
-  REVIEW_GURU: "Review Guru",
-  PENGAJUAN_VP: "Pengajuan VP",
+  DRAFT: "Draf Admin",
+  REVIEW_GURU: "Tinjauan Guru",
+  PENGAJUAN_VP: "Pengajuan Waka",
   APPROVED: "Disahkan Yayasan",
   REJECTED: "Revisi Ditolak",
   ARCHIVED: "Arsip",
@@ -114,9 +114,9 @@ export const RAPOR_STAGE_ORDER: RaporStatus[] = [
 ];
 
 export const RAPOR_STAGE_LABELS: Record<RaporStatus, string> = {
-  INPUT_GURU: "1. Input Guru Bidang Studi",
+  INPUT_GURU: "1. Input Guru",
   VERIFIKASI_WALIKELAS: "2. Verifikasi Wali Kelas",
-  REVIEW_VP: "3. Review VP Akademik",
-  PENGESAHAN_PRINCIPAL: "4. Pengesahan Principal",
-  DITERBITKAN_ORTU: "5. Diterbitkan ke Orang Tua",
+  REVIEW_VP: "3. Tinjauan Waka",
+  PENGESAHAN_PRINCIPAL: "4. Pengesahan Kepsek",
+  DITERBITKAN_ORTU: "5. Diterbitkan",
 };

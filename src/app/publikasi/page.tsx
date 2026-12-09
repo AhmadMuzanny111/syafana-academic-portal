@@ -197,7 +197,7 @@ export default function PublikasiPage() {
               </div>
               <div className="text-slate-500">
                 {currentYear?.version ?? "v1.0"} •{" "}
-                {currentYear ? CALENDAR_STATUS_LABELS[currentYear.status] : "DRAFT"}
+                {currentYear ? CALENDAR_STATUS_LABELS[currentYear.status] : "Draf Admin"}
               </div>
             </div>
           </div>
@@ -243,7 +243,7 @@ export default function PublikasiPage() {
             <div className="space-y-16">
               <div>
                 <p className="text-slate-600">Mengetahui,</p>
-                <p className="font-bold text-[#0F172A]">Principal Secondary BSD</p>
+                <p className="font-bold text-[#0F172A]">Kepala Sekolah</p>
               </div>
               <div className="border-t border-slate-900 pt-1.5 max-w-[220px] mx-auto">
                 <p className="font-semibold">H. Ahmad Fauzi, M.Pd</p>

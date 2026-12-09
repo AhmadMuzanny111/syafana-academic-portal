@@ -172,7 +172,7 @@ export default function RaporPage() {
     <AppShell onActorChange={setActor}>
       <div className="max-w-7xl mx-auto space-y-5">
         <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-5 flex items-center justify-between gap-3">
-          <h1 className="text-lg font-bold text-[#0F172A]">Rapor 2.5</h1>
+          <h1 className="text-lg font-bold text-[#0F172A]">Rapor Hasil Belajar</h1>
           {actor && (
             <span className="px-3 py-1 rounded-full bg-[#EFF6FF] border border-blue-200 text-xs font-semibold text-[#1E40AF]">
               {ROLE_META[actor.role].label}
@@ -426,11 +426,11 @@ export default function RaporPage() {
             )}
           </div>
 
-          {/* Right: 390x844 Mobile Preview Viewport */}
+          {/* Right: 390x844 Pratinjau Rapor Orang Tua */}
           <div className="xl:col-span-5 flex flex-col items-center">
             <div className="mb-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
               <Smartphone className="w-4 h-4 text-[#1D4ED8]" />
-              <span>Mobile Preview (390×844)</span>
+              <span>Pratinjau Rapor Orang Tua</span>
             </div>
 
             <div className="p-2.5 rounded-[44px] bg-slate-800 shadow-lg ring-1 ring-slate-700">
@@ -449,7 +449,7 @@ export default function RaporPage() {
                     </div>
                   </div>
                   <div className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                    PPB Mobile
+                    Portal Orang Tua
                   </div>
                   <div className="text-base font-bold mt-0.5">Rapor Hasil Belajar</div>
                 </div>
@@ -531,7 +531,7 @@ export default function RaporPage() {
                 <div className="bg-[#FFFFFF] border-t border-slate-200 px-5 pt-2.5 pb-2 flex flex-col items-center gap-2">
                   <div className="w-full flex items-center justify-between text-[10px] text-slate-500">
                     <span>Syafana Secondary BSD</span>
-                    <span className="font-bold text-[#1E40AF] font-mono-code">Rapor 2.5</span>
+                    <span className="font-bold text-[#1E40AF]">Rapor Hasil Belajar</span>
                   </div>
                   <div className="w-28 h-1 rounded-full bg-slate-300" />
                 </div>

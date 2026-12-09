@@ -46,7 +46,28 @@ export function guardErrorResponse(err: unknown): NextResponse {
  */
 export async function getActiveActor(): Promise<ActiveActor | null> {
   const session = await auth();
+  const cookieStore = await cookies();
+  const switchedRole = cookieStore.get("syafana_demo_role")?.value as Role | undefined;
+
   if (session?.user?.id) {
+    // Allow authenticated user to switch simulated role if cookie is set
+    if (switchedRole && switchedRole in ROLE_META) {
+      const switchedUser = await prisma.user.findUnique({
+        where: { email: ROLE_META[switchedRole].demoEmail },
+        select: { id: true, name: true, email: true, role: true, campus: true, isDemo: true },
+      });
+      if (switchedUser) {
+        return {
+          id: switchedUser.id,
+          name: switchedUser.name,
+          email: switchedUser.email,
+          role: switchedUser.role,
+          campus: switchedUser.campus,
+          isDemo: switchedUser.isDemo,
+        };
+      }
+    }
+
     const userRole = (session.user as { role?: Role }).role;
     if (userRole) {
       return {
@@ -60,29 +81,7 @@ export async function getActiveActor(): Promise<ActiveActor | null> {
     }
   }
 
-  const demoEnabled = process.env.NEXT_PUBLIC_ENABLE_DEMO_SWITCHER !== "false";
-  if (!demoEnabled) return null;
-
-  const cookieStore = await cookies();
-  const rawRole = cookieStore.get("syafana_demo_role")?.value as Role | undefined;
-  const targetRole: Role = rawRole && rawRole in ROLE_META ? rawRole : "ADMIN_AKADEMIK";
-
-  const demoEmail = ROLE_META[targetRole].demoEmail;
-  const demoUser = await prisma.user.findUnique({
-    where: { email: demoEmail },
-    select: { id: true, name: true, email: true, role: true, campus: true, isDemo: true },
-  });
-
-  if (!demoUser) return null;
-
-  return {
-    id: demoUser.id,
-    name: demoUser.name,
-    email: demoUser.email,
-    role: demoUser.role,
-    campus: demoUser.campus,
-    isDemo: true,
-  };
+  return null;
 }
 
 export async function requireActor(): Promise<ActiveActor> {
