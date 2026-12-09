@@ -119,11 +119,11 @@ export function AppShell({
               className="h-10 w-10 rounded-full bg-white p-0.5 object-contain shadow-sm ring-1 ring-slate-200 shrink-0"
             />
             <div className="min-w-0">
-              <div className="font-editorial font-bold text-lg sm:text-xl text-[#004A87] truncate">
+              <div className="font-editorial font-semibold text-lg md:text-xl text-[#004A87] truncate">
                 Syafana Academic Portal
               </div>
               <div className="text-sm text-[#334155] truncate">
-                Secondary-BSD • TA 2026/2027
+                Secondary BSD
               </div>
             </div>
           </Link>
@@ -218,10 +218,10 @@ export function AppShell({
               <Lock className="w-6 h-6" />
             </div>
             <div className="space-y-2">
-              <h1 className="font-editorial text-2xl font-bold text-[#004A87]">
+              <h1 className="font-editorial text-2xl md:text-3xl font-semibold leading-snug text-[#004A87]">
                 Akses Halaman Terbatas
               </h1>
-              <p className="text-base text-[#334155] leading-relaxed">
+              <p className="text-base text-[#334155] leading-[1.6]">
                 Silakan masuk menggunakan akun sekolah Anda untuk membuka halaman ini.
               </p>
             </div>

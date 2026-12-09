@@ -61,11 +61,11 @@ function LoginFormContent() {
                 height={150}
                 className="h-16 w-auto object-contain mx-auto mb-3"
               />
-              <h1 className="font-editorial text-2xl font-bold text-[#004A87]">
+              <h1 className="font-editorial text-2xl md:text-3xl font-semibold leading-snug text-[#004A87]">
                 Masuk ke Portal
               </h1>
-              <p className="text-sm text-[#334155]">
-                Secondary-BSD • Tahun Ajaran 2026/2027
+              <p className="text-sm text-[#334155] mt-1">
+                Secondary BSD — Tahun Ajaran 2026/2027
               </p>
             </div>
 

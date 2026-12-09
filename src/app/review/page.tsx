@@ -132,7 +132,7 @@ export default function ReviewPage() {
     <AppShell onActorChange={setActor}>
       <div className="space-y-6">
         <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 flex items-center justify-between">
-          <h1 className="font-editorial text-3xl font-bold text-[#004A87]">
+          <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87]">
             Tinjauan & Masukan
           </h1>
           <span className="px-3.5 py-1.5 rounded-full bg-[#0072BC] text-white text-sm font-bold">
@@ -230,10 +230,10 @@ export default function ReviewPage() {
                         {formatHumanLabel(t.status)}
                       </span>
                       <span className="text-sm font-medium text-[#334155]">
-                        {t.author.name} • {formatHumanLabel(t.authorRole)}
+                        {t.author.name} — {formatHumanLabel(t.authorRole)}
                       </span>
                     </div>
-                    <h2 className="font-editorial text-xl font-bold text-[#0F172A]">
+                    <h2 className="font-editorial text-xl md:text-2xl font-semibold text-[#0F172A]">
                       {t.title}
                     </h2>
                   </div>
@@ -262,7 +262,7 @@ export default function ReviewPage() {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[#334155] mb-1.5">
                         <span className="font-bold text-[#0F172A]">
-                          {r.author.name} • {formatHumanLabel(r.authorRole)}
+                          {r.author.name} — {formatHumanLabel(r.authorRole)}
                         </span>
                         <span>{formatNaturalDateTime(r.createdAt)}</span>
                       </div>

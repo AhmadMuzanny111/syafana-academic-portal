@@ -139,11 +139,11 @@ export default function DashboardOverviewPage() {
       <div className="space-y-8">
         {/* Page Header */}
         <div className="animate-bouncy-in border-b border-slate-300/80 pb-5">
-          <h1 className="font-editorial text-3xl sm:text-4xl font-bold text-[#004A87] tracking-tight">
+          <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87] tracking-tight">
             Ringkasan Akademik
           </h1>
-          <p className="text-base text-[#334155] mt-1">
-            Syafana Islamic School Secondary BSD • Tahun Ajaran 2026/2027
+          <p className="text-base leading-[1.6] text-[#334155] mt-1">
+            Syafana Islamic School Secondary BSD — Tahun Ajaran 2026/2027
           </p>
         </div>
 
@@ -314,7 +314,7 @@ export default function DashboardOverviewPage() {
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Calendar className="w-5 h-5 text-[#0072BC]" />
-                <h2 className="font-editorial text-xl font-bold text-[#004A87]">
+                <h2 className="font-editorial text-xl md:text-2xl font-semibold text-[#004A87]">
                   Agenda Terdekat
                 </h2>
               </div>
@@ -375,7 +375,7 @@ export default function DashboardOverviewPage() {
                             {formatHumanLabel(ev.campus)}
                           </span>
                         </div>
-                        <h3 className="font-editorial text-base font-bold text-[#0F172A] truncate">
+                        <h3 className="font-editorial text-lg font-semibold text-[#0F172A] truncate">
                           {ev.title}
                         </h3>
                         <p className="text-sm text-[#334155]">
@@ -406,7 +406,7 @@ export default function DashboardOverviewPage() {
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <FileText className="w-5 h-5 text-[#0072BC]" />
-                <h2 className="font-editorial text-xl font-bold text-[#004A87]">
+                <h2 className="font-editorial text-xl md:text-2xl font-semibold text-[#004A87]">
                   Progres Rapor per Kelas
                 </h2>
               </div>

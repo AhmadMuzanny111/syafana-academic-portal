@@ -15,9 +15,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Syafana Academic Portal — Secondary-BSD • TA 2026/2027",
+  title: "Syafana Academic Portal — Secondary BSD (TA 2026/2027)",
   description:
-    "Portal Akademik Terpadu Syafana Islamic School Secondary-BSD untuk Kalender Akademik dan Rapor Hasil Belajar.",
+    "Portal Akademik Terpadu Syafana Islamic School Secondary BSD untuk Kalender Akademik dan Rapor Hasil Belajar.",
 };
 
 export default function RootLayout({
@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${lora.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-[#F4F8FB] text-[#0F172A] antialiased font-sans text-base leading-relaxed">
+      <body className="min-h-screen bg-[#F4F8FB] text-[#0F172A] antialiased font-sans text-base leading-[1.6]">
         {children}
       </body>
     </html>

@@ -188,7 +188,7 @@ export default function RaporPage() {
       <div className="space-y-6">
         {/* Header */}
         <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-editorial text-3xl font-bold text-[#004A87]">
+          <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87]">
             Rapor Hasil Belajar
           </h1>
           {actor && (
@@ -255,8 +255,8 @@ export default function RaporPage() {
                   <div className="font-editorial text-base font-bold text-[#0F172A]">
                     {rc.student.name}
                   </div>
-                  <div className="text-sm text-[#334155] mt-0.5">
-                    {rc.student.className} • NIS {rc.student.nis}
+                  <div className="text-sm text-[#334155] mt-1">
+                    Kelas {rc.student.className} — NIS {rc.student.nis}
                   </div>
                   <div className="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-[#0072BC] text-white text-xs font-semibold">
                     {formatHumanLabel(rc.status)}
@@ -473,21 +473,21 @@ export default function RaporPage() {
                     className="h-16 w-auto object-contain mx-auto"
                   />
                   <p className="text-sm font-semibold text-[#334155]">
-                    Secondary-BSD • Laporan Hasil Belajar Siswa
+                    Secondary BSD — Laporan Hasil Belajar Siswa
                   </p>
                 </div>
 
                 {/* Student Identity */}
                 <div className="border-b border-slate-300/80 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <div className="text-sm font-bold text-[#0072BC] uppercase tracking-wider">
-                      Syafana Islamic School • {activeRapor.student.campus}
+                    <div className="text-sm font-bold text-[#004A87] uppercase tracking-wider">
+                      Syafana Islamic School — {activeRapor.student.campus}
                     </div>
-                    <h3 className="font-editorial text-2xl font-bold text-[#0F172A] mt-1">
+                    <h3 className="font-editorial text-xl md:text-2xl font-semibold text-[#0F172A] mt-1">
                       {activeRapor.student.name}
                     </h3>
                     <p className="text-base text-[#334155] mt-1">
-                      NIS {activeRapor.student.nis} • {activeRapor.student.className} • Semester{" "}
+                      NIS {activeRapor.student.nis} — Kelas {activeRapor.student.className} — Semester{" "}
                       {activeRapor.semester} {activeRapor.academicYear.code}
                     </p>
                   </div>
@@ -663,8 +663,8 @@ export default function RaporPage() {
                   <div className="font-editorial text-xl font-bold text-[#0F172A]">
                     {activeRapor.student.name}
                   </div>
-                  <div className="text-sm text-[#334155]">
-                    {activeRapor.student.className} • NIS {activeRapor.student.nis} • Semester{" "}
+                  <div className="text-sm text-[#334155] mt-0.5">
+                    Kelas {activeRapor.student.className} — NIS {activeRapor.student.nis} — Semester{" "}
                     {activeRapor.semester} {activeRapor.academicYear.code}
                   </div>
                 </div>

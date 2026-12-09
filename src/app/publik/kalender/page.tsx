@@ -124,10 +124,10 @@ export default function PublicCalendarPage() {
             <div className="hidden md:block w-px h-12 bg-slate-300 shrink-0" />
 
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#004A87]">
+              <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87]">
                 Kalender Akademik Resmi
               </h1>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-[#004A87] text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-[#004A87] text-[0.8125rem] font-bold">
                 <Globe className="w-3.5 h-3.5 text-[#0072BC]" />
                 <span>Portal Publik</span>
               </span>
@@ -147,10 +147,13 @@ export default function PublicCalendarPage() {
       <main className="max-w-6xl mx-auto p-4 lg:p-8 space-y-6">
         {academicYear && (
           <div className="animate-bouncy-in bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <CheckCircle2 className="w-5 h-5 text-[#0072BC] shrink-0" />
-              <span className="font-editorial text-lg font-bold text-[#004A87]">
-                {academicYear.label} • Disetujui Yayasan
+              <span className="font-editorial text-lg md:text-xl font-semibold text-[#004A87]">
+                {academicYear.label}
+              </span>
+              <span className="px-3 py-1 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-[#004A87] text-[0.8125rem] font-bold">
+                Disetujui Yayasan
               </span>
             </div>
             <span className="text-sm font-bold text-[#334155]">{events.length} Agenda</span>
@@ -231,7 +234,7 @@ export default function PublicCalendarPage() {
                         {formatHumanLabel(ev.campus)}
                       </span>
                     </div>
-                    <h3 className="font-editorial text-lg font-bold text-[#0F172A]">
+                    <h3 className="font-editorial text-lg md:text-xl font-semibold text-[#0F172A]">
                       {ev.title}
                     </h3>
                   </div>

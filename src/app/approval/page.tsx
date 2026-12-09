@@ -125,14 +125,18 @@ export default function ApprovalPage() {
     <AppShell onActorChange={setActor}>
       <div className="space-y-6">
         <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h1 className="font-editorial text-3xl font-bold text-[#004A87]">
+          <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87]">
             Persetujuan Yayasan
           </h1>
           {academicYear && (
-            <span className="px-4 py-1.5 rounded-full bg-[#0072BC] text-white text-sm font-bold">
-              {academicYear.code} • {academicYear.version} •{" "}
-              {formatHumanLabel(academicYear.status)}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#0072BC] text-white text-sm font-bold">
+                {academicYear.code} ({academicYear.version})
+              </span>
+              <span className="px-3.5 py-1.5 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-[#004A87] text-sm font-bold">
+                {formatHumanLabel(academicYear.status)}
+              </span>
+            </div>
           )}
         </div>
 

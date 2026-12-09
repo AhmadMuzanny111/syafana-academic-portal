@@ -330,14 +330,19 @@ export default function KalenderWorkspacePage() {
         {/* Header */}
         <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
-            <h1 className="font-editorial text-3xl font-bold text-[#004A87]">
+            <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87]">
               Kalender Kerja
             </h1>
             {academicYear && (
-              <p className="text-sm font-semibold text-[#334155]">
-                {academicYear.label} • {academicYear.version} •{" "}
-                {formatHumanLabel(academicYear.status)}
-              </p>
+              <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#334155]">
+                <span>{academicYear.label}</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#004A87] text-[0.8125rem] font-bold">
+                  {academicYear.version}
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-[#0F172A] text-[0.8125rem] font-bold">
+                  {formatHumanLabel(academicYear.status)}
+                </span>
+              </div>
             )}
           </div>
 
@@ -422,7 +427,7 @@ export default function KalenderWorkspacePage() {
                 >
                   <div className="space-y-1">
                     <div className="text-sm font-bold text-[#0F172A]">
-                      {formatNaturalDate(c.dateKey)} • {formatHumanLabel(c.affectedGrade)}
+                      {formatNaturalDate(c.dateKey)} — {formatHumanLabel(c.affectedGrade)}
                     </div>
                     <div className="text-base font-semibold text-[#334155]">
                       {c.eventA.title} ↔ {c.eventB.title}
@@ -662,7 +667,7 @@ export default function KalenderWorkspacePage() {
                         </span>
                       </div>
                       <span className="text-sm font-semibold text-[#334155] shrink-0">
-                        {formatHumanLabel(ev.grade)} • {formatHumanLabel(ev.campus)}
+                        {formatHumanLabel(ev.grade)} — {formatHumanLabel(ev.campus)}
                       </span>
                     </div>
                   ))}
@@ -760,7 +765,7 @@ export default function KalenderWorkspacePage() {
                   </div>
                   {liveDrawerConflicts.map((c) => (
                     <p key={c.id} className="text-sm text-[#0F172A]">
-                      • {c.title}
+                      {c.title}
                     </p>
                   ))}
                 </div>

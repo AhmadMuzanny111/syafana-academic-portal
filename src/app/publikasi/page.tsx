@@ -96,7 +96,7 @@ export default function PublikasiPage() {
     <AppShell onActorChange={setActor}>
       <div className="space-y-6">
         <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h1 className="font-editorial text-3xl font-bold text-[#004A87]">
+          <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87]">
             Publikasi & Arsip
           </h1>
           <button
@@ -205,7 +205,7 @@ export default function PublikasiPage() {
                 {currentYear?.label ?? "Tahun Ajaran 2026/2027"}
               </div>
               <div className="text-[#334155]">
-                {currentYear?.version ?? "v1.0"} •{" "}
+                {currentYear?.version ?? "v1.0"} —{" "}
                 {currentYear ? formatHumanLabel(currentYear.status) : "Draf Admin"}
               </div>
             </div>
