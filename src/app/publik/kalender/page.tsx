@@ -59,49 +59,46 @@ export default function PublicCalendarPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#0F172A]">
-      {/* Syafana Navy Institutional Header + Banner */}
-      <header className="bg-[#163A63] text-white border-b border-slate-800">
-        <div className="max-w-6xl mx-auto px-4 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Image
-              src="/images/syafana-logo.jpeg"
-              alt="Logo Syafana Islamic School"
-              width={48}
-              height={48}
-              className="w-12 h-12 rounded-[8px] object-cover border border-white/25 shrink-0"
-            />
+      {/* Clean Light Editorial Header */}
+      <header className="bg-gradient-to-r from-white via-[#F8FAFC] to-[#EFF6FF] border-b-2 border-[#163A63]">
+        <div className="h-1 bg-[#D97724]" />
+        <div className="max-w-6xl mx-auto px-4 lg:px-8 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
+            <div className="py-1 shrink-0">
+              <Image
+                src="/images/syafana-banner.jpeg"
+                alt="Syafana Islamic School"
+                width={588}
+                height={150}
+                className="h-14 md:h-16 w-auto object-contain"
+              />
+            </div>
+
+            <div className="hidden md:block w-px h-12 bg-slate-300 shrink-0" />
+
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-editorial text-xl sm:text-2xl font-bold text-white">
-                  Syafana Islamic School • Secondary-BSD
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#163A63]">
+                  Kalender Akademik Resmi
                 </h1>
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#D97724] text-white text-xs font-bold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D97724] text-white text-xs font-bold">
                   <Globe className="w-3.5 h-3.5" />
                   <span>Portal Publik</span>
                 </span>
               </div>
-              <p className="text-sm text-slate-200 mt-0.5">Kalender Akademik Resmi</p>
+              <p className="text-sm font-medium text-[#334155] mt-1">
+                Secondary-BSD • Tahun Ajaran 2026/2027
+              </p>
             </div>
           </div>
 
           <Link
             href="/"
-            className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-[8px] bg-white text-[#163A63] text-sm font-bold hover:bg-slate-100 transition-colors self-start sm:self-auto"
+            className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-[8px] border border-[#163A63] text-[#163A63] hover:bg-[#163A63] hover:text-white text-sm font-bold transition self-start lg:self-auto shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Kembali ke Beranda</span>
           </Link>
-        </div>
-        <div className="max-w-6xl mx-auto px-4 lg:px-8 pb-5">
-          <div className="rounded-[10px] overflow-hidden border border-white/20 bg-white">
-            <Image
-              src="/images/syafana-banner.jpeg"
-              alt="Spanduk Resmi Syafana Islamic School"
-              width={1176}
-              height={300}
-              className="w-full h-28 sm:h-36 object-cover"
-            />
-          </div>
         </div>
       </header>
 

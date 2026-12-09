@@ -51,24 +51,22 @@ function LoginFormContent() {
     <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center p-4">
       <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 bg-[#FFFFFF] border border-slate-300/80 rounded-[12px] overflow-hidden">
         {/* Left: Login Form */}
-        <div className="p-8 border-b md:border-b-0 md:border-r border-slate-300/80 flex flex-col justify-between">
+        <div className="p-8 bg-white border-b md:border-b-0 md:border-r border-slate-300/80 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-3.5 mb-6">
+            <div className="mb-6 pb-4 border-b border-slate-200 text-center">
               <Image
-                src="/images/syafana-logo.jpeg"
-                alt="Logo Syafana Islamic School"
-                width={48}
-                height={48}
-                className="w-12 h-12 rounded-[8px] object-cover border border-slate-300/80 shrink-0"
+                src="/images/syafana-banner.jpeg"
+                alt="Syafana Islamic School"
+                width={588}
+                height={150}
+                className="h-16 w-auto object-contain mx-auto mb-3"
               />
-              <div>
-                <h1 className="font-editorial text-2xl font-bold text-[#163A63]">
-                  Masuk ke Portal
-                </h1>
-                <p className="text-sm text-[#334155]">
-                  Syafana Islamic School • Secondary-BSD
-                </p>
-              </div>
+              <h1 className="font-editorial text-2xl font-bold text-[#163A63]">
+                Masuk ke Portal
+              </h1>
+              <p className="text-sm text-[#334155]">
+                Secondary-BSD • Tahun Ajaran 2026/2027
+              </p>
             </div>
 
             {authRequired && (
@@ -148,18 +146,8 @@ function LoginFormContent() {
           </div>
         </div>
 
-        {/* Right: Welcome Banner + Quick-Fill Role List */}
+        {/* Right: Quick-Fill Role List */}
         <div className="p-8 bg-[#FAF9F6] space-y-5">
-          <div className="rounded-[8px] overflow-hidden border border-slate-300/80 bg-white">
-            <Image
-              src="/images/syafana-banner.jpeg"
-              alt="Banner Syafana Islamic School Secondary-BSD"
-              width={588}
-              height={150}
-              className="w-full h-24 object-cover"
-            />
-          </div>
-
           <div className="flex items-center justify-between">
             <div className="inline-flex items-center gap-2 text-base font-bold text-[#163A63]">
               <UserCheck className="w-5 h-5" />

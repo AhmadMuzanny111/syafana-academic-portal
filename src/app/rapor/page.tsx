@@ -461,40 +461,34 @@ export default function RaporPage() {
                 </div>
               </div>
 
-              <div className="p-8 space-y-6">
-                {/* Official Syafana Report Header Banner */}
-                <div className="rounded-[8px] overflow-hidden border border-slate-300/80 bg-white">
+              <div className="p-8 space-y-6 bg-white">
+                {/* Formal Academic Letterhead Banner + Double Line */}
+                <div className="border-b-4 border-double border-[#163A63] pb-5 text-center space-y-2">
                   <Image
                     src="/images/syafana-banner.jpeg"
                     alt="Kepala Surat Resmi Syafana Islamic School"
-                    width={1176}
-                    height={300}
-                    className="w-full h-24 sm:h-28 object-cover"
+                    width={588}
+                    height={150}
+                    className="h-16 w-auto object-contain mx-auto"
                   />
+                  <p className="text-sm font-semibold text-[#334155]">
+                    Secondary-BSD • Laporan Hasil Belajar Siswa
+                  </p>
                 </div>
 
                 {/* Student Identity */}
-                <div className="border-b-2 border-[#163A63] pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-start gap-4">
-                    <Image
-                      src="/images/syafana-logo.jpeg"
-                      alt="Logo Syafana Islamic School"
-                      width={56}
-                      height={56}
-                      className="w-14 h-14 rounded-[8px] object-cover border border-slate-300/80 shrink-0"
-                    />
-                    <div>
-                      <div className="text-sm font-bold text-[#163A63] uppercase tracking-wider">
-                        Syafana Islamic School • {activeRapor.student.campus}
-                      </div>
-                      <h3 className="font-editorial text-2xl font-bold text-[#0F172A] mt-1">
-                        {activeRapor.student.name}
-                      </h3>
-                      <p className="text-base text-[#334155] mt-1">
-                        NIS {activeRapor.student.nis} • {activeRapor.student.className} • Semester{" "}
-                        {activeRapor.semester} {activeRapor.academicYear.code}
-                      </p>
+                <div className="border-b border-slate-300/80 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <div className="text-sm font-bold text-[#163A63] uppercase tracking-wider">
+                      Syafana Islamic School • {activeRapor.student.campus}
                     </div>
+                    <h3 className="font-editorial text-2xl font-bold text-[#0F172A] mt-1">
+                      {activeRapor.student.name}
+                    </h3>
+                    <p className="text-base text-[#334155] mt-1">
+                      NIS {activeRapor.student.nis} • {activeRapor.student.className} • Semester{" "}
+                      {activeRapor.semester} {activeRapor.academicYear.code}
+                    </p>
                   </div>
                   <div className="sm:text-right space-y-1">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#163A63] text-white text-xs font-bold">

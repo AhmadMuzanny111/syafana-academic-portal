@@ -114,9 +114,9 @@ export function AppShell({
             <Image
               src="/images/syafana-logo.jpeg"
               alt="Logo Syafana Islamic School"
-              width={44}
-              height={44}
-              className="w-11 h-11 rounded-[8px] object-cover border border-slate-300/80 shrink-0"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-full bg-white p-0.5 object-contain shadow-sm ring-1 ring-slate-200 shrink-0"
             />
             <div className="min-w-0">
               <div className="font-editorial font-bold text-lg sm:text-xl text-[#163A63] truncate">
