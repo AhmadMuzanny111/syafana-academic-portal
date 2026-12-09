@@ -25,6 +25,7 @@ export function middleware(req: NextRequest) {
   if (!hasSessionCookie) {
     const loginUrl = new URL("/login", req.url);
     loginUrl.searchParams.set("callbackUrl", pathname);
+    loginUrl.searchParams.set("reason", "auth_required");
     return NextResponse.redirect(loginUrl);
   }
 

@@ -1,8 +1,6 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { CalendarStatus, RaporStatus, Role } from "@prisma/client";
 import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
 import { RAPOR_STAGE_ORDER, ROLE_META } from "@/lib/constants";
 
 export interface ActiveActor {
@@ -46,42 +44,19 @@ export function guardErrorResponse(err: unknown): NextResponse {
  */
 export async function getActiveActor(): Promise<ActiveActor | null> {
   const session = await auth();
-  const cookieStore = await cookies();
-  const switchedRole = cookieStore.get("syafana_demo_role")?.value as Role | undefined;
+  if (!session?.user?.id) return null;
 
-  if (session?.user?.id) {
-    // Allow authenticated user to switch simulated role if cookie is set
-    if (switchedRole && switchedRole in ROLE_META) {
-      const switchedUser = await prisma.user.findUnique({
-        where: { email: ROLE_META[switchedRole].demoEmail },
-        select: { id: true, name: true, email: true, role: true, campus: true, isDemo: true },
-      });
-      if (switchedUser) {
-        return {
-          id: switchedUser.id,
-          name: switchedUser.name,
-          email: switchedUser.email,
-          role: switchedUser.role,
-          campus: switchedUser.campus,
-          isDemo: switchedUser.isDemo,
-        };
-      }
-    }
+  const userRole = (session.user as { role?: Role }).role;
+  if (!userRole) return null;
 
-    const userRole = (session.user as { role?: Role }).role;
-    if (userRole) {
-      return {
-        id: session.user.id,
-        name: session.user.name ?? "Pengguna Syafana",
-        email: session.user.email ?? "",
-        role: userRole,
-        campus: (session.user as { campus?: string | null }).campus ?? null,
-        isDemo: Boolean((session.user as { isDemo?: boolean }).isDemo),
-      };
-    }
-  }
-
-  return null;
+  return {
+    id: session.user.id,
+    name: session.user.name ?? "Pengguna Syafana",
+    email: session.user.email ?? "",
+    role: userRole,
+    campus: (session.user as { campus?: string | null }).campus ?? null,
+    isDemo: Boolean((session.user as { isDemo?: boolean }).isDemo),
+  };
 }
 
 export async function requireActor(): Promise<ActiveActor> {

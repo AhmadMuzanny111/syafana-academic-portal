@@ -8,6 +8,7 @@ import {
   Download,
   Lock,
   Save,
+  Send,
   Signal,
   Smartphone,
   Wifi,
@@ -426,11 +427,11 @@ export default function RaporPage() {
             )}
           </div>
 
-          {/* Right: 390x844 Pratinjau Rapor Orang Tua */}
+          {/* Right: 390x844 Status & Pratinjau Rapor Siswa */}
           <div className="xl:col-span-5 flex flex-col items-center">
             <div className="mb-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
               <Smartphone className="w-4 h-4 text-[#1D4ED8]" />
-              <span>Pratinjau Rapor Orang Tua</span>
+              <span>Status & Pratinjau Rapor Siswa</span>
             </div>
 
             <div className="p-2.5 rounded-[44px] bg-slate-800 shadow-lg ring-1 ring-slate-700">
@@ -514,8 +515,32 @@ export default function RaporPage() {
 
                       <button
                         type="button"
+                        disabled={activeRapor.status !== "DITERBITKAN_ORTU"}
+                        title={
+                          activeRapor.status === "DITERBITKAN_ORTU"
+                            ? "Kirim notifikasi rapor ke orang tua"
+                            : "Aktif setelah tahap Diterbitkan"
+                        }
+                        onClick={() =>
+                          setFeedback({
+                            type: "ok",
+                            msg: `Notifikasi rapor ${activeRapor.student.name} terkirim ke orang tua.`,
+                          })
+                        }
+                        className={`w-full h-10 rounded-[10px] text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors ${
+                          activeRapor.status === "DITERBITKAN_ORTU"
+                            ? "bg-[#1D4ED8] hover:bg-[#1E40AF] text-white"
+                            : "bg-slate-200 text-slate-500 cursor-not-allowed"
+                        }`}
+                      >
+                        <Send className="w-3.5 h-3.5" />
+                        <span>Kirim Rapor ke Orang Tua</span>
+                      </button>
+
+                      <button
+                        type="button"
                         onClick={() => window.print()}
-                        className="w-full h-10 rounded-[10px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold inline-flex items-center justify-center gap-2"
+                        className="w-full h-9 rounded-[10px] border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center justify-center gap-2"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Unduh Rapor PDF</span>

@@ -11,16 +11,16 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Clock,
   FileText,
   Globe,
-  Layers,
   Lock,
+  Plus,
   Send,
-  Smartphone,
 } from "lucide-react";
 import { AppShell, ClientActor } from "@/components/AppShell";
-import { CURRICULUM_META, GRADE_LABELS } from "@/lib/constants";
-import { Curriculum, GradeLevel } from "@prisma/client";
+import { CURRICULUM_META, GRADE_LABELS, RAPOR_STAGE_ORDER } from "@/lib/constants";
+import { Curriculum, GradeLevel, RaporStatus } from "@prisma/client";
 
 interface PreviewEvent {
   id: string;
@@ -32,7 +32,7 @@ interface PreviewEvent {
 
 interface PreviewRapor {
   id: string;
-  status: string;
+  status: RaporStatus;
   student: {
     name: string;
     grade: GradeLevel;
@@ -62,6 +62,7 @@ const RAPOR_DOTS = ["Input Guru", "Verifikasi", "Tinjauan", "Pengesahan", "Diter
 export default function DashboardOverviewPage() {
   const [actor, setActor] = useState<ClientActor | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [pendingApprovalCount, setPendingApprovalCount] = useState<number>(0);
   const [events, setEvents] = useState<PreviewEvent[]>([]);
   const [conflictCount, setConflictCount] = useState(0);
   const [raporList, setRaporList] = useState<PreviewRapor[]>([]);
@@ -74,6 +75,7 @@ export default function DashboardOverviewPage() {
         .then((pub) => {
           setEvents(pub?.events ?? []);
           setConflictCount(0);
+          setRaporList([]);
         })
         .catch(() => {});
       return;
@@ -119,15 +121,28 @@ export default function DashboardOverviewPage() {
   }
 
   const featuredRapor = raporList[0] ?? null;
+  const raporStageIdx = featuredRapor
+    ? RAPOR_STAGE_ORDER.indexOf(featuredRapor.status)
+    : 0;
+  const isRaporPublished = featuredRapor?.status === "DITERBITKAN_ORTU";
   const avgScore = featuredRapor?.subjects?.length
     ? (
         featuredRapor.subjects.reduce((acc, s) => acc + s.score, 0) /
         featuredRapor.subjects.length
       ).toFixed(1)
-    : "88.5";
+    : "—";
+
+  const monthEvents = events.filter((ev) => {
+    const d = new Date(ev.startDate);
+    return d.getUTCFullYear() === calMonth.year && d.getUTCMonth() === calMonth.month;
+  });
 
   return (
-    <AppShell onActorChange={setActor} onAuthChange={setIsAuthenticated}>
+    <AppShell
+      onActorChange={setActor}
+      onAuthChange={setIsAuthenticated}
+      onPendingChange={setPendingApprovalCount}
+    >
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Prominent Login CTA when Unauthenticated */}
         {!isAuthenticated && (
@@ -165,24 +180,44 @@ export default function DashboardOverviewPage() {
           </div>
         )}
 
-        {/* Top Row: 4 Interactive KPI Cards with ArrowUpRight & Hover Affordance */}
+        {/* Top Row: 4 Interactive KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Link
-            href="/kalender"
-            className="group relative bg-[#FFFFFF] border border-slate-200 hover:border-blue-400 hover:shadow-sm transition rounded-[10px] p-5 flex items-center justify-between"
-          >
-            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1D4ED8] absolute top-3 right-3 transition-colors" />
-            <div>
-              <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
-                {events.length}
+          {/* Card 1: Agenda Terdaftar */}
+          <div className="bg-[#FFFFFF] border border-slate-200 hover:border-blue-400 hover:shadow-sm transition rounded-[10px] p-5 relative">
+            <Link
+              href="/kalender"
+              aria-label="Buka Kalender Kerja untuk Agenda Terdaftar"
+              className="flex items-center justify-between"
+            >
+              <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 absolute top-3 right-3" />
+              <div>
+                {events.length === 0 ? (
+                  <div className="text-xs font-semibold text-slate-600">
+                    Belum ada agenda aktif
+                  </div>
+                ) : (
+                  <div className="text-2xl font-bold text-[#0F172A] tabular-nums">
+                    {events.length}
+                  </div>
+                )}
+                <div className="text-xs font-medium text-slate-500 mt-0.5">Agenda Terdaftar</div>
               </div>
-              <div className="text-xs font-medium text-slate-500 mt-0.5">Agenda Terdaftar</div>
-            </div>
-            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mr-2">
-              <Calendar className="w-5 h-5" />
-            </div>
-          </Link>
+              <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mr-2 shrink-0">
+                <Calendar className="w-5 h-5" />
+              </div>
+            </Link>
+            {events.length === 0 && (
+              <Link
+                href="/kalender"
+                className="mt-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-[11px] font-semibold"
+              >
+                <Plus className="w-3 h-3" />
+                <span>Tambah Agenda</span>
+              </Link>
+            )}
+          </div>
 
+          {/* Card 2: Kurikulum */}
           <Link
             href="/kalender"
             className="group relative bg-[#FFFFFF] border border-slate-200 hover:border-blue-400 hover:shadow-sm transition rounded-[10px] p-5 flex items-center justify-between"
@@ -190,13 +225,16 @@ export default function DashboardOverviewPage() {
             <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1D4ED8] absolute top-3 right-3 transition-colors" />
             <div>
               <div className="text-2xl font-bold text-[#0F172A] tabular-nums">3</div>
-              <div className="text-xs font-medium text-slate-500 mt-0.5">Kurikulum</div>
+              <div className="text-xs font-medium text-slate-500 mt-0.5">
+                Kurikulum (Nasional, Cambridge, Al-Azhar)
+              </div>
             </div>
-            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mr-2">
+            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mr-2 shrink-0">
               <BookOpen className="w-5 h-5" />
             </div>
           </Link>
 
+          {/* Card 3: Bentrok Jadwal */}
           <Link
             href="/kalender"
             className="group relative bg-[#FFFFFF] border border-slate-200 hover:border-blue-400 hover:shadow-sm transition rounded-[10px] p-5 flex items-center justify-between"
@@ -213,7 +251,7 @@ export default function DashboardOverviewPage() {
               <div className="text-xs font-medium text-slate-500 mt-0.5">Bentrok Jadwal</div>
             </div>
             <div
-              className={`w-10 h-10 rounded-[8px] flex items-center justify-center mr-2 ${
+              className={`w-10 h-10 rounded-[8px] flex items-center justify-center mr-2 shrink-0 ${
                 conflictCount > 0 ? "bg-rose-50 text-rose-600" : "bg-[#EFF6FF] text-[#1D4ED8]"
               }`}
             >
@@ -221,17 +259,33 @@ export default function DashboardOverviewPage() {
             </div>
           </Link>
 
+          {/* Card 4: Menunggu Persetujuan */}
           <Link
             href="/approval"
-            className="group relative bg-[#FFFFFF] border border-slate-200 hover:border-blue-400 hover:shadow-sm transition rounded-[10px] p-5 flex items-center justify-between"
+            className={`group relative bg-[#FFFFFF] rounded-[10px] p-5 flex items-center justify-between transition hover:shadow-sm ${
+              pendingApprovalCount > 0
+                ? "border-2 border-[#1D4ED8] hover:border-[#1E40AF]"
+                : "border border-slate-200 hover:border-blue-400"
+            }`}
           >
-            <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#1D4ED8] absolute top-3 right-3 transition-colors" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#1D4ED8] absolute top-3 right-3" />
             <div>
-              <div className="text-2xl font-bold text-[#0F172A] tabular-nums">5</div>
-              <div className="text-xs font-medium text-slate-500 mt-0.5">Tahap Persetujuan</div>
+              <div className="flex items-center gap-2">
+                <span className="text-2xl font-bold text-[#0F172A] tabular-nums">
+                  {pendingApprovalCount}
+                </span>
+                {pendingApprovalCount > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-[#1D4ED8] text-white text-[10px] font-bold">
+                    Perlu ditinjau
+                  </span>
+                )}
+              </div>
+              <div className="text-xs font-medium text-slate-500 mt-0.5">
+                Menunggu Persetujuan
+              </div>
             </div>
-            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mr-2">
-              <Layers className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-[8px] bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mr-2 shrink-0">
+              <Clock className="w-5 h-5" />
             </div>
           </Link>
         </div>
@@ -294,48 +348,69 @@ export default function DashboardOverviewPage() {
               </div>
             </div>
 
-            {/* Compact Monthly Grid */}
-            <div className="p-4">
-              <div className="grid grid-cols-7 text-center text-[10px] font-bold text-slate-400 uppercase pb-2">
-                {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d) => (
-                  <div key={d}>{d}</div>
-                ))}
-              </div>
-              <div className="grid grid-cols-7 gap-1">
-                {monthCells.map((cell, idx) => {
-                  if (!cell) {
-                    return <div key={`e-${idx}`} className="h-14 rounded-[6px] bg-slate-50/60" />;
-                  }
-                  const dayEvents = events.filter((ev) => {
-                    const s = new Date(ev.startDate).toISOString().slice(0, 10);
-                    const e = new Date(ev.endDate).toISOString().slice(0, 10);
-                    return cell.dateStr >= s && cell.dateStr <= e;
-                  });
-                  return (
-                    <div
-                      key={cell.dateStr}
-                      className="h-14 p-1 rounded-[6px] border border-slate-200/80 bg-white flex flex-col justify-between overflow-hidden"
-                    >
-                      <span className="text-[10px] font-bold text-slate-700 font-mono-code">
-                        {cell.day}
-                      </span>
-                      <div className="flex flex-wrap gap-0.5">
-                        {dayEvents.slice(0, 2).map((ev) => (
-                          <span
-                            key={ev.id}
-                            className={`px-1 py-0.2 rounded text-[8px] font-bold truncate max-w-full border ${
-                              CURRICULUM_META[ev.curriculum].badgeClass
-                            }`}
-                          >
-                            {CURRICULUM_META[ev.curriculum].shortLabel}
-                          </span>
-                        ))}
+            {/* Responsive Horizontal-Scroll Monthly Grid */}
+            <div className="p-4 overflow-x-auto">
+              <div className="min-w-[440px]">
+                <div className="grid grid-cols-7 text-center text-[10px] font-bold text-slate-400 uppercase pb-2">
+                  {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d) => (
+                    <div key={d}>{d}</div>
+                  ))}
+                </div>
+                <div className="grid grid-cols-7 gap-1">
+                  {monthCells.map((cell, idx) => {
+                    if (!cell) {
+                      return (
+                        <div key={`e-${idx}`} className="h-14 rounded-[6px] bg-slate-50/60" />
+                      );
+                    }
+                    const dayEvents = events.filter((ev) => {
+                      const s = new Date(ev.startDate).toISOString().slice(0, 10);
+                      const e = new Date(ev.endDate).toISOString().slice(0, 10);
+                      return cell.dateStr >= s && cell.dateStr <= e;
+                    });
+                    return (
+                      <div
+                        key={cell.dateStr}
+                        className="h-14 p-1 rounded-[6px] border border-slate-200/80 bg-white flex flex-col justify-between overflow-hidden"
+                      >
+                        <span className="text-[10px] font-bold text-slate-700 font-mono-code">
+                          {cell.day}
+                        </span>
+                        <div className="flex flex-wrap gap-0.5">
+                          {dayEvents.slice(0, 2).map((ev) => (
+                            <span
+                              key={ev.id}
+                              className={`px-1 py-0.2 rounded text-[8px] font-bold truncate max-w-full border ${
+                                CURRICULUM_META[ev.curriculum].badgeClass
+                              }`}
+                            >
+                              {CURRICULUM_META[ev.curriculum].shortLabel}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
             </div>
+
+            {/* Compact Agenda List for Readability on Small Screens */}
+            {monthEvents.length > 0 && (
+              <div className="px-4 pb-4 space-y-1.5">
+                {monthEvents.slice(0, 3).map((ev) => (
+                  <div
+                    key={ev.id}
+                    className="px-3 py-2 rounded-[6px] bg-[#F8FAFC] border border-slate-200 flex items-center justify-between gap-2 text-xs"
+                  >
+                    <span className="font-semibold text-[#0F172A] truncate">{ev.title}</span>
+                    <span className="font-mono-code text-[11px] text-[#1E40AF] shrink-0">
+                      {new Date(ev.startDate).toISOString().slice(0, 10)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
 
             <div className="px-5 py-3 border-t border-slate-100 flex items-center justify-between bg-[#F8FAFC]">
               <div className="flex items-center gap-2 text-[11px]">
@@ -359,12 +434,14 @@ export default function DashboardOverviewPage() {
             </div>
           </div>
 
-          {/* Right: Pratinjau Rapor Orang Tua */}
+          {/* Right: Status & Pratinjau Rapor Siswa */}
           <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Smartphone className="w-4 h-4 text-[#1D4ED8]" />
-                <h2 className="text-sm font-bold text-[#0F172A]">Pratinjau Rapor Orang Tua</h2>
+                <FileText className="w-4 h-4 text-[#1D4ED8]" />
+                <h2 className="text-sm font-bold text-[#0F172A]">
+                  Status & Pratinjau Rapor Siswa
+                </h2>
               </div>
               <Link
                 href="/rapor"
@@ -378,25 +455,31 @@ export default function DashboardOverviewPage() {
             <div className="p-5 space-y-5">
               {/* 5-Dot Horizontal Visual Stepper */}
               <div className="flex items-center justify-between gap-1">
-                {RAPOR_DOTS.map((label, idx) => (
-                  <div key={label} className="flex-1 flex flex-col items-center text-center gap-1.5">
+                {RAPOR_DOTS.map((label, idx) => {
+                  const activeOrDone = featuredRapor ? idx <= raporStageIdx : idx === 0;
+                  return (
                     <div
-                      className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ${
-                        idx < 4
-                          ? "bg-[#1D4ED8] text-white"
-                          : "bg-[#EFF6FF] text-[#1E40AF] border border-blue-300"
-                      }`}
+                      key={label}
+                      className="flex-1 flex flex-col items-center text-center gap-1.5"
                     >
-                      {idx + 1}
+                      <div
+                        className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                          activeOrDone
+                            ? "bg-[#1D4ED8] text-white"
+                            : "bg-[#EFF6FF] text-[#1E40AF] border border-blue-300"
+                        }`}
+                      >
+                        {idx + 1}
+                      </div>
+                      <span className="text-[10px] font-semibold text-slate-600 truncate max-w-full">
+                        {label}
+                      </span>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-600 truncate max-w-full">
-                      {label}
-                    </span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
 
-              {/* 390px Viewport Frame */}
+              {/* 390px Pratinjau Rapor Orang Tua */}
               <div className="mx-auto w-full max-w-[390px] border-[6px] border-slate-800 rounded-[28px] bg-[#F8FAFC] overflow-hidden shadow-sm">
                 <div className="bg-[#1E40AF] text-white px-4 py-3 flex items-center justify-between">
                   <div>
@@ -409,31 +492,60 @@ export default function DashboardOverviewPage() {
                 </div>
 
                 <div className="p-4 space-y-3">
-                  <div className="bg-white border border-slate-200 rounded-[10px] p-3.5 flex items-center justify-between gap-3">
-                    <div>
-                      <div className="text-xs font-bold text-[#0F172A]">
-                        {featuredRapor ? featuredRapor.student.name : "Ahmad Fauzi"}
+                  {featuredRapor ? (
+                    <div className="bg-white border border-slate-200 rounded-[10px] p-3.5 flex items-center justify-between gap-3">
+                      <div>
+                        <div className="text-xs font-bold text-[#0F172A]">
+                          {featuredRapor.student.name}
+                        </div>
+                        <div className="text-[11px] text-slate-500 font-mono-code mt-0.5">
+                          {GRADE_LABELS[featuredRapor.student.grade]} •{" "}
+                          {featuredRapor.student.className}
+                        </div>
                       </div>
-                      <div className="text-[11px] text-slate-500 font-mono-code mt-0.5">
-                        {featuredRapor ? GRADE_LABELS[featuredRapor.student.grade] : "Grade 9"} •{" "}
-                        {featuredRapor ? featuredRapor.student.className : "9A"}
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-[#1D4ED8] font-mono-code">
+                          {avgScore}
+                        </div>
+                        <div className="text-[10px] font-semibold text-slate-400">Rata-rata</div>
                       </div>
                     </div>
-                    <div className="text-right">
-                      <div className="text-lg font-bold text-[#1D4ED8] font-mono-code">
-                        {avgScore}
+                  ) : (
+                    <div className="bg-white border border-slate-200 rounded-[10px] p-3.5 flex items-center justify-between gap-3">
+                      <div>
+                        <div className="text-xs font-bold text-[#0F172A]">
+                          Progres Kelas Secondary-BSD
+                        </div>
+                        <div className="text-[11px] text-slate-500 mt-0.5">
+                          Kelas 7 • Kelas 8 • Kelas 9
+                        </div>
                       </div>
-                      <div className="text-[10px] font-semibold text-slate-400">Rata-rata</div>
+                      <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1E40AF] text-[10px] font-bold">
+                        Tahap 1/5
+                      </span>
                     </div>
-                  </div>
+                  )}
 
-                  <Link
-                    href="/rapor"
-                    className="w-full h-9 rounded-[8px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>Kirim Rapor ke Orang Tua</span>
-                  </Link>
+                  {/* Error Prevention: Disabled unless status === DITERBITKAN_ORTU */}
+                  {isRaporPublished ? (
+                    <Link
+                      href="/rapor"
+                      className="w-full h-9 rounded-[8px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Kirim Rapor ke Orang Tua</span>
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled
+                      title="Aktif setelah tahap Diterbitkan"
+                      className="w-full h-9 rounded-[8px] bg-slate-200 text-slate-500 text-xs font-semibold inline-flex items-center justify-center gap-2 cursor-not-allowed"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Kirim Rapor ke Orang Tua</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>

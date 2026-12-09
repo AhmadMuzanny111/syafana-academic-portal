@@ -11,6 +11,7 @@ function LoginFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") || "/";
+  const authRequired = searchParams.get("reason") === "auth_required";
 
   const [email, setEmail] = useState("admin@syafana.sch.id");
   const [password, setPassword] = useState("Syafana2026!");
@@ -71,6 +72,12 @@ function LoginFormContent() {
                 <p className="text-xs text-slate-500">Syafana Islamic School • Secondary-BSD</p>
               </div>
             </div>
+
+            {authRequired && (
+              <div className="mb-4 p-3 rounded-[8px] bg-[#EFF6FF] border border-blue-200 text-xs text-[#1E40AF] font-medium">
+                Silakan masuk dengan akun sekolah untuk mengakses halaman tersebut.
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>

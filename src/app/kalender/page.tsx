@@ -68,6 +68,7 @@ export default function KalenderWorkspacePage() {
 
   const [viewMode, setViewMode] = useState<"month" | "list">("month");
   const [currentMonth, setCurrentMonth] = useState({ year: 2026, month: 9 });
+  const [selectedDate, setSelectedDate] = useState<string>("2026-10-14");
   const [curriculumFilter, setCurriculumFilter] = useState<string>("");
   const [gradeFilter, setGradeFilter] = useState<string>("");
   const [campusFilter, setCampusFilter] = useState<string>("Semua Kampus");
@@ -531,76 +532,137 @@ export default function KalenderWorkspacePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-7 border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-bold uppercase text-slate-500">
-              {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d) => (
-                <div key={d} className="py-2 text-center border-r last:border-r-0 border-slate-200">
-                  {d}
+            <div className="overflow-x-auto">
+              <div className="min-w-[680px]">
+                <div className="grid grid-cols-7 border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-bold uppercase text-slate-500">
+                  {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d) => (
+                    <div key={d} className="py-2 text-center border-r last:border-r-0 border-slate-200">
+                      {d}
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
 
-            <div className="grid grid-cols-7 auto-rows-[minmax(112px,auto)]">
-              {monthDays.map((cell, idx) => {
-                if (!cell) {
-                  return (
-                    <div
-                      key={`empty-${idx}`}
-                      className="bg-slate-50/60 border-b border-r border-slate-200"
-                    />
-                  );
-                }
-                const dayEvents = eventsOnDate(cell.dateStr);
-                const hasConflictOnDay = conflicts.some((c) => c.dateKey === cell.dateStr);
-                return (
-                  <div
-                    key={cell.dateStr}
-                    className={`p-1.5 border-b border-r border-slate-200 flex flex-col gap-1 ${
-                      hasConflictOnDay ? "bg-rose-50/50 ring-1 ring-inset ring-rose-300" : "bg-white"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span
-                        className={`text-xs font-bold font-mono-code ${
-                          hasConflictOnDay ? "text-rose-700" : "text-slate-700"
+                <div className="grid grid-cols-7 auto-rows-[minmax(112px,auto)]">
+                  {monthDays.map((cell, idx) => {
+                    if (!cell) {
+                      return (
+                        <div
+                          key={`empty-${idx}`}
+                          className="bg-slate-50/60 border-b border-r border-slate-200"
+                        />
+                      );
+                    }
+                    const dayEvents = eventsOnDate(cell.dateStr);
+                    const hasConflictOnDay = conflicts.some((c) => c.dateKey === cell.dateStr);
+                    const isSelected = selectedDate === cell.dateStr;
+                    return (
+                      <div
+                        key={cell.dateStr}
+                        onClick={() => setSelectedDate(cell.dateStr)}
+                        className={`p-1.5 border-b border-r border-slate-200 flex flex-col gap-1 cursor-pointer ${
+                          hasConflictOnDay
+                            ? "bg-rose-50/50 ring-1 ring-inset ring-rose-300"
+                            : isSelected
+                            ? "bg-[#EFF6FF]/60 ring-1 ring-inset ring-[#3B82F6]"
+                            : "bg-white hover:bg-slate-50/60"
                         }`}
                       >
-                        {cell.day}
-                      </span>
-                      <div className="flex items-center gap-1">
-                        {hasConflictOnDay && (
-                          <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
-                        )}
-                        {canMutate && (
-                          <button
-                            type="button"
-                            onClick={() => openNewDrawer(cell.dateStr)}
-                            className="p-0.5 rounded text-slate-400 hover:text-[#1D4ED8] hover:bg-[#EFF6FF]"
-                            aria-label="Tambah agenda"
+                        <div className="flex items-center justify-between">
+                          <span
+                            className={`text-xs font-bold font-mono-code ${
+                              hasConflictOnDay
+                                ? "text-rose-700"
+                                : isSelected
+                                ? "text-[#1D4ED8]"
+                                : "text-slate-700"
+                            }`}
                           >
-                            <Plus className="w-3.5 h-3.5" />
-                          </button>
-                        )}
-                      </div>
-                    </div>
+                            {cell.day}
+                          </span>
+                          <div className="flex items-center gap-1">
+                            {hasConflictOnDay && (
+                              <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
+                            )}
+                            {canMutate && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  openNewDrawer(cell.dateStr);
+                                }}
+                                className="p-0.5 rounded text-slate-400 hover:text-[#1D4ED8] hover:bg-[#EFF6FF]"
+                                aria-label="Tambah agenda"
+                              >
+                                <Plus className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
 
-                    <div className="space-y-1">
-                      {dayEvents.map((ev) => (
-                        <button
-                          key={ev.id}
-                          type="button"
-                          onClick={() => openEditDrawer(ev)}
-                          className={`w-full text-left px-1.5 py-0.5 rounded-[5px] border text-[10px] font-semibold truncate ${
+                        <div className="space-y-1">
+                          {dayEvents.map((ev) => (
+                            <button
+                              key={ev.id}
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openEditDrawer(ev);
+                              }}
+                              className={`w-full text-left px-1.5 py-0.5 rounded-[5px] border text-[10px] font-semibold truncate ${
+                                CURRICULUM_META[ev.curriculum].badgeClass
+                              }`}
+                              title={ev.title}
+                            >
+                              {ev.title}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Agenda List Below Grid (Selected Date + Month Summary for Mobile Readability) */}
+            <div className="p-4 border-t border-slate-200 bg-[#F8FAFC] space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-[#0F172A] font-mono-code">
+                  Agenda {selectedDate}
+                </span>
+                <span className="text-[11px] font-semibold text-slate-500">
+                  {eventsOnDate(selectedDate).length} Agenda
+                </span>
+              </div>
+              {eventsOnDate(selectedDate).length === 0 ? (
+                <p className="text-xs text-slate-500">Tidak ada agenda pada tanggal ini.</p>
+              ) : (
+                <div className="space-y-2">
+                  {eventsOnDate(selectedDate).map((ev) => (
+                    <div
+                      key={ev.id}
+                      onClick={() => openEditDrawer(ev)}
+                      className="p-3 rounded-[8px] bg-white border border-slate-200 flex items-center justify-between gap-2 cursor-pointer hover:border-[#3B82F6]"
+                    >
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span
+                          className={`px-2 py-0.5 text-[10px] font-bold rounded-full border shrink-0 ${
                             CURRICULUM_META[ev.curriculum].badgeClass
                           }`}
-                          title={ev.title}
                         >
+                          {CURRICULUM_META[ev.curriculum].shortLabel}
+                        </span>
+                        <span className="text-xs font-bold text-[#0F172A] truncate">
                           {ev.title}
-                        </button>
-                      ))}
+                        </span>
+                      </div>
+                      <span className="text-[11px] text-slate-500 shrink-0">
+                        {GRADE_LABELS[ev.grade]}
+                      </span>
                     </div>
-                  </div>
-                );
-              })}
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ) : (
