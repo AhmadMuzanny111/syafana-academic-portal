@@ -690,11 +690,12 @@ export default function KalenderWorkspacePage() {
                 )}
               </div>
             ) : (
-              events.map((ev) => (
+              events.map((ev, idx) => (
                 <div
                   key={ev.id}
                   onClick={() => openEditDrawer(ev)}
-                  className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F4F8FB] cursor-pointer"
+                  style={{ animationDelay: `${Math.min(idx * 55, 385)}ms` }}
+                  className="animate-bouncy-in card-bouncy p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F4F8FB] cursor-pointer"
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -728,8 +729,14 @@ export default function KalenderWorkspacePage() {
 
       {/* Event Drawer */}
       {drawerOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40">
-          <div className="w-full max-w-md bg-[#FFFFFF] h-full border-l border-slate-300 flex flex-col">
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-slate-900/40"
+          onClick={() => setDrawerOpen(false)}
+        >
+          <div
+            className="animate-bouncy-pop w-full max-w-md bg-[#FFFFFF] h-full border-l border-slate-300 flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="px-6 py-4 border-b border-slate-300/80 flex items-center justify-between">
               <h2 className="font-editorial text-xl font-bold text-[#004A87]">
                 {editingEvent ? "Detail Agenda" : "Agenda Baru"}

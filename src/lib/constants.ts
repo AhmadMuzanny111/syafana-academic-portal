@@ -183,11 +183,14 @@ const HUMAN_LABEL_DICTIONARY: Record<string, string> = {
   KEAGAMAAN: "Keagamaan",
   RAPOR: "Rapor",
   "Semua Kampus": "Semua Cabang",
+  "Semua Cabang": "Semua Cabang",
+  "Secondary BSD": "Secondary BSD",
+  "Primary BSD": "Primary BSD",
 };
 
 /**
  * Global human-readable formatter. Guarantees 0% underscore (_) characters
- * ever appear in user-facing UI text.
+ * ever appear in user-facing UI text, while preserving uppercase acronyms like BSD.
  */
 export function formatHumanLabel(raw: string | null | undefined): string {
   if (!raw) return "";
@@ -195,10 +198,14 @@ export function formatHumanLabel(raw: string | null | undefined): string {
   if (trimmed in HUMAN_LABEL_DICTIONARY) {
     return HUMAN_LABEL_DICTIONARY[trimmed];
   }
+  if (!trimmed.includes("_") && /[a-z]/.test(trimmed)) {
+    return trimmed;
+  }
   return trimmed
     .replace(/_/g, " ")
     .toLowerCase()
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+    .replace(/\b\w/g, (c) => c.toUpperCase())
+    .replace(/\bBsd\b/g, "BSD");
 }
 
 /**

@@ -7,12 +7,17 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Building2,
   Calendar,
+  ChevronRight,
   Clock,
+  Download,
   FileText,
   Globe,
   Lock,
+  MapPin,
   Plus,
+  X,
 } from "lucide-react";
 import { AppShell, ClientActor } from "@/components/AppShell";
 import {
@@ -21,14 +26,17 @@ import {
   formatNaturalDate,
   RAPOR_STAGE_ORDER,
 } from "@/lib/constants";
-import { Curriculum, RaporStatus } from "@prisma/client";
+import { downloadEventIcs } from "@/lib/ics";
+import { Curriculum, GradeLevel, RaporStatus } from "@prisma/client";
 
 interface PreviewEvent {
   id: string;
   title: string;
+  description?: string | null;
   startDate: string;
   endDate: string;
   curriculum: Curriculum;
+  grade?: GradeLevel;
   campus: string;
 }
 
@@ -41,6 +49,12 @@ interface PreviewRapor {
   };
 }
 
+const UNIT_PIC_MAP: Record<Curriculum, string> = {
+  NASIONAL: "Tim Kurikulum Nasional — Secondary BSD",
+  CAMBRIDGE: "Tim Cambridge Assessment — Secondary BSD",
+  AL_AZHAR: "Tim Ma'had Al-Azhar & Tahfidz — Secondary BSD",
+};
+
 export default function DashboardOverviewPage() {
   const [actor, setActor] = useState<ClientActor | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -48,6 +62,7 @@ export default function DashboardOverviewPage() {
   const [events, setEvents] = useState<PreviewEvent[]>([]);
   const [conflictCount, setConflictCount] = useState(0);
   const [raporList, setRaporList] = useState<PreviewRapor[]>([]);
+  const [selectedEvent, setSelectedEvent] = useState<PreviewEvent | null>(null);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -123,18 +138,18 @@ export default function DashboardOverviewPage() {
     >
       <div className="space-y-8">
         {/* Page Header */}
-        <div className="border-b border-slate-300/80 pb-5">
+        <div className="animate-bouncy-in border-b border-slate-300/80 pb-5">
           <h1 className="font-editorial text-3xl sm:text-4xl font-bold text-[#004A87] tracking-tight">
             Ringkasan Akademik
           </h1>
           <p className="text-base text-[#334155] mt-1">
-            Syafana Islamic School Secondary-BSD • Tahun Ajaran 2026/2027
+            Syafana Islamic School Secondary BSD • Tahun Ajaran 2026/2027
           </p>
         </div>
 
         {/* Prominent Login CTA when Unauthenticated */}
         {!isAuthenticated && (
-          <div className="bg-[#FFFFFF] border-2 border-[#0072BC] rounded-[10px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="animate-bouncy-in bg-[#FFFFFF] border-2 border-[#0072BC] rounded-[10px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-[8px] bg-[#0072BC] text-white flex items-center justify-center shrink-0">
                 <Lock className="w-6 h-6" />
@@ -152,14 +167,14 @@ export default function DashboardOverviewPage() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href="/publik/kalender"
-                className="min-h-[44px] px-4 rounded-[8px] border border-slate-300 bg-[#FFFFFF] hover:bg-[#F4F8FB] text-[#004A87] text-sm font-semibold inline-flex items-center gap-2"
+                className="btn-bouncy min-h-[44px] px-4 rounded-[8px] border border-slate-300 bg-[#FFFFFF] hover:bg-[#F4F8FB] text-[#004A87] text-sm font-semibold inline-flex items-center gap-2"
               >
                 <Globe className="w-4 h-4 text-[#0072BC]" />
                 <span>Portal Publik</span>
               </Link>
               <Link
                 href="/login"
-                className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                className="btn-bouncy min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-2"
               >
                 <Lock className="w-4 h-4" />
                 <span>Masuk ke Portal</span>
@@ -168,10 +183,12 @@ export default function DashboardOverviewPage() {
           </div>
         )}
 
-        {/* Top Row: 4 Clickable Summary Cards */}
+        {/* Top Row: 4 Staggered Bouncy KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {/* Card 1: Agenda Terdaftar */}
-          <div className="bg-[#FFFFFF] border border-slate-300/80 border-t-4 border-t-[#0072BC] hover:border-[#0072BC] transition rounded-[10px] p-6 relative">
+          <div
+            style={{ animationDelay: "75ms" }}
+            className="animate-bouncy-in card-bouncy bg-[#FFFFFF] border border-slate-300/80 border-t-4 border-t-[#0072BC] hover:border-[#0072BC] rounded-[10px] p-6 relative"
+          >
             <Link
               href="/kalender"
               aria-label="Buka Kalender Kerja untuk Agenda Terdaftar"
@@ -199,7 +216,7 @@ export default function DashboardOverviewPage() {
             {events.length === 0 && (
               <Link
                 href="/kalender"
-                className="mt-4 min-h-[44px] px-4 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-1.5"
+                className="btn-bouncy mt-4 min-h-[44px] px-4 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-1.5"
               >
                 <Plus className="w-4 h-4" />
                 <span>Tambah Agenda</span>
@@ -207,10 +224,10 @@ export default function DashboardOverviewPage() {
             )}
           </div>
 
-          {/* Card 2: Kurikulum Aktif */}
           <Link
             href="/kalender"
-            className="group relative bg-[#FFFFFF] border border-slate-300/80 border-t-4 border-t-[#004A87] hover:border-[#0072BC] transition rounded-[10px] p-6 flex items-center justify-between"
+            style={{ animationDelay: "150ms" }}
+            className="animate-bouncy-in card-bouncy group relative bg-[#FFFFFF] border border-slate-300/80 border-t-4 border-t-[#004A87] hover:border-[#0072BC] rounded-[10px] p-6 flex items-center justify-between"
           >
             <ArrowUpRight className="w-4 h-4 text-[#6E7781] group-hover:text-[#0072BC] absolute top-4 right-4" />
             <div>
@@ -226,10 +243,10 @@ export default function DashboardOverviewPage() {
             </div>
           </Link>
 
-          {/* Card 3: Bentrok Jadwal */}
           <Link
             href="/kalender"
-            className={`group relative bg-[#FFFFFF] border border-slate-300/80 border-t-4 transition rounded-[10px] p-6 flex items-center justify-between ${
+            style={{ animationDelay: "225ms" }}
+            className={`animate-bouncy-in card-bouncy group relative bg-[#FFFFFF] border border-slate-300/80 border-t-4 rounded-[10px] p-6 flex items-center justify-between ${
               conflictCount > 0
                 ? "border-t-[#B91C1C] hover:border-[#B91C1C]"
                 : "border-t-[#38A3E2] hover:border-[#0072BC]"
@@ -259,10 +276,10 @@ export default function DashboardOverviewPage() {
             </div>
           </Link>
 
-          {/* Card 4: Menunggu Persetujuan */}
           <Link
             href="/approval"
-            className={`group relative bg-[#FFFFFF] rounded-[10px] p-6 flex items-center justify-between transition ${
+            style={{ animationDelay: "300ms" }}
+            className={`animate-bouncy-in card-bouncy group relative bg-[#FFFFFF] rounded-[10px] p-6 flex items-center justify-between ${
               pendingApprovalCount > 0
                 ? "border-2 border-[#38A3E2] border-t-4 border-t-[#0072BC] hover:border-[#0072BC]"
                 : "border border-slate-300/80 border-t-4 border-t-[#38A3E2] hover:border-[#0072BC]"
@@ -293,7 +310,7 @@ export default function DashboardOverviewPage() {
         {/* Bottom Row: Solid Daily Work Split */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           {/* Left: Agenda Terdekat */}
-          <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] overflow-hidden">
+          <div className="animate-bouncy-in bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <Calendar className="w-5 h-5 text-[#0072BC]" />
@@ -314,14 +331,14 @@ export default function DashboardOverviewPage() {
                   </p>
                   <Link
                     href="/kalender"
-                    className="min-h-[44px] px-4 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-1.5"
+                    className="btn-bouncy min-h-[44px] px-4 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-1.5"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Tambah Agenda</span>
                   </Link>
                 </div>
               ) : (
-                upcomingEvents.map((ev) => {
+                upcomingEvents.map((ev, idx) => {
                   const dt = new Date(ev.startDate);
                   const dayNum = dt.getUTCDate();
                   const monthShort = new Intl.DateTimeFormat("id-ID", {
@@ -329,9 +346,12 @@ export default function DashboardOverviewPage() {
                     timeZone: "UTC",
                   }).format(dt);
                   return (
-                    <div
+                    <button
                       key={ev.id}
-                      className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200 flex items-center gap-4"
+                      type="button"
+                      onClick={() => setSelectedEvent(ev)}
+                      style={{ animationDelay: `${idx * 75}ms` }}
+                      className="animate-bouncy-in card-bouncy w-full text-left p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200 hover:border-[#0072BC] flex items-center gap-4 cursor-pointer"
                     >
                       <div className="w-16 h-16 rounded-[8px] bg-[#FFFFFF] border border-slate-200 flex flex-col items-center justify-center shrink-0">
                         <span className="font-editorial text-2xl font-bold text-[#004A87] leading-none tabular-nums">
@@ -362,7 +382,9 @@ export default function DashboardOverviewPage() {
                           {formatNaturalDate(ev.startDate)}
                         </p>
                       </div>
-                    </div>
+
+                      <ChevronRight className="w-5 h-5 text-[#0072BC] shrink-0" />
+                    </button>
                   );
                 })
               )}
@@ -371,7 +393,7 @@ export default function DashboardOverviewPage() {
             <div className="px-6 py-4 border-t border-slate-200 bg-[#F4F8FB] flex justify-end">
               <Link
                 href="/kalender"
-                className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                className="btn-bouncy min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-2"
               >
                 <span>Buka Kalender Kerja</span>
                 <ArrowRight className="w-4 h-4" />
@@ -380,7 +402,7 @@ export default function DashboardOverviewPage() {
           </div>
 
           {/* Right: Progres Rapor per Kelas */}
-          <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] overflow-hidden">
+          <div className="animate-bouncy-in bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] overflow-hidden">
             <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <FileText className="w-5 h-5 text-[#0072BC]" />
@@ -407,10 +429,11 @@ export default function DashboardOverviewPage() {
                   </p>
                 </div>
               ) : (
-                classProgress.map((cls) => (
+                classProgress.map((cls, idx) => (
                   <div
                     key={cls.className}
-                    className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200 space-y-2.5"
+                    style={{ animationDelay: `${idx * 75}ms` }}
+                    className="animate-bouncy-in card-bouncy p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200 space-y-2.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-editorial text-lg font-bold text-[#0F172A]">
@@ -446,7 +469,7 @@ export default function DashboardOverviewPage() {
             <div className="px-6 py-4 border-t border-slate-200 bg-[#F4F8FB] flex justify-end">
               <Link
                 href="/rapor"
-                className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                className="btn-bouncy min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-2"
               >
                 <span>Kelola Rapor Kelas</span>
                 <ArrowRight className="w-4 h-4" />
@@ -455,6 +478,108 @@ export default function DashboardOverviewPage() {
           </div>
         </div>
       </div>
+
+      {/* Modal Detail Agenda on Beranda */}
+      {selectedEvent && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+          onClick={() => setSelectedEvent(null)}
+        >
+          <div
+            className="animate-bouncy-pop w-full max-w-xl bg-[#FFFFFF] border border-slate-300 rounded-[12px] overflow-hidden shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-6 py-5 border-b border-slate-200 flex items-start justify-between gap-4 bg-[#F4F8FB]">
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    className={`px-3 py-1 text-xs font-bold rounded-full ${
+                      CURRICULUM_META[selectedEvent.curriculum].badgeClass
+                    }`}
+                  >
+                    {CURRICULUM_META[selectedEvent.curriculum].shortLabel}
+                  </span>
+                  {selectedEvent.grade && (
+                    <span className="px-3 py-1 text-xs font-semibold rounded-full bg-white border border-slate-300 text-[#0F172A]">
+                      {formatHumanLabel(selectedEvent.grade)}
+                    </span>
+                  )}
+                </div>
+                <h2 className="font-editorial text-2xl font-bold text-[#004A87]">
+                  {selectedEvent.title}
+                </h2>
+              </div>
+              <button
+                type="button"
+                aria-label="Tutup detail agenda"
+                onClick={() => setSelectedEvent(null)}
+                className="btn-bouncy min-w-[44px] min-h-[44px] rounded-[8px] border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-center shrink-0"
+              >
+                <X className="w-5 h-5 text-[#0F172A]" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4 text-base">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200 space-y-1">
+                  <div className="inline-flex items-center gap-1.5 text-sm font-bold text-[#004A87]">
+                    <Calendar className="w-4 h-4 text-[#0072BC]" />
+                    <span>Tanggal</span>
+                  </div>
+                  <p className="text-base font-semibold text-[#0F172A]">
+                    {formatNaturalDate(selectedEvent.startDate)}
+                  </p>
+                </div>
+                <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200 space-y-1">
+                  <div className="inline-flex items-center gap-1.5 text-sm font-bold text-[#004A87]">
+                    <MapPin className="w-4 h-4 text-[#0072BC]" />
+                    <span>Cabang / Lokasi</span>
+                  </div>
+                  <p className="text-base font-semibold text-[#0F172A]">
+                    {formatHumanLabel(selectedEvent.campus)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200 space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-sm font-bold text-[#004A87]">
+                  <Building2 className="w-4 h-4 text-[#0072BC]" />
+                  <span>Unit Penanggung Jawab</span>
+                </div>
+                <p className="text-base font-semibold text-[#0F172A]">
+                  {UNIT_PIC_MAP[selectedEvent.curriculum]}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200 space-y-1">
+                <div className="text-sm font-bold text-[#004A87]">Deskripsi Kegiatan</div>
+                <p className="text-base text-[#0F172A] leading-relaxed">
+                  {selectedEvent.description ||
+                    "Kegiatan resmi terdaftar pada Kalender Akademik Syafana Islamic School."}
+                </p>
+              </div>
+            </div>
+
+            <div className="px-6 py-4 border-t border-slate-200 bg-[#F4F8FB] flex flex-wrap items-center justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => downloadEventIcs(selectedEvent)}
+                className="btn-bouncy min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-2"
+              >
+                <Download className="w-4 h-4" />
+                <span>Unduh Pengingat (.ics)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setSelectedEvent(null)}
+                className="btn-bouncy min-h-[44px] px-5 rounded-[8px] border border-slate-300 bg-white hover:bg-slate-50 text-[#0F172A] text-sm font-semibold"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </AppShell>
   );
 }

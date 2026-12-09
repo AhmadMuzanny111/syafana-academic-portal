@@ -206,10 +206,11 @@ export default function ReviewPage() {
           </div>
         ) : (
           <div className="space-y-5">
-            {threads.map((t) => (
+            {threads.map((t, idx) => (
               <div
                 key={t.id}
-                className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 space-y-4"
+                style={{ animationDelay: `${idx * 70}ms` }}
+                className="animate-bouncy-in bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 space-y-4"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
                   <div className="space-y-1.5">

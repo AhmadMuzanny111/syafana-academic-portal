@@ -145,7 +145,8 @@ export default function ApprovalPage() {
               return (
                 <div
                   key={stage.key}
-                  className={`p-3.5 rounded-[8px] border text-sm ${
+                  style={{ animationDelay: `${idx * 65}ms` }}
+                  className={`animate-bouncy-in p-3.5 rounded-[8px] border text-sm ${
                     done
                       ? "bg-[#F4F8FB] border-[#0072BC] text-[#0072BC]"
                       : current
@@ -243,7 +244,7 @@ export default function ApprovalPage() {
           </div>
 
           {confirmApproveOpen && (
-            <div className="p-4 rounded-[8px] bg-[#F4F8FB] border-2 border-[#0072BC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="animate-bouncy-pop p-4 rounded-[8px] bg-[#F4F8FB] border-2 border-[#0072BC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="text-base font-bold text-[#0072BC]">
                 Konfirmasi pengesahan dan penguncian kalender?
               </div>
@@ -359,8 +360,14 @@ export default function ApprovalPage() {
 
       {/* Snapshot & Diff Modal (No font-mono, No underscores) */}
       {diffLog && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl bg-[#FFFFFF] border border-slate-300 rounded-[10px] overflow-hidden">
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4"
+          onClick={() => setDiffLog(null)}
+        >
+          <div
+            className="animate-bouncy-pop w-full max-w-2xl bg-[#FFFFFF] border border-slate-300 rounded-[10px] overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="px-6 py-4 border-b border-slate-300/80 flex items-center justify-between">
               <h3 className="font-editorial text-xl font-bold text-[#004A87]">
                 {formatHumanLabel(diffLog.action)}

@@ -131,7 +131,7 @@ export function AppShell({
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/publik/kalender"
-              className="min-h-[44px] px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#004A87] hover:bg-[#F4F8FB] transition-colors"
+              className="btn-bouncy min-h-[44px] px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#004A87] hover:bg-[#F4F8FB]"
             >
               <Globe className="w-4 h-4 text-[#0072BC]" />
               <span className="hidden sm:inline">Portal Publik</span>
@@ -157,7 +157,7 @@ export function AppShell({
             ) : (
               <Link
                 href="/login"
-                className="min-h-[44px] px-5 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white transition-colors"
+                className="btn-bouncy min-h-[44px] px-5 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white"
               >
                 <Lock className="w-4 h-4" />
                 <span>Masuk</span>
@@ -180,7 +180,7 @@ export function AppShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`min-h-[44px] px-4 inline-flex items-center gap-2 rounded-[8px] text-sm font-semibold whitespace-nowrap transition-colors ${
+                  className={`btn-bouncy min-h-[44px] px-4 inline-flex items-center gap-2 rounded-[8px] text-sm font-semibold whitespace-nowrap ${
                     isActive
                       ? "bg-[#0072BC] text-white"
                       : "text-[#334155] hover:bg-[#F4F8FB] hover:text-[#004A87]"

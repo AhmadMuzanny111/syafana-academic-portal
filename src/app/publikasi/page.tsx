@@ -278,10 +278,11 @@ export default function PublikasiPage() {
             <span>Arsip Tahun Ajaran</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {archives.map((arc) => (
+            {archives.map((arc, idx) => (
               <div
                 key={arc.id}
-                className="p-4 rounded-[8px] border border-slate-300/80 bg-[#F4F8FB] flex items-center justify-between gap-3"
+                style={{ animationDelay: `${idx * 75}ms` }}
+                className="animate-bouncy-in card-bouncy p-4 rounded-[8px] border border-slate-300/80 bg-[#F4F8FB] flex items-center justify-between gap-3"
               >
                 <div>
                   <p className="font-editorial text-base font-bold text-[#0F172A]">

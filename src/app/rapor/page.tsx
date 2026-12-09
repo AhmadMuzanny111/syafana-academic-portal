@@ -237,7 +237,7 @@ export default function RaporPage() {
             <p className="text-base text-[#334155]">Belum ada rapor tersedia.</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {filteredReportCards.map((rc) => (
+              {filteredReportCards.map((rc, idx) => (
                 <button
                   key={rc.id}
                   type="button"
@@ -245,7 +245,8 @@ export default function RaporPage() {
                     setSelectedId(rc.id);
                     setConfirmPublishOpen(false);
                   }}
-                  className={`min-h-[44px] p-4 rounded-[8px] border text-left transition-colors ${
+                  style={{ animationDelay: `${idx * 65}ms` }}
+                  className={`animate-bouncy-in card-bouncy min-h-[44px] p-4 rounded-[8px] border text-left ${
                     rc.id === activeRapor?.id
                       ? "border-2 border-[#0072BC] bg-[#F4F8FB]"
                       : "border-slate-300/80 bg-[#FFFFFF] hover:bg-[#F4F8FB]"
@@ -346,7 +347,7 @@ export default function RaporPage() {
               )}
 
               {confirmPublishOpen && nextStage === "DITERBITKAN_ORTU" && (
-                <div className="p-4 rounded-[8px] bg-[#F4F8FB] border-2 border-[#0072BC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="animate-bouncy-pop p-4 rounded-[8px] bg-[#F4F8FB] border-2 border-[#0072BC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span className="text-base font-bold text-[#0072BC]">
                     Terbitkan rapor kepada Orang Tua?
                   </span>
@@ -445,7 +446,7 @@ export default function RaporPage() {
                   <button
                     type="button"
                     onClick={() => setParentModalOpen(true)}
-                    className="min-h-[44px] px-4 rounded-[8px] border border-[#0072BC] bg-white hover:bg-slate-50 text-[#0072BC] text-sm font-semibold inline-flex items-center gap-2"
+                    className="btn-bouncy min-h-[44px] px-4 rounded-[8px] border border-[#0072BC] bg-white hover:bg-slate-50 text-[#0072BC] text-sm font-semibold inline-flex items-center gap-2"
                   >
                     <Eye className="w-4 h-4" />
                     <span>Lihat sebagai Orang Tua</span>
@@ -629,8 +630,14 @@ export default function RaporPage() {
 
       {/* Full-Screen Modal: Lihat sebagai Orang Tua */}
       {parentModalOpen && activeRapor && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-          <div className="w-full max-w-3xl max-h-[90vh] bg-[#FFFFFF] border border-slate-300 rounded-[12px] overflow-hidden flex flex-col">
+        <div
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+          onClick={() => setParentModalOpen(false)}
+        >
+          <div
+            className="animate-bouncy-pop w-full max-w-3xl max-h-[90vh] bg-[#FFFFFF] border border-slate-300 rounded-[12px] overflow-hidden flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="bg-[#0072BC] text-white px-6 py-4 flex items-center justify-between">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-slate-200">
