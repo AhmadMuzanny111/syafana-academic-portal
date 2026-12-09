@@ -1,0 +1,238 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN_AKADEMIK
+  GURU
+  WALI_KELAS
+  HEAD_LEVEL
+  VP_AKADEMIK
+  PRINCIPAL
+  YAYASAN
+  ORANG_TUA
+}
+
+enum CalendarStatus {
+  DRAFT
+  REVIEW_GURU
+  PENGAJUAN_VP
+  APPROVED
+  REJECTED
+  ARCHIVED
+}
+
+enum Curriculum {
+  NASIONAL
+  CAMBRIDGE
+  AL_AZHAR
+}
+
+enum GradeLevel {
+  GRADE_7
+  GRADE_8
+  GRADE_9
+  SEMUA_JENJANG
+}
+
+enum EventCategory {
+  UJIAN
+  AKADEMIK
+  LIBUR
+  KEAGAMAAN
+  KEGIATAN_SISWA
+  RAPOR
+}
+
+enum ThreadStatus {
+  NEEDS_FOLLOWUP
+  RESOLVED
+}
+
+enum DistributionStatus {
+  TERKIRIM
+  MENUNGGU
+  DIKONFIRMASI
+}
+
+enum RaporStatus {
+  INPUT_GURU
+  VERIFIKASI_WALIKELAS
+  REVIEW_VP
+  PENGESAHAN_PRINCIPAL
+  DITERBITKAN_ORTU
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  campus       String?
+  isDemo       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  children      Student[]      @relation("ParentStudents")
+  reviewThreads ReviewThread[]
+  reviewReplies ReviewReply[]
+  auditLogs     AuditLog[]
+}
+
+model AcademicYear {
+  id            String         @id @default(cuid())
+  code          String         @unique
+  label         String
+  version       String         @default("v1.0")
+  status        CalendarStatus @default(DRAFT)
+  isCurrent     Boolean        @default(false)
+  lockedAt      DateTime?
+  approvedBy    String?
+  rejectionNote String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  events        CalendarEvent[]
+  threads       ReviewThread[]
+  distributions UnitDistribution[]
+  auditLogs     AuditLog[]
+  reportCards   ReportCard[]
+}
+
+model CalendarEvent {
+  id             String        @id @default(cuid())
+  academicYearId String
+  academicYear   AcademicYear  @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  title          String
+  description    String?
+  startDate      DateTime
+  endDate        DateTime
+  curriculum     Curriculum
+  grade          GradeLevel
+  campus         String
+  category       EventCategory @default(AKADEMIK)
+  isPublished    Boolean       @default(true)
+  createdById    String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  threads ReviewThread[]
+
+  @@index([academicYearId, startDate])
+  @@index([curriculum, grade])
+}
+
+model ReviewThread {
+  id             String       @id @default(cuid())
+  academicYearId String
+  academicYear   AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  eventId        String?
+  event          CalendarEvent? @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  title          String
+  authorId       String
+  author         User         @relation(fields: [authorId], references: [id])
+  authorRole     Role
+  status         ThreadStatus @default(NEEDS_FOLLOWUP)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  replies ReviewReply[]
+}
+
+model ReviewReply {
+  id         String       @id @default(cuid())
+  threadId   String
+  thread     ReviewThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  authorId   String
+  author     User         @relation(fields: [authorId], references: [id])
+  authorRole Role
+  body       String
+  createdAt  DateTime     @default(now())
+}
+
+model UnitDistribution {
+  id             String             @id @default(cuid())
+  academicYearId String
+  academicYear   AcademicYear       @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  unitName       String
+  picName        String
+  status         DistributionStatus @default(MENUNGGU)
+  confirmedAt    DateTime?
+  notes          String?
+  updatedAt      DateTime           @updatedAt
+}
+
+model AuditLog {
+  id             String       @id @default(cuid())
+  academicYearId String
+  academicYear   AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  actorId        String?
+  actor          User?        @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  actorName      String
+  actorRole      String
+  action         String
+  entityType     String
+  entityId       String
+  summary        String
+  beforeSnapshot Json?
+  afterSnapshot  Json?
+  createdAt      DateTime     @default(now())
+
+  @@index([academicYearId, createdAt])
+}
+
+model Student {
+  id            String       @id @default(cuid())
+  nis           String       @unique
+  name          String
+  grade         GradeLevel
+  className     String
+  campus        String
+  parentId      String
+  parent        User         @relation("ParentStudents", fields: [parentId], references: [id])
+  waliKelasName String
+  createdAt     DateTime     @default(now())
+
+  reportCards ReportCard[]
+}
+
+model ReportCard {
+  id                String       @id @default(cuid())
+  studentId         String
+  student           Student      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  academicYearId    String
+  academicYear      AcademicYear @relation(fields: [academicYearId], references: [id], onDelete: Cascade)
+  semester          String
+  status            RaporStatus  @default(INPUT_GURU)
+  waliKelasNote     String?
+  vpNote            String?
+  principalNote     String?
+  attendancePresent Int          @default(0)
+  attendanceSick    Int          @default(0)
+  attendancePermit  Int          @default(0)
+  publishedAt       DateTime?
+  updatedAt         DateTime     @updatedAt
+
+  subjects ReportSubjectScore[]
+
+  @@unique([studentId, academicYearId, semester])
+}
+
+model ReportSubjectScore {
+  id             String     @id @default(cuid())
+  reportCardId   String
+  reportCard     ReportCard @relation(fields: [reportCardId], references: [id], onDelete: Cascade)
+  subjectName    String
+  curriculum     Curriculum
+  score          Int
+  predicate      String
+  competencyNote String
+  teacherName    String
+  updatedAt      DateTime   @updatedAt
+}
