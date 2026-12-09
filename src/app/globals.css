@@ -6,15 +6,15 @@
 }
 
 :root {
-  --bg-canvas: #F6F7F5;
+  --bg-canvas: #F8FAFC;
   --bg-surface: #FFFFFF;
-  --border-subtle: rgba(226, 232, 240, 0.8);
+  --border-subtle: #E2E8F0;
   --text-primary: #0F172A;
   --text-secondary: #475569;
-  --syafana-emerald: #0F5132;
-  --syafana-emerald-dark: #064E3B;
-  --syafana-gold: #B45309;
-  --syafana-gold-bright: #D97706;
+  --syafana-blue-dark: #1E40AF;
+  --syafana-blue: #1D4ED8;
+  --syafana-blue-soft: #EFF6FF;
+  --syafana-blue-accent: #3B82F6;
 }
 
 body {
