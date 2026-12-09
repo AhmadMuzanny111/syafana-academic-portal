@@ -58,10 +58,10 @@ export default function PublicCalendarPage() {
   }, [curriculum, grade, search]);
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#0F172A]">
-      {/* Clean Light Editorial Header */}
-      <header className="bg-gradient-to-r from-white via-[#F8FAFC] to-[#EFF6FF] border-b-2 border-[#163A63]">
-        <div className="h-1 bg-[#D97724]" />
+    <div className="min-h-screen bg-[#F4F8FB] text-[#0F172A]">
+      {/* Pure White Header with Syafana Blue & Sky Blue Accent */}
+      <header className="bg-[#FFFFFF] border-b-2 border-[#0072BC]">
+        <div className="h-1 bg-[#38A3E2]" />
         <div className="max-w-6xl mx-auto px-4 lg:px-8 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
             <div className="py-1 shrink-0">
@@ -78,11 +78,11 @@ export default function PublicCalendarPage() {
 
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#163A63]">
+                <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-[#004A87]">
                   Kalender Akademik Resmi
                 </h1>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D97724] text-white text-xs font-bold">
-                  <Globe className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-[#004A87] text-xs font-bold">
+                  <Globe className="w-3.5 h-3.5 text-[#0072BC]" />
                   <span>Portal Publik</span>
                 </span>
               </div>
@@ -94,7 +94,7 @@ export default function PublicCalendarPage() {
 
           <Link
             href="/"
-            className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-[8px] border border-[#163A63] text-[#163A63] hover:bg-[#163A63] hover:text-white text-sm font-bold transition self-start lg:self-auto shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-2 px-5 rounded-[8px] border border-[#0072BC] text-[#0072BC] hover:bg-[#0072BC] hover:text-white text-sm font-bold transition self-start lg:self-auto shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Kembali ke Beranda</span>
@@ -106,8 +106,8 @@ export default function PublicCalendarPage() {
         {academicYear && (
           <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-[#163A63] shrink-0" />
-              <span className="font-editorial text-lg font-bold text-[#0F172A]">
+              <CheckCircle2 className="w-5 h-5 text-[#0072BC] shrink-0" />
+              <span className="font-editorial text-lg font-bold text-[#004A87]">
                 {academicYear.label} • {academicYear.version} • Disetujui Yayasan
               </span>
             </div>
@@ -118,14 +118,14 @@ export default function PublicCalendarPage() {
         {/* Filters */}
         <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#334155] absolute left-3.5 top-3.5" />
+            <Search className="w-4 h-4 text-[#6E7781] absolute left-3.5 top-3.5" />
             <input
               type="text"
               aria-label="Cari agenda resmi"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari agenda..."
-              className="w-full min-h-[44px] pl-10 pr-3 text-sm border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#163A63]"
+              className="w-full min-h-[44px] pl-10 pr-3 text-sm border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
             />
           </div>
 
@@ -169,7 +169,7 @@ export default function PublicCalendarPage() {
                 return (
                   <div
                     key={ev.id}
-                    className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FAF9F6]"
+                    className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F4F8FB]"
                   >
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
@@ -190,8 +190,8 @@ export default function PublicCalendarPage() {
                       </h3>
                     </div>
 
-                    <div className="inline-flex items-center gap-2 text-sm font-bold text-[#163A63] shrink-0 bg-[#FAF9F6] px-4 py-2 rounded-full border border-slate-300/80">
-                      <Calendar className="w-4 h-4" />
+                    <div className="inline-flex items-center gap-2 text-sm font-bold text-[#004A87] shrink-0 bg-[#E0F2FE] px-4 py-2 rounded-full border border-[#38A3E2]">
+                      <Calendar className="w-4 h-4 text-[#0072BC]" />
                       <span>{formatNaturalDate(ev.startDate)}</span>
                     </div>
                   </div>

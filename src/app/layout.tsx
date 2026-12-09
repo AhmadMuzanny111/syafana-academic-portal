@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${lora.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-[#FAF9F6] text-[#0F172A] antialiased font-sans text-base leading-relaxed">
+      <body className="min-h-screen bg-[#F4F8FB] text-[#0F172A] antialiased font-sans text-base leading-relaxed">
         {children}
       </body>
     </html>

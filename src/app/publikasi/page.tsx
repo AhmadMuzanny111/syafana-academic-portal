@@ -96,13 +96,13 @@ export default function PublikasiPage() {
     <AppShell onActorChange={setActor}>
       <div className="space-y-6">
         <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h1 className="font-editorial text-3xl font-bold text-[#163A63]">
+          <h1 className="font-editorial text-3xl font-bold text-[#004A87]">
             Publikasi & Arsip
           </h1>
           <button
             type="button"
             onClick={() => window.print()}
-            className="min-h-[44px] px-5 rounded-[8px] bg-[#163A63] hover:bg-[#1E3A5F] text-white text-sm font-semibold inline-flex items-center gap-2 shrink-0"
+            className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-2 shrink-0"
           >
             <Printer className="w-4 h-4" />
             <span>Cetak Dokumen Resmi</span>
@@ -112,7 +112,7 @@ export default function PublikasiPage() {
         {/* 6 Unit Distribution Table */}
         <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-300/80 flex items-center justify-between">
-            <h2 className="font-editorial text-xl font-bold text-[#163A63]">
+            <h2 className="font-editorial text-xl font-bold text-[#004A87]">
               Distribusi Unit Kerja
             </h2>
             <span className="text-sm font-semibold text-[#334155]">
@@ -124,7 +124,7 @@ export default function PublikasiPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#FAF9F6] border-b border-slate-300/80 text-[#334155] font-bold">
+                <tr className="bg-[#F4F8FB] border-b border-slate-300/80 text-[#334155] font-bold">
                   <th className="py-3.5 px-4">Unit</th>
                   <th className="py-3.5 px-4">Penanggung Jawab</th>
                   <th className="py-3.5 px-4">Status</th>
@@ -133,14 +133,14 @@ export default function PublikasiPage() {
               </thead>
               <tbody className="divide-y divide-slate-200">
                 {distributions.map((d) => (
-                  <tr key={d.id} className="hover:bg-[#FAF9F6]">
+                  <tr key={d.id} className="hover:bg-[#F4F8FB]">
                     <td className="py-3.5 px-4 font-bold text-[#0F172A]">{d.unitName}</td>
                     <td className="py-3.5 px-4 text-[#334155]">{d.picName}</td>
                     <td className="py-3.5 px-4">
                       <span
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
                           d.status === "DIKONFIRMASI"
-                            ? "bg-[#163A63] text-white"
+                            ? "bg-[#0072BC] text-white"
                             : d.status === "TERKIRIM"
                             ? "bg-[#0284C7] text-white"
                             : "bg-slate-200 text-[#0F172A]"
@@ -166,7 +166,7 @@ export default function PublikasiPage() {
                           <button
                             type="button"
                             onClick={() => updateDistStatus(d.id, "DIKONFIRMASI")}
-                            className="min-h-[44px] px-4 rounded-[8px] bg-[#163A63] text-white text-sm font-semibold hover:bg-[#1E3A5F]"
+                            className="min-h-[44px] px-4 rounded-[8px] bg-[#0072BC] text-white text-sm font-semibold hover:bg-[#005A96]"
                           >
                             Konfirmasi
                           </button>
@@ -182,7 +182,7 @@ export default function PublikasiPage() {
 
         {/* Printable Official Letterhead Document */}
         <div className="print-only-area bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-8 space-y-6">
-          <div className="border-b-2 border-[#163A63] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="border-b-2 border-[#0072BC] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <Image
                 src="/images/syafana-logo.jpeg"
@@ -192,7 +192,7 @@ export default function PublikasiPage() {
                 className="w-12 h-12 rounded-[8px] object-cover border border-slate-300/80 shrink-0"
               />
               <div>
-                <h2 className="font-editorial text-xl font-bold text-[#163A63] uppercase">
+                <h2 className="font-editorial text-xl font-bold text-[#004A87] uppercase">
                   Syafana Islamic School — Secondary BSD
                 </h2>
                 <p className="text-sm text-[#334155]">
@@ -219,7 +219,7 @@ export default function PublikasiPage() {
 
           <table className="w-full text-left border-collapse text-sm border border-slate-300">
             <thead>
-              <tr className="bg-[#FAF9F6] border-b border-slate-300 font-bold text-[#0F172A]">
+              <tr className="bg-[#F4F8FB] border-b border-slate-300 font-bold text-[#0F172A]">
                 <th className="py-3 px-4 border-r border-slate-300">Tanggal</th>
                 <th className="py-3 px-4 border-r border-slate-300">Agenda</th>
                 <th className="py-3 px-4 border-r border-slate-300">Kurikulum</th>
@@ -273,7 +273,7 @@ export default function PublikasiPage() {
 
         {/* Archives */}
         <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 space-y-4">
-          <div className="inline-flex items-center gap-2 font-editorial text-xl font-bold text-[#163A63]">
+          <div className="inline-flex items-center gap-2 font-editorial text-xl font-bold text-[#004A87]">
             <Archive className="w-5 h-5" />
             <span>Arsip Tahun Ajaran</span>
           </div>
@@ -281,7 +281,7 @@ export default function PublikasiPage() {
             {archives.map((arc) => (
               <div
                 key={arc.id}
-                className="p-4 rounded-[8px] border border-slate-300/80 bg-[#FAF9F6] flex items-center justify-between gap-3"
+                className="p-4 rounded-[8px] border border-slate-300/80 bg-[#F4F8FB] flex items-center justify-between gap-3"
               >
                 <div>
                   <p className="font-editorial text-base font-bold text-[#0F172A]">
@@ -289,7 +289,7 @@ export default function PublikasiPage() {
                   </p>
                   <p className="text-sm text-[#334155] mt-0.5">{arc._count.events} Agenda</p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-[#163A63] text-white text-xs font-bold">
+                <span className="px-3 py-1 rounded-full bg-[#0072BC] text-white text-xs font-bold">
                   {formatHumanLabel(arc.status)}
                 </span>
               </div>

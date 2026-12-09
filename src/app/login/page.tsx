@@ -48,10 +48,10 @@ function LoginFormContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F4F8FB] flex items-center justify-center p-4">
       <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 bg-[#FFFFFF] border border-slate-300/80 rounded-[12px] overflow-hidden">
         {/* Left: Login Form */}
-        <div className="p-8 bg-white border-b md:border-b-0 md:border-r border-slate-300/80 flex flex-col justify-between">
+        <div className="p-8 bg-[#FFFFFF] border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between">
           <div>
             <div className="mb-6 pb-4 border-b border-slate-200 text-center">
               <Image
@@ -61,7 +61,7 @@ function LoginFormContent() {
                 height={150}
                 className="h-16 w-auto object-contain mx-auto mb-3"
               />
-              <h1 className="font-editorial text-2xl font-bold text-[#163A63]">
+              <h1 className="font-editorial text-2xl font-bold text-[#004A87]">
                 Masuk ke Portal
               </h1>
               <p className="text-sm text-[#334155]">
@@ -70,7 +70,7 @@ function LoginFormContent() {
             </div>
 
             {authRequired && (
-              <div className="mb-5 p-3.5 rounded-[8px] bg-[#FAF9F6] border border-[#163A63] text-sm text-[#163A63] font-semibold">
+              <div className="mb-5 p-3.5 rounded-[8px] bg-[#E0F2FE] border border-[#38A3E2] text-sm text-[#004A87] font-semibold">
                 Silakan masuk dengan akun sekolah untuk mengakses halaman tersebut.
               </div>
             )}
@@ -89,7 +89,7 @@ function LoginFormContent() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full min-h-[44px] px-3.5 text-base border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#163A63]"
+                  className="w-full min-h-[44px] px-3.5 text-base border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
                   placeholder="nama@syafana.sch.id"
                 />
               </div>
@@ -107,12 +107,12 @@ function LoginFormContent() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full min-h-[44px] px-3.5 text-base border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#163A63]"
+                  className="w-full min-h-[44px] px-3.5 text-base border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
                 />
               </div>
 
               {error && (
-                <div className="p-3 rounded-[8px] bg-orange-50 border border-[#C2410C] text-sm text-[#C2410C] font-semibold">
+                <div className="p-3 rounded-[8px] bg-[#FEF2F2] border border-red-200 text-sm text-[#B91C1C] font-semibold">
                   {error}
                 </div>
               )}
@@ -120,7 +120,7 @@ function LoginFormContent() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[44px] bg-[#163A63] hover:bg-[#0F294A] text-white text-base font-semibold rounded-[8px] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+                className="w-full min-h-[44px] bg-[#0072BC] hover:bg-[#005A96] text-white text-base font-semibold rounded-[8px] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
               >
                 <Lock className="w-4 h-4" />
                 <span>{loading ? "Memverifikasi..." : "Masuk ke Portal"}</span>
@@ -133,12 +133,12 @@ function LoginFormContent() {
               href="/"
               className="min-h-[44px] inline-flex items-center gap-1.5 text-[#334155] hover:text-[#0F172A] font-semibold"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 text-[#6E7781]" />
               <span>Kembali ke Beranda</span>
             </Link>
             <Link
               href="/publik/kalender"
-              className="min-h-[44px] inline-flex items-center gap-1.5 text-[#163A63] font-semibold hover:underline"
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-[#0072BC] font-semibold hover:underline"
             >
               <Globe className="w-4 h-4" />
               <span>Portal Publik</span>
@@ -147,13 +147,13 @@ function LoginFormContent() {
         </div>
 
         {/* Right: Quick-Fill Role List */}
-        <div className="p-8 bg-[#FAF9F6] space-y-5">
+        <div className="p-8 bg-[#F4F8FB] space-y-5">
           <div className="flex items-center justify-between">
-            <div className="inline-flex items-center gap-2 text-base font-bold text-[#163A63]">
-              <UserCheck className="w-5 h-5" />
+            <div className="inline-flex items-center gap-2 text-base font-bold text-[#004A87]">
+              <UserCheck className="w-5 h-5 text-[#0072BC]" />
               <span>Pilih Peran Cepat</span>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-300 text-xs font-bold text-[#163A63]">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-xs font-bold text-[#004A87]">
               <KeyRound className="w-3.5 h-3.5" />
               Syafana2026!
             </span>
@@ -168,7 +168,7 @@ function LoginFormContent() {
                   setEmail(ROLE_META[role].demoEmail);
                   setPassword("Syafana2026!");
                 }}
-                className="w-full min-h-[44px] text-left px-4 py-2.5 rounded-[8px] bg-[#FFFFFF] border border-slate-300/80 hover:border-[#163A63] transition-colors"
+                className="w-full min-h-[44px] text-left px-4 py-2.5 rounded-[8px] bg-[#FFFFFF] border border-slate-300/80 hover:border-[#0072BC] transition-colors"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-bold text-[#0F172A]">
@@ -189,7 +189,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center text-base text-[#334155]">
+        <div className="min-h-screen bg-[#F4F8FB] flex items-center justify-center text-base text-[#334155]">
           Memuat halaman masuk...
         </div>
       }

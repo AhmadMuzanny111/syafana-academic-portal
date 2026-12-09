@@ -106,9 +106,9 @@ export function AppShell({
   ].filter((item) => item.show);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#F4F8FB] text-[#0F172A]">
       {/* Top Bar */}
-      <header className="no-print sticky top-0 z-30 bg-[#FFFFFF] border-b border-slate-300/80">
+      <header className="no-print sticky top-0 z-30 bg-[#FFFFFF] border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 h-20 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3.5 min-w-0">
             <Image
@@ -119,7 +119,7 @@ export function AppShell({
               className="h-10 w-10 rounded-full bg-white p-0.5 object-contain shadow-sm ring-1 ring-slate-200 shrink-0"
             />
             <div className="min-w-0">
-              <div className="font-editorial font-bold text-lg sm:text-xl text-[#163A63] truncate">
+              <div className="font-editorial font-bold text-lg sm:text-xl text-[#004A87] truncate">
                 Syafana Academic Portal
               </div>
               <div className="text-sm text-[#334155] truncate">
@@ -131,16 +131,16 @@ export function AppShell({
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/publik/kalender"
-              className="min-h-[44px] px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#0F172A] hover:bg-slate-50 transition-colors"
+              className="min-h-[44px] px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#004A87] hover:bg-[#F4F8FB] transition-colors"
             >
-              <Globe className="w-4 h-4 text-[#163A63]" />
+              <Globe className="w-4 h-4 text-[#0072BC]" />
               <span className="hidden sm:inline">Portal Publik</span>
             </Link>
 
             {isAuthenticated && actor ? (
               <>
-                <div className="hidden md:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[8px] bg-[#FAF9F6] border border-slate-300 text-sm font-semibold text-[#163A63]">
-                  <UserCheck className="w-4 h-4 shrink-0" />
+                <div className="hidden md:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[8px] bg-[#E0F2FE] border border-[#38A3E2] text-sm font-semibold text-[#004A87]">
+                  <UserCheck className="w-4 h-4 shrink-0 text-[#0072BC]" />
                   <span>{formatHumanLabel(actor.role)}</span>
                 </div>
 
@@ -148,16 +148,16 @@ export function AppShell({
                   type="button"
                   onClick={handleSignOut}
                   aria-label="Keluar dari Portal"
-                  className="min-h-[44px] px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#0F172A] hover:bg-slate-50 transition-colors"
+                  className="min-h-[44px] px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#0F172A] hover:bg-[#F4F8FB] transition-colors"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <LogOut className="w-4 h-4 text-[#6E7781]" />
                   <span className="hidden sm:inline">Keluar</span>
                 </button>
               </>
             ) : (
               <Link
                 href="/login"
-                className="min-h-[44px] px-5 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] bg-[#163A63] hover:bg-[#1E3A5F] text-white transition-colors"
+                className="min-h-[44px] px-5 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white transition-colors"
               >
                 <Lock className="w-4 h-4" />
                 <span>Masuk</span>
@@ -182,14 +182,24 @@ export function AppShell({
                   href={item.href}
                   className={`min-h-[44px] px-4 inline-flex items-center gap-2 rounded-[8px] text-sm font-semibold whitespace-nowrap transition-colors ${
                     isActive
-                      ? "bg-[#163A63] text-white"
-                      : "text-[#334155] hover:bg-[#FAF9F6] hover:text-[#163A63]"
+                      ? "bg-[#0072BC] text-white"
+                      : "text-[#334155] hover:bg-[#F4F8FB] hover:text-[#004A87]"
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
+                  <Icon
+                    className={`w-4 h-4 shrink-0 ${
+                      isActive ? "text-white" : "text-[#6E7781]"
+                    }`}
+                  />
                   <span>{item.label}</span>
                   {item.badge > 0 && (
-                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-[#D97724] text-white tabular-nums">
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-xs font-bold tabular-nums ${
+                        isActive
+                          ? "bg-[#E0F2FE] text-[#004A87]"
+                          : "bg-[#38A3E2] text-white"
+                      }`}
+                    >
                       {item.badge}
                     </span>
                   )}
@@ -204,11 +214,11 @@ export function AppShell({
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-8 py-8">
         {authChecked && !isAuthenticated && isInternalRoute ? (
           <div className="max-w-lg mx-auto mt-12 bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-8 text-center space-y-5">
-            <div className="w-14 h-14 rounded-full bg-[#163A63] text-white flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-[#0072BC] text-white flex items-center justify-center mx-auto">
               <Lock className="w-6 h-6" />
             </div>
             <div className="space-y-2">
-              <h1 className="font-editorial text-2xl font-bold text-[#0F172A]">
+              <h1 className="font-editorial text-2xl font-bold text-[#004A87]">
                 Akses Halaman Terbatas
               </h1>
               <p className="text-base text-[#334155] leading-relaxed">
@@ -218,16 +228,16 @@ export function AppShell({
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Link
                 href={`/login?callbackUrl=${encodeURIComponent(pathname)}&reason=auth_required`}
-                className="min-h-[44px] px-6 rounded-[8px] bg-[#163A63] hover:bg-[#1E3A5F] text-white text-base font-semibold inline-flex items-center gap-2"
+                className="min-h-[44px] px-6 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-base font-semibold inline-flex items-center gap-2"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Masuk Sekarang</span>
               </Link>
               <Link
                 href="/publik/kalender"
-                className="min-h-[44px] px-5 rounded-[8px] border border-slate-300 text-[#0F172A] hover:bg-slate-50 text-base font-semibold inline-flex items-center gap-2"
+                className="min-h-[44px] px-5 rounded-[8px] border border-slate-300 text-[#004A87] hover:bg-[#F4F8FB] text-base font-semibold inline-flex items-center gap-2"
               >
-                <Globe className="w-4 h-4 text-[#163A63]" />
+                <Globe className="w-4 h-4 text-[#0072BC]" />
                 <span>Portal Publik</span>
               </Link>
             </div>

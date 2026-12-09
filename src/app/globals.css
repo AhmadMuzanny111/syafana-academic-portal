@@ -6,16 +6,16 @@
 }
 
 :root {
-  --bg-canvas: #FAF9F6;
+  --bg-canvas: #F4F8FB;
   --bg-surface: #FFFFFF;
-  --border-strong: rgba(203, 213, 225, 0.8);
+  --border-subtle: #CBD5E1;
   --text-primary: #0F172A;
   --text-secondary: #334155;
-  --syafana-navy: #163A63;
-  --syafana-navy-alt: #1E3A5F;
-  --syafana-terracotta: #D97724;
-  --syafana-terracotta-deep: #C2410C;
-  --syafana-cambridge: #0284C7;
+  --syafana-blue: #0072BC;
+  --syafana-blue-hover: #005A96;
+  --syafana-navy: #004A87;
+  --syafana-sky: #38A3E2;
+  --syafana-slate: #6E7781;
 }
 
 body {
