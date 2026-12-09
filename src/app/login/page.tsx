@@ -2,6 +2,7 @@
 
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { ArrowLeft, Globe, KeyRound, Lock, UserCheck } from "lucide-react";
@@ -53,9 +54,13 @@ function LoginFormContent() {
         <div className="p-8 border-b md:border-b-0 md:border-r border-slate-300/80 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3.5 mb-6">
-              <div className="w-11 h-11 rounded-[8px] bg-[#163A63] text-white flex items-center justify-center font-editorial font-bold text-lg">
-                SY
-              </div>
+              <Image
+                src="/images/syafana-logo.jpeg"
+                alt="Logo Syafana Islamic School"
+                width={48}
+                height={48}
+                className="w-12 h-12 rounded-[8px] object-cover border border-slate-300/80 shrink-0"
+              />
               <div>
                 <h1 className="font-editorial text-2xl font-bold text-[#163A63]">
                   Masuk ke Portal
@@ -143,9 +148,19 @@ function LoginFormContent() {
           </div>
         </div>
 
-        {/* Right: Quick-Fill Role List */}
-        <div className="p-8 bg-[#FAF9F6]">
-          <div className="flex items-center justify-between mb-4">
+        {/* Right: Welcome Banner + Quick-Fill Role List */}
+        <div className="p-8 bg-[#FAF9F6] space-y-5">
+          <div className="rounded-[8px] overflow-hidden border border-slate-300/80 bg-white">
+            <Image
+              src="/images/syafana-banner.jpeg"
+              alt="Banner Syafana Islamic School Secondary-BSD"
+              width={588}
+              height={150}
+              className="w-full h-24 object-cover"
+            />
+          </div>
+
+          <div className="flex items-center justify-between">
             <div className="inline-flex items-center gap-2 text-base font-bold text-[#163A63]">
               <UserCheck className="w-5 h-5" />
               <span>Pilih Peran Cepat</span>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Calendar, CheckCircle2, Globe, Search } from "lucide-react";
 import { CURRICULUM_META, formatHumanLabel, formatNaturalDate } from "@/lib/constants";
 import { Curriculum, GradeLevel } from "@prisma/client";
@@ -58,13 +59,17 @@ export default function PublicCalendarPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] text-[#0F172A]">
-      {/* Syafana Navy Institutional Header */}
+      {/* Syafana Navy Institutional Header + Banner */}
       <header className="bg-[#163A63] text-white border-b border-slate-800">
         <div className="max-w-6xl mx-auto px-4 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-[8px] bg-white/15 border border-white/25 text-white flex items-center justify-center font-editorial font-bold text-lg shrink-0">
-              SY
-            </div>
+            <Image
+              src="/images/syafana-logo.jpeg"
+              alt="Logo Syafana Islamic School"
+              width={48}
+              height={48}
+              className="w-12 h-12 rounded-[8px] object-cover border border-white/25 shrink-0"
+            />
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="font-editorial text-xl sm:text-2xl font-bold text-white">
@@ -86,6 +91,17 @@ export default function PublicCalendarPage() {
             <ArrowLeft className="w-4 h-4" />
             <span>Kembali ke Beranda</span>
           </Link>
+        </div>
+        <div className="max-w-6xl mx-auto px-4 lg:px-8 pb-5">
+          <div className="rounded-[10px] overflow-hidden border border-white/20 bg-white">
+            <Image
+              src="/images/syafana-banner.jpeg"
+              alt="Spanduk Resmi Syafana Islamic School"
+              width={1176}
+              height={300}
+              className="w-full h-28 sm:h-36 object-cover"
+            />
+          </div>
         </div>
       </header>
 
@@ -168,7 +184,9 @@ export default function PublicCalendarPage() {
                         <span className="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 text-[#0F172A]">
                           {formatHumanLabel(ev.grade)}
                         </span>
-                        <span className="text-sm text-[#334155]">{ev.campus}</span>
+                        <span className="text-sm text-[#334155]">
+                          {formatHumanLabel(ev.campus)}
+                        </span>
                       </div>
                       <h3 className="font-editorial text-lg font-bold text-[#0F172A]">
                         {ev.title}

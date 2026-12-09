@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Calendar,
@@ -110,9 +111,13 @@ export function AppShell({
       <header className="no-print sticky top-0 z-30 bg-[#FFFFFF] border-b border-slate-300/80">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 h-20 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-3.5 min-w-0">
-            <div className="w-11 h-11 rounded-[8px] bg-[#163A63] text-white flex items-center justify-center font-editorial font-bold text-lg shrink-0">
-              SY
-            </div>
+            <Image
+              src="/images/syafana-logo.jpeg"
+              alt="Logo Syafana Islamic School"
+              width={44}
+              height={44}
+              className="w-11 h-11 rounded-[8px] object-cover border border-slate-300/80 shrink-0"
+            />
             <div className="min-w-0">
               <div className="font-editorial font-bold text-lg sm:text-xl text-[#163A63] truncate">
                 Syafana Academic Portal

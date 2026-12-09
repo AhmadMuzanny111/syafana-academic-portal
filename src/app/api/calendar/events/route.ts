@@ -45,8 +45,13 @@ export async function GET(req: NextRequest) {
       if (grade && grade !== "SEMUA_JENJANG") {
         if (ev.grade !== grade && ev.grade !== "SEMUA_JENJANG") return false;
       }
-      if (campus && campus !== "Semua Kampus") {
-        if (ev.campus !== campus && ev.campus !== "Semua Kampus") return false;
+      if (campus && campus !== "Semua Kampus" && campus !== "Semua Cabang") {
+        if (
+          ev.campus !== campus &&
+          ev.campus !== "Semua Kampus" &&
+          ev.campus !== "Semua Cabang"
+        )
+          return false;
       }
       if (search) {
         const q = search.toLowerCase();

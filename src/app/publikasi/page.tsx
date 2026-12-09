@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import { Archive, CheckCircle2, Printer, Send } from "lucide-react";
 import { AppShell, ClientActor } from "@/components/AppShell";
 import { CURRICULUM_META, formatHumanLabel, formatNaturalDate } from "@/lib/constants";
@@ -183,9 +184,13 @@ export default function PublikasiPage() {
         <div className="print-only-area bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-8 space-y-6">
           <div className="border-b-2 border-[#163A63] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-[8px] bg-[#163A63] text-white flex items-center justify-center font-editorial font-bold text-lg">
-                SY
-              </div>
+              <Image
+                src="/images/syafana-logo.jpeg"
+                alt="Logo Syafana Islamic School"
+                width={48}
+                height={48}
+                className="w-12 h-12 rounded-[8px] object-cover border border-slate-300/80 shrink-0"
+              />
               <div>
                 <h2 className="font-editorial text-xl font-bold text-[#163A63] uppercase">
                   Syafana Islamic School — Secondary BSD
@@ -219,7 +224,7 @@ export default function PublikasiPage() {
                 <th className="py-3 px-4 border-r border-slate-300">Agenda</th>
                 <th className="py-3 px-4 border-r border-slate-300">Kurikulum</th>
                 <th className="py-3 px-4 border-r border-slate-300">Jenjang</th>
-                <th className="py-3 px-4">Kampus</th>
+                <th className="py-3 px-4">Lokasi / Cabang</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200">
@@ -237,7 +242,7 @@ export default function PublikasiPage() {
                   <td className="py-2.5 px-4 border-r border-slate-200">
                     {formatHumanLabel(ev.grade)}
                   </td>
-                  <td className="py-2.5 px-4">{ev.campus}</td>
+                  <td className="py-2.5 px-4">{formatHumanLabel(ev.campus)}</td>
                 </tr>
               ))}
             </tbody>

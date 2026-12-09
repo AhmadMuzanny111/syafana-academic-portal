@@ -1,7 +1,7 @@
 import { CalendarStatus, Curriculum, GradeLevel, RaporStatus, Role } from "@prisma/client";
 
 export const SYAFANA_CAMPUSES = [
-  "Semua Kampus",
+  "Semua Cabang",
   "Secondary BSD",
   "Primary BSD",
   "Gading Serpong",
@@ -182,6 +182,7 @@ const HUMAN_LABEL_DICTIONARY: Record<string, string> = {
   LIBUR: "Libur",
   KEAGAMAAN: "Keagamaan",
   RAPOR: "Rapor",
+  "Semua Kampus": "Semua Cabang",
 };
 
 /**

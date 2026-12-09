@@ -71,7 +71,7 @@ export default function KalenderWorkspacePage() {
   const [selectedDate, setSelectedDate] = useState<string>("2026-10-14");
   const [curriculumFilter, setCurriculumFilter] = useState<string>("");
   const [gradeFilter, setGradeFilter] = useState<string>("");
-  const [campusFilter, setCampusFilter] = useState<string>("Semua Kampus");
+  const [campusFilter, setCampusFilter] = useState<string>("Semua Cabang");
   const [searchQuery, setSearchQuery] = useState("");
 
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -93,7 +93,7 @@ export default function KalenderWorkspacePage() {
       const params = new URLSearchParams();
       if (curriculumFilter) params.set("curriculum", curriculumFilter);
       if (gradeFilter) params.set("grade", gradeFilter);
-      if (campusFilter && campusFilter !== "Semua Kampus") params.set("campus", campusFilter);
+      if (campusFilter && campusFilter !== "Semua Cabang") params.set("campus", campusFilter);
       if (searchQuery.trim()) params.set("search", searchQuery.trim());
 
       const res = await fetch(`/api/calendar/events?${params.toString()}`);
@@ -113,7 +113,7 @@ export default function KalenderWorkspacePage() {
     const params = new URLSearchParams();
     if (curriculumFilter) params.set("curriculum", curriculumFilter);
     if (gradeFilter) params.set("grade", gradeFilter);
-    if (campusFilter && campusFilter !== "Semua Kampus") params.set("campus", campusFilter);
+    if (campusFilter && campusFilter !== "Semua Cabang") params.set("campus", campusFilter);
     if (searchQuery.trim()) params.set("search", searchQuery.trim());
 
     fetch(`/api/calendar/events?${params.toString()}`)
@@ -483,7 +483,7 @@ export default function KalenderWorkspacePage() {
           </select>
 
           <select
-            aria-label="Filter Kampus"
+            aria-label="Filter Cabang"
             value={campusFilter}
             onChange={(e) => setCampusFilter(e.target.value)}
             className="min-h-[44px] px-3 text-sm font-medium border border-slate-300 rounded-[8px] bg-[#FFFFFF]"
@@ -662,7 +662,7 @@ export default function KalenderWorkspacePage() {
                         </span>
                       </div>
                       <span className="text-sm font-semibold text-[#334155] shrink-0">
-                        {formatHumanLabel(ev.grade)} • {ev.campus}
+                        {formatHumanLabel(ev.grade)} • {formatHumanLabel(ev.campus)}
                       </span>
                     </div>
                   ))}
@@ -708,7 +708,9 @@ export default function KalenderWorkspacePage() {
                       <span className="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 text-[#0F172A]">
                         {formatHumanLabel(ev.grade)}
                       </span>
-                      <span className="text-sm text-[#334155]">{ev.campus}</span>
+                      <span className="text-sm text-[#334155]">
+                        {formatHumanLabel(ev.campus)}
+                      </span>
                     </div>
                     <h3 className="font-editorial text-lg font-bold text-[#0F172A]">
                       {ev.title}
@@ -861,7 +863,7 @@ export default function KalenderWorkspacePage() {
                     htmlFor="event-campus"
                     className="block text-sm font-semibold text-[#0F172A] mb-1.5"
                   >
-                    Kampus
+                    Lokasi / Cabang
                   </label>
                   <select
                     id="event-campus"

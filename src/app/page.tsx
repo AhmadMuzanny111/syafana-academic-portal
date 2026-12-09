@@ -348,7 +348,9 @@ export default function DashboardOverviewPage() {
                           >
                             {CURRICULUM_META[ev.curriculum].shortLabel}
                           </span>
-                          <span className="text-sm text-[#334155]">{ev.campus}</span>
+                          <span className="text-sm text-[#334155]">
+                            {formatHumanLabel(ev.campus)}
+                          </span>
                         </div>
                         <h3 className="font-editorial text-base font-bold text-[#0F172A] truncate">
                           {ev.title}
