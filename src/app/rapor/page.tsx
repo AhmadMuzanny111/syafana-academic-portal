@@ -1,25 +1,23 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
-  BatteryFull,
   CheckCircle2,
   Download,
+  Eye,
+  FileText,
   Lock,
   Save,
   Send,
-  Signal,
-  Smartphone,
-  Wifi,
+  X,
 } from "lucide-react";
 import { AppShell, ClientActor } from "@/components/AppShell";
 import {
   CURRICULUM_META,
-  GRADE_LABELS,
+  formatHumanLabel,
   RAPOR_STAGE_LABELS,
   RAPOR_STAGE_ORDER,
-  ROLE_META,
 } from "@/lib/constants";
 import { Curriculum, GradeLevel, RaporStatus } from "@prisma/client";
 
@@ -63,12 +61,14 @@ interface ReportCardItem {
 export default function RaporPage() {
   const [actor, setActor] = useState<ClientActor | null>(null);
   const [reportCards, setReportCards] = useState<ReportCardItem[]>([]);
+  const [classFilter, setClassFilter] = useState<string>("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [feedback, setFeedback] = useState<{ type: "ok" | "err"; msg: string } | null>(null);
   const [stageNote, setStageNote] = useState("");
   const [editingScores, setEditingScores] = useState<Record<string, number>>({});
   const [confirmPublishOpen, setConfirmPublishOpen] = useState(false);
+  const [parentModalOpen, setParentModalOpen] = useState(false);
 
   const loadRapor = useCallback(async () => {
     setLoading(true);
@@ -115,7 +115,19 @@ export default function RaporPage() {
     };
   }, [actor?.role]);
 
-  const activeRapor = reportCards.find((r) => r.id === selectedId) ?? null;
+  const classOptions = useMemo(() => {
+    return Array.from(new Set(reportCards.map((r) => r.student.className))).sort();
+  }, [reportCards]);
+
+  const filteredReportCards = useMemo(() => {
+    if (!classFilter) return reportCards;
+    return reportCards.filter((r) => r.student.className === classFilter);
+  }, [reportCards, classFilter]);
+
+  const activeRapor =
+    filteredReportCards.find((r) => r.id === selectedId) ??
+    filteredReportCards[0] ??
+    null;
 
   async function handleSaveScore(sub: SubjectScoreItem) {
     setFeedback(null);
@@ -134,7 +146,7 @@ export default function RaporPage() {
       setFeedback({ type: "err", msg: data.error ?? "Gagal menyimpan nilai." });
       return;
     }
-    setFeedback({ type: "ok", msg: `Nilai ${sub.subjectName} disimpan.` });
+    setFeedback({ type: "ok", msg: `Nilai ${sub.subjectName} berhasil disimpan.` });
     await loadRapor();
   }
 
@@ -158,7 +170,7 @@ export default function RaporPage() {
     setConfirmPublishOpen(false);
     setFeedback({
       type: "ok",
-      msg: `Status: ${RAPOR_STAGE_LABELS[targetStatus]}`,
+      msg: `Status diperbarui: ${formatHumanLabel(targetStatus)}`,
     });
     await loadRapor();
   }
@@ -168,403 +180,508 @@ export default function RaporPage() {
     currentStageIdx >= 0 && currentStageIdx < RAPOR_STAGE_ORDER.length - 1
       ? RAPOR_STAGE_ORDER[currentStageIdx + 1]
       : null;
+  const isPublishedToParent = activeRapor?.status === "DITERBITKAN_ORTU";
 
   return (
     <AppShell onActorChange={setActor}>
-      <div className="max-w-7xl mx-auto space-y-5">
-        <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-5 flex items-center justify-between gap-3">
-          <h1 className="text-lg font-bold text-[#0F172A]">Rapor Hasil Belajar</h1>
+      <div className="space-y-6">
+        {/* Header */}
+        <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-editorial text-3xl font-bold text-[#163A63]">
+            Rapor Hasil Belajar
+          </h1>
           {actor && (
-            <span className="px-3 py-1 rounded-full bg-[#EFF6FF] border border-blue-200 text-xs font-semibold text-[#1E40AF]">
-              {ROLE_META[actor.role].label}
+            <span className="px-4 py-1.5 rounded-full bg-[#163A63] text-white text-sm font-semibold">
+              {formatHumanLabel(actor.role)}
             </span>
           )}
         </div>
 
         {feedback && (
           <div
-            className={`p-3 rounded-[10px] border text-xs font-semibold ${
+            className={`no-print p-4 rounded-[10px] border text-sm font-semibold ${
               feedback.type === "ok"
-                ? "bg-[#EFF6FF] border-blue-200 text-[#1E40AF]"
-                : "bg-rose-50 border-rose-200 text-rose-800"
+                ? "bg-[#FFFFFF] border-[#163A63] text-[#163A63]"
+                : "bg-orange-50 border-[#C2410C] text-[#C2410C]"
             }`}
           >
             {feedback.msg}
           </div>
         )}
 
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          {/* Left: Workbench */}
-          <div className="xl:col-span-7 space-y-5">
-            <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xs font-bold text-slate-500 uppercase">Daftar Siswa</h2>
-                <span className="text-xs font-mono-code text-slate-500">
-                  {reportCards.length} Siswa
+        {/* Class & Student Selector */}
+        <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h2 className="font-editorial text-xl font-bold text-[#163A63]">
+              Pilih Kelas & Siswa
+            </h2>
+            <select
+              aria-label="Filter Kelas"
+              value={classFilter}
+              onChange={(e) => setClassFilter(e.target.value)}
+              className="min-h-[44px] px-4 text-sm font-semibold border border-slate-300 rounded-[8px] bg-white"
+            >
+              <option value="">Semua Kelas ({reportCards.length} Siswa)</option>
+              {classOptions.map((cls) => (
+                <option key={cls} value={cls}>
+                  Kelas {cls}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {loading ? (
+            <p className="text-base text-[#334155]">Memuat data rapor...</p>
+          ) : filteredReportCards.length === 0 ? (
+            <p className="text-base text-[#334155]">Belum ada rapor tersedia.</p>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {filteredReportCards.map((rc) => (
+                <button
+                  key={rc.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedId(rc.id);
+                    setConfirmPublishOpen(false);
+                  }}
+                  className={`min-h-[44px] p-4 rounded-[8px] border text-left transition-colors ${
+                    rc.id === activeRapor?.id
+                      ? "border-2 border-[#163A63] bg-[#FAF9F6]"
+                      : "border-slate-300/80 bg-[#FFFFFF] hover:bg-[#FAF9F6]"
+                  }`}
+                >
+                  <div className="font-editorial text-base font-bold text-[#0F172A]">
+                    {rc.student.name}
+                  </div>
+                  <div className="text-sm text-[#334155] mt-0.5">
+                    {rc.student.className} • NIS {rc.student.nis}
+                  </div>
+                  <div className="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-[#163A63] text-white text-xs font-semibold">
+                    {formatHumanLabel(rc.status)}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {activeRapor && (
+          <>
+            {/* 5-Stage Stepper (Single Place for Process Flow) */}
+            <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-editorial text-xl font-bold text-[#0F172A]">
+                  Alur Pengesahan — {activeRapor.student.name}
+                </h2>
+                <span className="text-sm font-bold text-[#163A63]">
+                  Tahap {currentStageIdx + 1} dari {RAPOR_STAGE_ORDER.length}
                 </span>
               </div>
 
-              {loading ? (
-                <p className="text-xs text-slate-500">Memuat...</p>
-              ) : reportCards.length === 0 ? (
-                <p className="text-xs text-slate-500">Belum ada rapor tersedia.</p>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {reportCards.map((rc) => (
-                    <button
-                      key={rc.id}
-                      type="button"
-                      onClick={() => {
-                        setSelectedId(rc.id);
-                        setConfirmPublishOpen(false);
-                      }}
-                      className={`p-3 rounded-[8px] border text-left transition-colors ${
-                        rc.id === activeRapor?.id
-                          ? "border-[#1D4ED8] bg-[#EFF6FF]"
-                          : "border-slate-200 bg-[#FFFFFF] hover:bg-slate-50"
+              <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-[#163A63] transition-all duration-300"
+                  style={{
+                    width: `${((currentStageIdx + 1) / RAPOR_STAGE_ORDER.length) * 100}%`,
+                  }}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                {RAPOR_STAGE_ORDER.map((stage, idx) => {
+                  const done =
+                    idx < currentStageIdx || activeRapor.status === "DITERBITKAN_ORTU";
+                  const active =
+                    idx === currentStageIdx && activeRapor.status !== "DITERBITKAN_ORTU";
+                  return (
+                    <div
+                      key={stage}
+                      className={`p-3 rounded-[8px] border text-xs ${
+                        done
+                          ? "bg-[#FAF9F6] border-[#163A63] text-[#163A63]"
+                          : active
+                          ? "bg-[#163A63] border-[#163A63] text-white font-bold"
+                          : "bg-[#FAF9F6] border-slate-300 text-[#334155]"
                       }`}
                     >
-                      <div className="text-xs font-bold text-[#0F172A] truncate">
-                        {rc.student.name}
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-bold">{RAPOR_STAGE_LABELS[stage]}</span>
+                        {done && <CheckCircle2 className="w-4 h-4 shrink-0 text-[#163A63]" />}
                       </div>
-                      <div className="text-[11px] text-slate-500 font-mono-code mt-0.5">
-                        {rc.student.nis} • {GRADE_LABELS[rc.student.grade]}
-                      </div>
-                      <div className="mt-1.5 inline-block px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-bold text-[#1E40AF] font-mono-code">
-                        {rc.status}
-                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {nextStage && actor?.role !== "ORANG_TUA" && (
+                <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
+                  <input
+                    type="text"
+                    aria-label="Catatan pengesahan rapor"
+                    value={stageNote}
+                    onChange={(e) => setStageNote(e.target.value)}
+                    placeholder="Catatan verifikasi..."
+                    className="flex-1 min-h-[44px] px-4 text-base border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#163A63]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (nextStage === "DITERBITKAN_ORTU") {
+                        setConfirmPublishOpen(true);
+                      } else {
+                        handleTransition(nextStage);
+                      }
+                    }}
+                    className="min-h-[44px] px-5 rounded-[8px] bg-[#163A63] hover:bg-[#1E3A5F] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0"
+                  >
+                    <span>
+                      {nextStage === "DITERBITKAN_ORTU"
+                        ? "Terbitkan Rapor"
+                        : "Tahap Berikutnya"}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+
+              {confirmPublishOpen && nextStage === "DITERBITKAN_ORTU" && (
+                <div className="p-4 rounded-[8px] bg-[#FAF9F6] border-2 border-[#163A63] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <span className="text-base font-bold text-[#163A63]">
+                    Terbitkan rapor kepada Orang Tua?
+                  </span>
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setConfirmPublishOpen(false)}
+                      className="min-h-[44px] px-4 rounded-[8px] border border-slate-300 bg-white text-sm font-semibold"
+                    >
+                      Batal
                     </button>
-                  ))}
+                    <button
+                      type="button"
+                      onClick={() => handleTransition("DITERBITKAN_ORTU")}
+                      className="min-h-[44px] px-5 rounded-[8px] bg-[#163A63] text-white text-sm font-semibold"
+                    >
+                      Ya, Terbitkan
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
 
-            {activeRapor && (
-              <>
-                {/* 5-Stage Progress Stepper */}
-                <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-5 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-bold text-[#0F172A]">
+            {/* Subject Score Editor (only in INPUT_GURU) */}
+            {activeRapor.status === "INPUT_GURU" &&
+              actor !== null &&
+              ["GURU", "ADMIN_AKADEMIK"].includes(actor.role) && (
+                <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] overflow-hidden">
+                  <div className="px-6 py-4 border-b border-slate-300/80">
+                    <h3 className="font-editorial text-xl font-bold text-[#163A63]">
+                      Input Nilai Mata Pelajaran
+                    </h3>
+                  </div>
+                  <div className="divide-y divide-slate-200">
+                    {activeRapor.subjects.map((sub) => (
+                      <div
+                        key={sub.id}
+                        className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div className="space-y-1">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`px-3 py-0.5 text-xs font-bold rounded-full ${
+                                CURRICULUM_META[sub.curriculum].badgeClass
+                              }`}
+                            >
+                              {CURRICULUM_META[sub.curriculum].shortLabel}
+                            </span>
+                            <span className="font-editorial text-base font-bold text-[#0F172A]">
+                              {sub.subjectName}
+                            </span>
+                          </div>
+                          <p className="text-sm text-[#334155]">{sub.competencyNote}</p>
+                        </div>
+
+                        <div className="flex items-center gap-2.5 shrink-0">
+                          <input
+                            type="number"
+                            aria-label={`Nilai ${sub.subjectName}`}
+                            min={0}
+                            max={100}
+                            value={editingScores[sub.id] ?? sub.score}
+                            onChange={(e) =>
+                              setEditingScores((prev) => ({
+                                ...prev,
+                                [sub.id]: Number(e.target.value),
+                              }))
+                            }
+                            className="w-20 min-h-[44px] px-2 text-base font-bold text-center border border-slate-300 rounded-[8px]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleSaveScore(sub)}
+                            className="min-h-[44px] px-4 rounded-[8px] bg-[#163A63] hover:bg-[#1E3A5F] text-white text-sm font-semibold inline-flex items-center gap-1.5"
+                          >
+                            <Save className="w-4 h-4" />
+                            <span>Simpan</span>
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+            {/* Formal Report Card Sheet Preview (From Parent Perspective, NO Dark Phone Bezel) */}
+            <div className="print-only-area bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] overflow-hidden">
+              <div className="no-print px-6 py-4 border-b border-slate-300/80 bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-[#163A63]" />
+                  <h2 className="font-editorial text-xl font-bold text-[#163A63]">
+                    Lembar Rapor Hasil Belajar
+                  </h2>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setParentModalOpen(true)}
+                    className="min-h-[44px] px-4 rounded-[8px] border border-[#163A63] bg-white hover:bg-slate-50 text-[#163A63] text-sm font-semibold inline-flex items-center gap-2"
+                  >
+                    <Eye className="w-4 h-4" />
+                    <span>Lihat sebagai Orang Tua</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => window.print()}
+                    className="min-h-[44px] px-4 rounded-[8px] border border-slate-300 bg-white hover:bg-slate-50 text-[#0F172A] text-sm font-semibold inline-flex items-center gap-2"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Unduh PDF</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="p-8 space-y-6">
+                {/* Student Identity */}
+                <div className="border-b-2 border-[#163A63] pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <div className="text-sm font-bold text-[#163A63] uppercase tracking-wider">
+                      Syafana Islamic School • {activeRapor.student.campus}
+                    </div>
+                    <h3 className="font-editorial text-2xl font-bold text-[#0F172A] mt-1">
                       {activeRapor.student.name}
                     </h3>
-                    <span className="text-xs font-bold text-[#1D4ED8] font-mono-code">
-                      {currentStageIdx + 1} / {RAPOR_STAGE_ORDER.length}
+                    <p className="text-base text-[#334155] mt-1">
+                      NIS {activeRapor.student.nis} • {activeRapor.student.className} • Semester{" "}
+                      {activeRapor.semester} {activeRapor.academicYear.code}
+                    </p>
+                  </div>
+                  <div className="sm:text-right space-y-1">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#163A63] text-white text-xs font-bold">
+                      {activeRapor.status !== "DITERBITKAN_ORTU" && (
+                        <Lock className="w-3.5 h-3.5" />
+                      )}
+                      <span>{formatHumanLabel(activeRapor.status)}</span>
                     </span>
-                  </div>
-
-                  <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-[#1D4ED8] transition-all duration-300"
-                      style={{
-                        width: `${((currentStageIdx + 1) / RAPOR_STAGE_ORDER.length) * 100}%`,
-                      }}
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
-                    {RAPOR_STAGE_ORDER.map((stage, idx) => {
-                      const done =
-                        idx < currentStageIdx || activeRapor.status === "DITERBITKAN_ORTU";
-                      const active =
-                        idx === currentStageIdx && activeRapor.status !== "DITERBITKAN_ORTU";
-                      return (
-                        <div
-                          key={stage}
-                          className={`p-2 rounded-[8px] border text-[10px] ${
-                            done
-                              ? "bg-[#EFF6FF] border-blue-200 text-[#1E40AF]"
-                              : active
-                              ? "bg-[#1D4ED8] border-[#1D4ED8] text-white font-semibold"
-                              : "bg-[#F8FAFC] border-slate-200 text-slate-500"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="truncate font-bold">{RAPOR_STAGE_LABELS[stage]}</span>
-                            {done && <CheckCircle2 className="w-3 h-3 shrink-0 text-[#1D4ED8]" />}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {nextStage && actor?.role !== "ORANG_TUA" && (
-                    <div className="pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
-                      <input
-                        type="text"
-                        value={stageNote}
-                        onChange={(e) => setStageNote(e.target.value)}
-                        placeholder="Catatan singkat..."
-                        className="flex-1 h-9 px-3 text-xs border border-slate-200 rounded-[8px] focus:outline-none focus:border-[#3B82F6]"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (nextStage === "DITERBITKAN_ORTU") {
-                            setConfirmPublishOpen(true);
-                          } else {
-                            handleTransition(nextStage);
-                          }
-                        }}
-                        className="h-9 px-4 rounded-[8px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0"
-                      >
-                        <span>
-                          {nextStage === "DITERBITKAN_ORTU"
-                            ? "Terbitkan Rapor"
-                            : "Tahap Berikutnya"}
-                        </span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
+                    <div className="text-sm text-[#334155]">
+                      Wali Kelas: {activeRapor.student.waliKelasName}
                     </div>
-                  )}
-
-                  {/* Error Prevention Dialog before Publishing Rapor */}
-                  {confirmPublishOpen && nextStage === "DITERBITKAN_ORTU" && (
-                    <div className="p-3.5 rounded-[8px] bg-[#EFF6FF] border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <span className="text-xs font-bold text-[#1E40AF]">
-                        Terbitkan rapor ke Orang Tua?
-                      </span>
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setConfirmPublishOpen(false)}
-                          className="h-8 px-3 rounded-[6px] border border-slate-200 bg-white text-xs font-semibold"
-                        >
-                          Batal
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleTransition("DITERBITKAN_ORTU")}
-                          className="h-8 px-3.5 rounded-[6px] bg-[#1D4ED8] text-white text-xs font-semibold"
-                        >
-                          Ya, Terbitkan
-                        </button>
-                      </div>
-                    </div>
-                  )}
+                  </div>
                 </div>
 
                 {/* Subject Scores Table */}
-                <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] overflow-hidden">
-                  <div className="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-                    <h3 className="text-xs font-bold text-[#0F172A] uppercase">Nilai Pelajaran</h3>
-                    {activeRapor.status !== "INPUT_GURU" && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                        <Lock className="w-3 h-3" />
-                        <span>Terkunci</span>
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="divide-y divide-slate-200">
-                    {activeRapor.subjects.map((sub) => {
-                      const canEditScore =
-                        activeRapor.status === "INPUT_GURU" &&
-                        actor !== null &&
-                        ["GURU", "ADMIN_AKADEMIK"].includes(actor.role);
-                      return (
-                        <div
-                          key={sub.id}
-                          className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                        >
-                          <div className="space-y-1">
-                            <div className="flex items-center gap-2">
-                              <span
-                                className={`px-2 py-0.5 text-[10px] font-bold rounded-full border ${
-                                  CURRICULUM_META[sub.curriculum].badgeClass
-                                }`}
-                              >
-                                {CURRICULUM_META[sub.curriculum].shortLabel}
-                              </span>
-                              <span className="text-xs font-bold text-[#0F172A]">
-                                {sub.subjectName}
-                              </span>
-                            </div>
-                            <p className="text-xs text-slate-500">{sub.competencyNote}</p>
-                          </div>
-
-                          <div className="flex items-center gap-2 shrink-0">
-                            {canEditScore ? (
-                              <>
-                                <input
-                                  type="number"
-                                  min={0}
-                                  max={100}
-                                  value={editingScores[sub.id] ?? sub.score}
-                                  onChange={(e) =>
-                                    setEditingScores((prev) => ({
-                                      ...prev,
-                                      [sub.id]: Number(e.target.value),
-                                    }))
-                                  }
-                                  className="w-16 h-8 px-2 text-xs font-bold text-center border border-slate-200 rounded-[6px] font-mono-code"
-                                />
-                                <button
-                                  type="button"
-                                  onClick={() => handleSaveScore(sub)}
-                                  className="h-8 px-3 rounded-[6px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold inline-flex items-center gap-1"
-                                >
-                                  <Save className="w-3 h-3" />
-                                  <span>Simpan</span>
-                                </button>
-                              </>
-                            ) : (
-                              <div className="flex items-center gap-2 font-mono-code">
-                                <span className="text-base font-bold text-[#1D4ED8]">
-                                  {sub.score}
-                                </span>
-                                <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-blue-200 text-xs font-bold text-[#1E40AF]">
-                                  {sub.predicate}
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-sm border border-slate-300">
+                    <thead>
+                      <tr className="bg-[#FAF9F6] border-b border-slate-300 font-bold text-[#0F172A]">
+                        <th className="py-3.5 px-4 border-r border-slate-300">Mata Pelajaran</th>
+                        <th className="py-3.5 px-4 border-r border-slate-300">Kurikulum</th>
+                        <th className="py-3.5 px-4 border-r border-slate-300 text-center">
+                          Nilai
+                        </th>
+                        <th className="py-3.5 px-4 border-r border-slate-300 text-center">
+                          Predikat
+                        </th>
+                        <th className="py-3.5 px-4">Capaian Kompetensi</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {activeRapor.subjects.map((sub) => (
+                        <tr key={sub.id}>
+                          <td className="py-3.5 px-4 border-r border-slate-200 font-bold text-[#0F172A]">
+                            {sub.subjectName}
+                          </td>
+                          <td className="py-3.5 px-4 border-r border-slate-200">
+                            <span
+                              className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                                CURRICULUM_META[sub.curriculum].badgeClass
+                              }`}
+                            >
+                              {CURRICULUM_META[sub.curriculum].shortLabel}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4 border-r border-slate-200 text-center font-editorial text-lg font-bold text-[#163A63] tabular-nums">
+                            {sub.score}
+                          </td>
+                          <td className="py-3.5 px-4 border-r border-slate-200 text-center font-bold text-[#0F172A]">
+                            {sub.predicate}
+                          </td>
+                          <td className="py-3.5 px-4 text-[#334155] leading-relaxed">
+                            {sub.competencyNote}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-              </>
-            )}
-          </div>
 
-          {/* Right: 390x844 Status & Pratinjau Rapor Siswa */}
-          <div className="xl:col-span-5 flex flex-col items-center">
-            <div className="mb-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
-              <Smartphone className="w-4 h-4 text-[#1D4ED8]" />
-              <span>Status & Pratinjau Rapor Siswa</span>
-            </div>
-
-            <div className="p-2.5 rounded-[44px] bg-slate-800 shadow-lg ring-1 ring-slate-700">
-              <div
-                className="w-[390px] h-[844px] bg-[#F8FAFC] rounded-[36px] overflow-hidden flex flex-col border border-slate-900"
-                style={{ width: 390, height: 844 }}
-              >
-                <div className="bg-[#1E40AF] text-white px-6 pt-3 pb-5">
-                  <div className="flex items-center justify-between text-[11px] font-semibold mb-3">
-                    <span className="font-mono-code">09:41</span>
-                    <div className="w-24 h-5 bg-slate-950 rounded-full mx-auto" />
-                    <div className="inline-flex items-center gap-1.5">
-                      <Signal className="w-3 h-3" />
-                      <Wifi className="w-3 h-3" />
-                      <BatteryFull className="w-3.5 h-3.5" />
+                {/* Attendance Summary + Homeroom Teacher Note */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="p-5 rounded-[8px] bg-[#FAF9F6] border border-slate-300/80 space-y-3">
+                    <h4 className="font-editorial text-lg font-bold text-[#163A63]">
+                      Rekap Kehadiran
+                    </h4>
+                    <div className="grid grid-cols-3 gap-3 text-center">
+                      <div className="bg-white border border-slate-300/80 rounded-[8px] p-3">
+                        <div className="font-editorial text-2xl font-bold text-[#163A63] tabular-nums">
+                          {activeRapor.attendancePresent}
+                        </div>
+                        <div className="text-sm font-semibold text-[#334155]">Hadir</div>
+                      </div>
+                      <div className="bg-white border border-slate-300/80 rounded-[8px] p-3">
+                        <div className="font-editorial text-2xl font-bold text-[#D97724] tabular-nums">
+                          {activeRapor.attendanceSick}
+                        </div>
+                        <div className="text-sm font-semibold text-[#334155]">Sakit</div>
+                      </div>
+                      <div className="bg-white border border-slate-300/80 rounded-[8px] p-3">
+                        <div className="font-editorial text-2xl font-bold text-[#0284C7] tabular-nums">
+                          {activeRapor.attendancePermit}
+                        </div>
+                        <div className="text-sm font-semibold text-[#334155]">Izin</div>
+                      </div>
                     </div>
                   </div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-blue-200">
-                    Portal Orang Tua
+
+                  <div className="p-5 rounded-[8px] bg-[#FAF9F6] border border-slate-300/80 space-y-2">
+                    <h4 className="font-editorial text-lg font-bold text-[#163A63]">
+                      Catatan Wali Kelas
+                    </h4>
+                    <p className="text-base text-[#0F172A] leading-relaxed">
+                      {activeRapor.waliKelasNote ?? "Belum ada catatan wali kelas."}
+                    </p>
                   </div>
-                  <div className="text-base font-bold mt-0.5">Rapor Hasil Belajar</div>
                 </div>
+              </div>
 
-                <div className="flex-1 overflow-y-auto p-4 space-y-3">
-                  {activeRapor ? (
-                    <>
-                      <div className="bg-[#FFFFFF] border border-slate-200 rounded-[12px] p-4 space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-[#0F172A]">
-                            {activeRapor.student.name}
-                          </span>
-                          <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-blue-200 text-[#1E40AF] text-[10px] font-bold">
-                            {activeRapor.student.className}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-500 font-mono-code">
-                          NIS {activeRapor.student.nis} • Sem {activeRapor.semester}{" "}
-                          {activeRapor.academicYear.code}
-                        </p>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-2">
-                        <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-2.5 text-center">
-                          <div className="text-sm font-bold text-[#1D4ED8] font-mono-code">
-                            {activeRapor.attendancePresent}
-                          </div>
-                          <div className="text-[10px] text-slate-500">Hadir</div>
-                        </div>
-                        <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-2.5 text-center">
-                          <div className="text-sm font-bold text-[#B45309] font-mono-code">
-                            {activeRapor.attendanceSick}
-                          </div>
-                          <div className="text-[10px] text-slate-500">Sakit</div>
-                        </div>
-                        <div className="bg-[#FFFFFF] border border-slate-200 rounded-[10px] p-2.5 text-center">
-                          <div className="text-sm font-bold text-[#3730A3] font-mono-code">
-                            {activeRapor.attendancePermit}
-                          </div>
-                          <div className="text-[10px] text-slate-500">Izin</div>
-                        </div>
-                      </div>
-
-                      <div className="space-y-2">
-                        {activeRapor.subjects.map((sub) => (
-                          <div
-                            key={sub.id}
-                            className="bg-[#FFFFFF] border border-slate-200 rounded-[12px] p-3.5 space-y-1"
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-bold text-[#0F172A]">
-                                {sub.subjectName}
-                              </span>
-                              <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1E40AF] border border-blue-200 text-xs font-bold font-mono-code">
-                                {sub.score} ({sub.predicate})
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-slate-600">{sub.competencyNote}</p>
-                          </div>
-                        ))}
-                      </div>
-
-                      <button
-                        type="button"
-                        disabled={activeRapor.status !== "DITERBITKAN_ORTU"}
-                        title={
-                          activeRapor.status === "DITERBITKAN_ORTU"
-                            ? "Kirim notifikasi rapor ke orang tua"
-                            : "Aktif setelah tahap Diterbitkan"
-                        }
-                        onClick={() =>
-                          setFeedback({
-                            type: "ok",
-                            msg: `Notifikasi rapor ${activeRapor.student.name} terkirim ke orang tua.`,
-                          })
-                        }
-                        className={`w-full h-10 rounded-[10px] text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors ${
-                          activeRapor.status === "DITERBITKAN_ORTU"
-                            ? "bg-[#1D4ED8] hover:bg-[#1E40AF] text-white"
-                            : "bg-slate-200 text-slate-500 cursor-not-allowed"
-                        }`}
-                      >
-                        <Send className="w-3.5 h-3.5" />
-                        <span>Kirim Rapor ke Orang Tua</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => window.print()}
-                        className="w-full h-9 rounded-[10px] border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center justify-center gap-2"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>Unduh Rapor PDF</span>
-                      </button>
-                    </>
+              {/* Error Prevention: Send Action at Bottom After Preview */}
+              <div className="no-print px-8 py-5 border-t border-slate-300/80 bg-[#FAF9F6] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="text-sm font-semibold text-[#334155]">
+                  {isPublishedToParent ? (
+                    <span className="text-[#163A63]">
+                      Rapor sudah berstatus Diterbitkan dan siap dikirimkan ke orang tua.
+                    </span>
                   ) : (
-                    <div className="h-full flex items-center justify-center text-center p-6 text-xs text-slate-500">
-                      Tidak ada data rapor.
-                    </div>
+                    <span>
+                      Belum dapat dikirim karena rapor masih pada tahap{" "}
+                      <strong>{formatHumanLabel(activeRapor.status)}</strong>.
+                    </span>
                   )}
                 </div>
 
-                <div className="bg-[#FFFFFF] border-t border-slate-200 px-5 pt-2.5 pb-2 flex flex-col items-center gap-2">
-                  <div className="w-full flex items-center justify-between text-[10px] text-slate-500">
-                    <span>Syafana Secondary BSD</span>
-                    <span className="font-bold text-[#1E40AF]">Rapor Hasil Belajar</span>
-                  </div>
-                  <div className="w-28 h-1 rounded-full bg-slate-300" />
+                <button
+                  type="button"
+                  disabled={!isPublishedToParent}
+                  onClick={() =>
+                    setFeedback({
+                      type: "ok",
+                      msg: `Notifikasi rapor ${activeRapor.student.name} berhasil dikirim ke orang tua.`,
+                    })
+                  }
+                  className={`min-h-[44px] px-6 rounded-[8px] text-base font-semibold inline-flex items-center justify-center gap-2 shrink-0 transition-colors ${
+                    isPublishedToParent
+                      ? "bg-[#163A63] hover:bg-[#1E3A5F] text-white"
+                      : "bg-slate-200 text-[#334155] cursor-not-allowed"
+                  }`}
+                >
+                  <Send className="w-4 h-4" />
+                  <span>Kirim Rapor ke Orang Tua</span>
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Full-Screen Modal: Lihat sebagai Orang Tua */}
+      {parentModalOpen && activeRapor && (
+        <div className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+          <div className="w-full max-w-3xl max-h-[90vh] bg-[#FFFFFF] border border-slate-300 rounded-[12px] overflow-hidden flex flex-col">
+            <div className="bg-[#163A63] text-white px-6 py-4 flex items-center justify-between">
+              <div>
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-200">
+                  Tampilan Portal Orang Tua
                 </div>
+                <h3 className="font-editorial text-xl font-bold">
+                  Rapor Hasil Belajar — {activeRapor.student.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                aria-label="Tutup tampilan orang tua"
+                onClick={() => setParentModalOpen(false)}
+                className="min-w-[44px] min-h-[44px] rounded-[8px] hover:bg-white/15 flex items-center justify-center"
+              >
+                <X className="w-5 h-5 text-white" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-[#FAF9F6]">
+              <div className="bg-white border border-slate-300/80 rounded-[8px] p-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="font-editorial text-xl font-bold text-[#0F172A]">
+                    {activeRapor.student.name}
+                  </div>
+                  <div className="text-sm text-[#334155]">
+                    {activeRapor.student.className} • NIS {activeRapor.student.nis} • Semester{" "}
+                    {activeRapor.semester} {activeRapor.academicYear.code}
+                  </div>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-[#163A63] text-white text-xs font-bold">
+                  {formatHumanLabel(activeRapor.status)}
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                {activeRapor.subjects.map((sub) => (
+                  <div
+                    key={sub.id}
+                    className="bg-white border border-slate-300/80 rounded-[8px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  >
+                    <div className="space-y-1">
+                      <div className="font-editorial text-base font-bold text-[#0F172A]">
+                        {sub.subjectName}
+                      </div>
+                      <p className="text-sm text-[#334155]">{sub.competencyNote}</p>
+                    </div>
+                    <div className="px-4 py-1.5 rounded-full bg-[#163A63] text-white font-editorial text-lg font-bold shrink-0">
+                      {sub.score} ({sub.predicate})
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="bg-white border border-slate-300/80 rounded-[8px] p-5 space-y-2">
+                <div className="font-editorial text-base font-bold text-[#163A63]">
+                  Catatan Wali Kelas ({activeRapor.student.waliKelasName})
+                </div>
+                <p className="text-base text-[#0F172A] leading-relaxed">
+                  {activeRapor.waliKelasNote ?? "Belum ada catatan wali kelas."}
+                </p>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </AppShell>
   );
 }

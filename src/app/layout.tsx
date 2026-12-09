@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Lora, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+
+const lora = Lora({
+  subsets: ["latin"],
+  variable: "--font-lora",
+  display: "swap",
+});
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -8,16 +14,10 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Syafana Academic Portal — Secondary BSD (SPARK)",
+  title: "Syafana Academic Portal — Secondary-BSD • TA 2026/2027",
   description:
-    "Sistem Penyusunan & Pengesahan Kalender Akademik Terpadu serta Pengolahan Rapor Subbab 2.5 Syafana Islamic School Secondary-BSD.",
+    "Portal Akademik Terpadu Syafana Islamic School Secondary-BSD untuk Kalender Akademik dan Rapor Hasil Belajar.",
 };
 
 export default function RootLayout({
@@ -26,8 +26,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${jakarta.variable} ${jetbrains.variable}`}>
-      <body className="min-h-screen bg-[#F8FAFC] text-[#0F172A] antialiased font-sans">
+    <html lang="id" className={`${lora.variable} ${jakarta.variable}`}>
+      <body className="min-h-screen bg-[#FAF9F6] text-[#0F172A] antialiased font-sans text-base leading-relaxed">
         {children}
       </body>
     </html>

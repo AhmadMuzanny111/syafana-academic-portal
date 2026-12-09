@@ -16,29 +16,29 @@ export const CURRICULUM_META: Record<
   { label: string; shortLabel: string; badgeClass: string; dotColor: string }
 > = {
   NASIONAL: {
-    label: "Nasional",
+    label: "Kurikulum Nasional",
     shortLabel: "Nasional",
-    badgeClass: "bg-[#DBEAFE] text-[#1E40AF] border-blue-200",
-    dotColor: "#1E40AF",
+    badgeClass: "bg-[#163A63] text-white border-[#163A63]",
+    dotColor: "#163A63",
   },
   CAMBRIDGE: {
     label: "Cambridge",
     shortLabel: "Cambridge",
-    badgeClass: "bg-[#E0E7FF] text-[#3730A3] border-indigo-200",
-    dotColor: "#3730A3",
+    badgeClass: "bg-[#0284C7] text-white border-[#0284C7]",
+    dotColor: "#0284C7",
   },
   AL_AZHAR: {
     label: "Al-Azhar",
     shortLabel: "Al-Azhar",
-    badgeClass: "bg-[#FEF3C7] text-[#B45309] border-amber-200",
-    dotColor: "#B45309",
+    badgeClass: "bg-[#D97724] text-white border-[#D97724]",
+    dotColor: "#D97724",
   },
 };
 
 export const GRADE_LABELS: Record<GradeLevel, string> = {
-  GRADE_7: "Grade 7",
-  GRADE_8: "Grade 8",
-  GRADE_9: "Grade 9",
+  GRADE_7: "Kelas 7",
+  GRADE_8: "Kelas 8",
+  GRADE_9: "Kelas 9",
   SEMUA_JENJANG: "Semua Jenjang",
 };
 
@@ -54,53 +54,53 @@ export const ROLE_META: Record<
   },
   GURU: {
     label: "Guru Bidang Studi",
-    shortLabel: "Guru",
+    shortLabel: "Guru Bidang Studi",
     demoEmail: "guru@syafana.sch.id",
-    description: "Tinjauan kalender & input nilai rapor",
+    description: "Tinjauan kalender dan pengisian nilai rapor",
   },
   WALI_KELAS: {
     label: "Wali Kelas",
     shortLabel: "Wali Kelas",
     demoEmail: "walikelas@syafana.sch.id",
-    description: "Verifikasi rapor & catatan siswa",
+    description: "Verifikasi rapor dan catatan siswa",
   },
   HEAD_LEVEL: {
     label: "Koordinator Jenjang",
-    shortLabel: "Koord. Jenjang",
+    shortLabel: "Koordinator Jenjang",
     demoEmail: "headlevel@syafana.sch.id",
-    description: "Koordinator jenjang Kelas 7–9",
+    description: "Koordinator jenjang Kelas 7 hingga 9",
   },
   VP_AKADEMIK: {
     label: "Wakil Kepala Akademik",
-    shortLabel: "Waka Akademik",
+    shortLabel: "Wakil Kepala Akademik",
     demoEmail: "vp@syafana.sch.id",
-    description: "Pengajuan kalender & tinjauan rapor",
+    description: "Pengajuan kalender dan tinjauan rapor",
   },
   PRINCIPAL: {
     label: "Kepala Sekolah",
     shortLabel: "Kepala Sekolah",
     demoEmail: "principal@syafana.sch.id",
-    description: "Pengesahan rapor & kalender sekolah",
+    description: "Pengesahan rapor dan kalender sekolah",
   },
   YAYASAN: {
     label: "Ketua Yayasan",
-    shortLabel: "Yayasan",
+    shortLabel: "Ketua Yayasan",
     demoEmail: "yayasan@syafana.sch.id",
     description: "Pengesahan final kalender akademik",
   },
   ORANG_TUA: {
     label: "Orang Tua / Wali",
-    shortLabel: "Orang Tua",
+    shortLabel: "Orang Tua / Wali",
     demoEmail: "ortu.ahmad@syafana.sch.id",
-    description: "Akses jadwal resmi & rapor anak",
+    description: "Akses jadwal resmi dan rapor anak",
   },
 };
 
 export const CALENDAR_STATUS_LABELS: Record<CalendarStatus, string> = {
   DRAFT: "Draf Admin",
   REVIEW_GURU: "Tinjauan Guru",
-  PENGAJUAN_VP: "Pengajuan Waka",
-  APPROVED: "Disahkan Yayasan",
+  PENGAJUAN_VP: "Pengajuan Wakil Kepala",
+  APPROVED: "Disetujui Yayasan",
   REJECTED: "Revisi Ditolak",
   ARCHIVED: "Arsip",
 };
@@ -116,7 +116,121 @@ export const RAPOR_STAGE_ORDER: RaporStatus[] = [
 export const RAPOR_STAGE_LABELS: Record<RaporStatus, string> = {
   INPUT_GURU: "1. Input Guru",
   VERIFIKASI_WALIKELAS: "2. Verifikasi Wali Kelas",
-  REVIEW_VP: "3. Tinjauan Waka",
-  PENGESAHAN_PRINCIPAL: "4. Pengesahan Kepsek",
+  REVIEW_VP: "3. Tinjauan Wakil Kepala",
+  PENGESAHAN_PRINCIPAL: "4. Pengesahan Kepala Sekolah",
   DITERBITKAN_ORTU: "5. Diterbitkan",
 };
+
+const HUMAN_LABEL_DICTIONARY: Record<string, string> = {
+  RAPOR_TRANSITION: "Perubahan Status Rapor",
+  RAPOR_GRADE_UPDATED: "Pembaruan Nilai Rapor",
+  CONFLICT_AUTO_RESOLVED: "Penyesuaian Jadwal Bentrok",
+  CALENDAR_CREATED: "Penambahan Agenda",
+  CALENDAR_INITIALIZED: "Inisialisasi Kalender",
+  EVENT_CREATED: "Penambahan Agenda",
+  EVENT_UPDATED: "Pembaruan Jadwal",
+  EVENT_DELETED: "Penghapusan Agenda",
+  CALENDAR_LOCKED: "Pengesahan Kalender",
+  CALENDAR_APPROVED: "Pengesahan Kalender",
+  CALENDAR_REJECTED: "Penolakan Draf Kalender",
+  STATUS_TRANSITION: "Perubahan Tahap Kalender",
+  POLICY_REVISION: "Pembukaan Revisi Kebijakan",
+  REVIEW_THREAD_OPENED: "Pembukaan Utas Tinjauan",
+  REVIEW_STATUS_UPDATED: "Pembaruan Status Tinjauan",
+  DISTRIBUTION_UPDATED: "Pembaruan Distribusi Unit",
+  ADMIN_AKADEMIK: "Admin Akademik",
+  GURU: "Guru Bidang Studi",
+  GURU_BIDANG_STUDI: "Guru Bidang Studi",
+  WALI_KELAS: "Wali Kelas",
+  HEAD_LEVEL: "Koordinator Jenjang",
+  VP_AKADEMIK: "Wakil Kepala Akademik",
+  PRINCIPAL: "Kepala Sekolah",
+  PRINCIPAL_SECONDARY: "Kepala Sekolah",
+  YAYASAN: "Ketua Yayasan",
+  KETUA_YAYASAN: "Ketua Yayasan",
+  ORANG_TUA: "Orang Tua / Wali",
+  DRAFT: "Draf Admin",
+  DRAFT_ADMIN: "Draf Admin",
+  REVIEW_GURU: "Tinjauan Guru",
+  REVIEW_HEAD_LEVEL: "Tinjauan Koordinator",
+  PENGAJUAN_VP: "Pengajuan Wakil Kepala",
+  APPROVED: "Disetujui Yayasan",
+  APPROVED_YAYASAN: "Disetujui Yayasan",
+  REJECTED: "Revisi Ditolak",
+  ARCHIVED: "Arsip",
+  PUBLISHED: "Diterbitkan",
+  INPUT_GURU: "Input Guru",
+  VERIFIKASI_WALIKELAS: "Verifikasi Wali Kelas",
+  REVIEW_VP: "Tinjauan Wakil Kepala",
+  PENGESAHAN_PRINCIPAL: "Pengesahan Kepala Sekolah",
+  DITERBITKAN_ORTU: "Diterbitkan",
+  NEEDS_FOLLOWUP: "Perlu Tindak Lanjut",
+  RESOLVED: "Selesai",
+  TERKIRIM: "Terkirim",
+  MENUNGGU: "Menunggu",
+  DIKONFIRMASI: "Dikonfirmasi",
+  GRADE_7: "Kelas 7",
+  GRADE_8: "Kelas 8",
+  GRADE_9: "Kelas 9",
+  SEMUA_JENJANG: "Semua Jenjang",
+  NASIONAL: "Nasional",
+  CAMBRIDGE: "Cambridge",
+  AL_AZHAR: "Al-Azhar",
+  KEGIATAN_SISWA: "Kegiatan Siswa",
+  UJIAN: "Ujian",
+  AKADEMIK: "Akademik",
+  LIBUR: "Libur",
+  KEAGAMAAN: "Keagamaan",
+  RAPOR: "Rapor",
+};
+
+/**
+ * Global human-readable formatter. Guarantees 0% underscore (_) characters
+ * ever appear in user-facing UI text.
+ */
+export function formatHumanLabel(raw: string | null | undefined): string {
+  if (!raw) return "";
+  const trimmed = raw.trim();
+  if (trimmed in HUMAN_LABEL_DICTIONARY) {
+    return HUMAN_LABEL_DICTIONARY[trimmed];
+  }
+  return trimmed
+    .replace(/_/g, " ")
+    .toLowerCase()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+/**
+ * Formats timestamps into natural Indonesian reading format:
+ * e.g. "9 Desember 2026, 11.07 WIB"
+ */
+export function formatNaturalDateTime(input: string | Date): string {
+  const date = typeof input === "string" ? new Date(input) : input;
+  if (Number.isNaN(date.getTime())) return "-";
+  const datePart = new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Jakarta",
+  }).format(date);
+  const timePart = new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Asia/Jakarta",
+  })
+    .format(date)
+    .replace(":", ".");
+  return `${datePart}, ${timePart} WIB`;
+}
+
+export function formatNaturalDate(input: string | Date): string {
+  const date = typeof input === "string" ? new Date(input) : input;
+  if (Number.isNaN(date.getTime())) return "-";
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}

@@ -17,7 +17,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { Role } from "@prisma/client";
-import { ROLE_META } from "@/lib/constants";
+import { formatHumanLabel } from "@/lib/constants";
 
 export interface ClientActor {
   id: string;
@@ -89,7 +89,7 @@ export function AppShell({
   const isInternalRoute = INTERNAL_ROUTES.some((p) => pathname.startsWith(p));
   const isStaff = isAuthenticated && actor !== null && actor.role !== "ORANG_TUA";
 
-  const primaryMenu = [
+  const navItems = [
     { href: "/", label: "Beranda", icon: LayoutGrid, show: true, badge: 0 },
     { href: "/rapor", label: "Rapor Hasil Belajar", icon: FileText, show: true, badge: 0 },
     { href: "/kalender", label: "Kalender Kerja", icon: Calendar, show: true, badge: 0 },
@@ -101,79 +101,73 @@ export function AppShell({
       show: isStaff,
       badge: pendingApprovalCount,
     },
+    { href: "/publikasi", label: "Publikasi & Arsip", icon: Printer, show: isStaff, badge: 0 },
   ].filter((item) => item.show);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
-      {/* Topbar */}
-      <header className="no-print sticky top-0 z-30 h-14 bg-[#FFFFFF] border-b border-slate-200 px-4 lg:px-6 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-[8px] bg-[#1E40AF] text-white flex items-center justify-center font-bold text-xs tracking-tight shrink-0">
-            SY
-          </div>
-          <div className="min-w-0">
-            <div className="font-bold text-sm tracking-tight text-[#0F172A] truncate">
-              Syafana Academic Portal
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#0F172A]">
+      {/* Top Bar */}
+      <header className="no-print sticky top-0 z-30 bg-[#FFFFFF] border-b border-slate-300/80">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 h-20 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-3.5 min-w-0">
+            <div className="w-11 h-11 rounded-[8px] bg-[#163A63] text-white flex items-center justify-center font-editorial font-bold text-lg shrink-0">
+              SY
             </div>
-            <div className="text-[11px] text-slate-500 truncate">
-              Syafana Islamic School • Secondary-BSD
+            <div className="min-w-0">
+              <div className="font-editorial font-bold text-lg sm:text-xl text-[#163A63] truncate">
+                Syafana Academic Portal
+              </div>
+              <div className="text-sm text-[#334155] truncate">
+                Secondary-BSD • TA 2026/2027
+              </div>
             </div>
-          </div>
-        </Link>
-
-        {/* Topbar Right */}
-        <div className="flex items-center gap-2 shrink-0">
-          <Link
-            href="/publik/kalender"
-            className="h-8 px-3 inline-flex items-center gap-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-[#FFFFFF] text-slate-700 hover:bg-slate-50 transition-colors"
-          >
-            <Globe className="w-3.5 h-3.5 text-[#1D4ED8]" />
-            <span className="hidden sm:inline">Portal Publik</span>
           </Link>
 
-          {isAuthenticated && actor ? (
-            <>
-              <div className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#EFF6FF] border border-blue-200 text-xs font-semibold text-[#1E40AF]">
-                <UserCheck className="w-3.5 h-3.5 shrink-0" />
-                <span className="truncate max-w-[180px]">
-                  {ROLE_META[actor.role].label}
-                </span>
-                <span className="hidden md:inline text-blue-400">•</span>
-                <span className="hidden md:inline text-[11px] text-[#1D4ED8]">
-                  Secondary-BSD
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleSignOut}
-                aria-label="Keluar dari Portal"
-                className="h-8 px-3 inline-flex items-center gap-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-[#FFFFFF] text-slate-700 hover:bg-slate-50 transition-colors"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Keluar</span>
-              </button>
-            </>
-          ) : (
+          <div className="flex items-center gap-3 shrink-0">
             <Link
-              href="/login"
-              className="h-8 px-3.5 inline-flex items-center gap-1.5 text-xs font-semibold rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] text-white transition-colors"
+              href="/publik/kalender"
+              className="min-h-[44px] px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#0F172A] hover:bg-slate-50 transition-colors"
             >
-              <Lock className="w-3.5 h-3.5" />
-              <span>Masuk ke Portal</span>
+              <Globe className="w-4 h-4 text-[#163A63]" />
+              <span className="hidden sm:inline">Portal Publik</span>
             </Link>
-          )}
-        </div>
-      </header>
 
-      <div className="flex-1 flex flex-col lg:flex-row">
-        {/* Frequency-Ordered Left Sidebar */}
-        <aside className="no-print lg:w-60 bg-[#FFFFFF] border-b lg:border-b-0 lg:border-r border-slate-200 shrink-0 flex flex-col justify-between">
+            {isAuthenticated && actor ? (
+              <>
+                <div className="hidden md:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-[8px] bg-[#FAF9F6] border border-slate-300 text-sm font-semibold text-[#163A63]">
+                  <UserCheck className="w-4 h-4 shrink-0" />
+                  <span>{formatHumanLabel(actor.role)}</span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  aria-label="Keluar dari Portal"
+                  className="min-h-[44px] px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#0F172A] hover:bg-slate-50 transition-colors"
+                >
+                  <LogOut className="w-4 h-4" />
+                  <span className="hidden sm:inline">Keluar</span>
+                </button>
+              </>
+            ) : (
+              <Link
+                href="/login"
+                className="min-h-[44px] px-5 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] bg-[#163A63] hover:bg-[#1E3A5F] text-white transition-colors"
+              >
+                <Lock className="w-4 h-4" />
+                <span>Masuk</span>
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {/* Horizontal Top-Navigation Bar */}
+        <div className="border-t border-slate-200 bg-[#FFFFFF]">
           <nav
             aria-label="Menu Utama"
-            className="p-3 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible"
+            className="max-w-7xl mx-auto px-4 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto"
           >
-            {primaryMenu.map((item) => {
+            {navItems.map((item) => {
               const Icon = item.icon;
               const isActive =
                 item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -181,108 +175,62 @@ export function AppShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center justify-between gap-2 px-3 py-2 rounded-[8px] text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`min-h-[44px] px-4 inline-flex items-center gap-2 rounded-[8px] text-sm font-semibold whitespace-nowrap transition-colors ${
                     isActive
-                      ? "bg-[#1D4ED8] text-white font-semibold"
-                      : "text-slate-600 hover:bg-[#EFF6FF] hover:text-[#1E40AF]"
+                      ? "bg-[#163A63] text-white"
+                      : "text-[#334155] hover:bg-[#FAF9F6] hover:text-[#163A63]"
                   }`}
                 >
-                  <span className="inline-flex items-center gap-2.5">
-                    <Icon
-                      className={`w-4 h-4 shrink-0 ${
-                        isActive ? "text-white" : "text-slate-400"
-                      }`}
-                    />
-                    <span>{item.label}</span>
-                  </span>
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span>{item.label}</span>
                   {item.badge > 0 && (
-                    <span
-                      className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold tabular-nums ${
-                        isActive
-                          ? "bg-white text-[#1D4ED8]"
-                          : "bg-[#1D4ED8] text-white"
-                      }`}
-                    >
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-[#D97724] text-white tabular-nums">
                       {item.badge}
                     </span>
                   )}
                 </Link>
               );
             })}
-
-            {isStaff && (
-              <>
-                <div className="hidden lg:block my-2 border-t border-slate-200" />
-                <Link
-                  href="/publikasi"
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-[8px] text-xs font-medium whitespace-nowrap transition-colors ${
-                    pathname.startsWith("/publikasi")
-                      ? "bg-[#1D4ED8] text-white font-semibold"
-                      : "text-slate-600 hover:bg-[#EFF6FF] hover:text-[#1E40AF]"
-                  }`}
-                >
-                  <Printer
-                    className={`w-4 h-4 shrink-0 ${
-                      pathname.startsWith("/publikasi") ? "text-white" : "text-slate-400"
-                    }`}
-                  />
-                  <span>Publikasi & Arsip</span>
-                </Link>
-              </>
-            )}
           </nav>
+        </div>
+      </header>
 
-          {/* Separated Public Portal Link at Bottom of Sidebar */}
-          <div className="hidden lg:block p-3 border-t border-slate-200">
-            <Link
-              href="/publik/kalender"
-              className={`flex items-center gap-2.5 px-3 py-2 rounded-[8px] text-xs font-semibold transition-colors ${
-                pathname.startsWith("/publik")
-                  ? "bg-[#1D4ED8] text-white"
-                  : "bg-[#EFF6FF] text-[#1E40AF] hover:bg-blue-100/80"
-              }`}
-            >
-              <Globe className="w-4 h-4 shrink-0" />
-              <span>Portal Publik</span>
-            </Link>
-          </div>
-        </aside>
-
-        {/* Main Content */}
-        <main className="flex-1 min-w-0 p-4 lg:p-6">
-          {authChecked && !isAuthenticated && isInternalRoute ? (
-            <div className="max-w-md mx-auto mt-16 bg-[#FFFFFF] border border-slate-200 rounded-[12px] p-8 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center mx-auto">
-                <Lock className="w-6 h-6" />
-              </div>
-              <div className="space-y-1">
-                <h1 className="text-base font-bold text-[#0F172A]">Akses Terbatas</h1>
-                <p className="text-xs text-slate-600">
-                  Silakan masuk dengan akun sekolah untuk mengakses halaman tersebut.
-                </p>
-              </div>
-              <div className="flex items-center justify-center gap-2.5 pt-2">
-                <Link
-                  href={`/login?callbackUrl=${encodeURIComponent(pathname)}&reason=auth_required`}
-                  className="h-9 px-4 rounded-[8px] bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold inline-flex items-center gap-1.5"
-                >
-                  <LogIn className="w-3.5 h-3.5" />
-                  <span>Masuk Sekarang</span>
-                </Link>
-                <Link
-                  href="/publik/kalender"
-                  className="h-9 px-4 rounded-[8px] border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold inline-flex items-center gap-1.5"
-                >
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>Portal Publik</span>
-                </Link>
-              </div>
+      {/* Main Content */}
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-8 py-8">
+        {authChecked && !isAuthenticated && isInternalRoute ? (
+          <div className="max-w-lg mx-auto mt-12 bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-8 text-center space-y-5">
+            <div className="w-14 h-14 rounded-full bg-[#163A63] text-white flex items-center justify-center mx-auto">
+              <Lock className="w-6 h-6" />
             </div>
-          ) : (
-            children
-          )}
-        </main>
-      </div>
+            <div className="space-y-2">
+              <h1 className="font-editorial text-2xl font-bold text-[#0F172A]">
+                Akses Halaman Terbatas
+              </h1>
+              <p className="text-base text-[#334155] leading-relaxed">
+                Silakan masuk menggunakan akun sekolah Anda untuk membuka halaman ini.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <Link
+                href={`/login?callbackUrl=${encodeURIComponent(pathname)}&reason=auth_required`}
+                className="min-h-[44px] px-6 rounded-[8px] bg-[#163A63] hover:bg-[#1E3A5F] text-white text-base font-semibold inline-flex items-center gap-2"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Masuk Sekarang</span>
+              </Link>
+              <Link
+                href="/publik/kalender"
+                className="min-h-[44px] px-5 rounded-[8px] border border-slate-300 text-[#0F172A] hover:bg-slate-50 text-base font-semibold inline-flex items-center gap-2"
+              >
+                <Globe className="w-4 h-4 text-[#163A63]" />
+                <span>Portal Publik</span>
+              </Link>
+            </div>
+          </div>
+        ) : (
+          children
+        )}
+      </main>
     </div>
   );
 }

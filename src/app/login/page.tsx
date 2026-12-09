@@ -4,7 +4,7 @@ import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, Globe, KeyRound, Lock, UserCheck } from "lucide-react";
-import { ROLE_META } from "@/lib/constants";
+import { formatHumanLabel, ROLE_META } from "@/lib/constants";
 import { Role } from "@prisma/client";
 
 function LoginFormContent() {
@@ -58,30 +58,37 @@ function LoginFormContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4">
-      <div className="w-full max-w-3xl grid grid-cols-1 md:grid-cols-2 bg-[#FFFFFF] border border-slate-200 rounded-[12px] overflow-hidden">
+    <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center p-4">
+      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 bg-[#FFFFFF] border border-slate-300/80 rounded-[12px] overflow-hidden">
         {/* Left: Login Form */}
-        <div className="p-7 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-between">
+        <div className="p-8 border-b md:border-b-0 md:border-r border-slate-300/80 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-9 h-9 rounded-[8px] bg-[#1E40AF] text-white flex items-center justify-center font-bold text-xs">
+            <div className="flex items-center gap-3.5 mb-6">
+              <div className="w-11 h-11 rounded-[8px] bg-[#163A63] text-white flex items-center justify-center font-editorial font-bold text-lg">
                 SY
               </div>
               <div>
-                <h1 className="text-base font-bold text-[#0F172A]">Masuk ke Portal</h1>
-                <p className="text-xs text-slate-500">Syafana Islamic School • Secondary-BSD</p>
+                <h1 className="font-editorial text-2xl font-bold text-[#163A63]">
+                  Masuk ke Portal
+                </h1>
+                <p className="text-sm text-[#334155]">
+                  Syafana Islamic School • Secondary-BSD
+                </p>
               </div>
             </div>
 
             {authRequired && (
-              <div className="mb-4 p-3 rounded-[8px] bg-[#EFF6FF] border border-blue-200 text-xs text-[#1E40AF] font-medium">
+              <div className="mb-5 p-3.5 rounded-[8px] bg-[#FAF9F6] border border-[#163A63] text-sm text-[#163A63] font-semibold">
                 Silakan masuk dengan akun sekolah untuk mengakses halaman tersebut.
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="login-email" className="block text-xs font-semibold text-slate-700 mb-1">
+                <label
+                  htmlFor="login-email"
+                  className="block text-sm font-semibold text-[#0F172A] mb-1.5"
+                >
                   Email Sekolah
                 </label>
                 <input
@@ -90,13 +97,16 @@ function LoginFormContent() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full h-10 px-3 text-xs border border-slate-200 rounded-[8px] focus:outline-none focus:border-[#3B82F6]"
+                  className="w-full min-h-[44px] px-3.5 text-base border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#163A63]"
                   placeholder="nama@syafana.sch.id"
                 />
               </div>
 
               <div>
-                <label htmlFor="login-password" className="block text-xs font-semibold text-slate-700 mb-1">
+                <label
+                  htmlFor="login-password"
+                  className="block text-sm font-semibold text-[#0F172A] mb-1.5"
+                >
                   Kata Sandi
                 </label>
                 <input
@@ -105,12 +115,12 @@ function LoginFormContent() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full h-10 px-3 text-xs border border-slate-200 rounded-[8px] focus:outline-none focus:border-[#3B82F6]"
+                  className="w-full min-h-[44px] px-3.5 text-base border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#163A63]"
                 />
               </div>
 
               {error && (
-                <div className="p-2.5 rounded-[8px] bg-rose-50 border border-rose-200 text-xs text-rose-700 font-medium">
+                <div className="p-3 rounded-[8px] bg-orange-50 border border-[#C2410C] text-sm text-[#C2410C] font-semibold">
                   {error}
                 </div>
               )}
@@ -118,46 +128,46 @@ function LoginFormContent() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-10 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold rounded-[8px] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
+                className="w-full min-h-[44px] bg-[#163A63] hover:bg-[#1E3A5F] text-white text-base font-semibold rounded-[8px] inline-flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
               >
-                <Lock className="w-3.5 h-3.5" />
+                <Lock className="w-4 h-4" />
                 <span>{loading ? "Memverifikasi..." : "Masuk ke Portal"}</span>
               </button>
             </form>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+          <div className="mt-6 pt-4 border-t border-slate-200 flex items-center justify-between text-sm">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-[#0F172A] font-medium"
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-[#334155] hover:text-[#0F172A] font-semibold"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4" />
               <span>Kembali ke Beranda</span>
             </Link>
             <Link
               href="/publik/kalender"
-              className="inline-flex items-center gap-1 text-[#1D4ED8] font-semibold hover:underline"
+              className="min-h-[44px] inline-flex items-center gap-1.5 text-[#163A63] font-semibold hover:underline"
             >
-              <Globe className="w-3.5 h-3.5" />
+              <Globe className="w-4 h-4" />
               <span>Portal Publik</span>
             </Link>
           </div>
         </div>
 
         {/* Right: Quick-Fill Role List */}
-        <div className="p-7 bg-[#F8FAFC]">
+        <div className="p-8 bg-[#FAF9F6]">
           <div className="flex items-center justify-between mb-4">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E40AF]">
-              <UserCheck className="w-4 h-4" />
+            <div className="inline-flex items-center gap-2 text-base font-bold text-[#163A63]">
+              <UserCheck className="w-5 h-5" />
               <span>Pilih Peran Cepat</span>
             </div>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#EFF6FF] border border-blue-200 text-[10px] font-semibold text-[#1E40AF] font-mono-code">
-              <KeyRound className="w-3 h-3" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-300 text-xs font-bold text-[#163A63]">
+              <KeyRound className="w-3.5 h-3.5" />
               Syafana2026!
             </span>
           </div>
 
-          <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
+          <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
             {(Object.keys(ROLE_META) as Role[]).map((role) => (
               <button
                 key={role}
@@ -166,15 +176,13 @@ function LoginFormContent() {
                   setEmail(ROLE_META[role].demoEmail);
                   setPassword("Syafana2026!");
                 }}
-                className="w-full text-left px-3 py-2 rounded-[8px] bg-[#FFFFFF] border border-slate-200 hover:border-[#3B82F6] transition-colors"
+                className="w-full min-h-[44px] text-left px-4 py-2.5 rounded-[8px] bg-[#FFFFFF] border border-slate-300/80 hover:border-[#163A63] transition-colors"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#0F172A]">
-                    {ROLE_META[role].label}
+                  <span className="text-sm font-bold text-[#0F172A]">
+                    {formatHumanLabel(role)}
                   </span>
-                  <span className="text-[10px] text-slate-500 font-mono-code">
-                    {ROLE_META[role].demoEmail}
-                  </span>
+                  <span className="text-xs text-[#334155]">{ROLE_META[role].demoEmail}</span>
                 </div>
               </button>
             ))}
@@ -189,7 +197,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center text-xs text-slate-500">
+        <div className="min-h-screen bg-[#FAF9F6] flex items-center justify-center text-base text-[#334155]">
           Memuat halaman masuk...
         </div>
       }
