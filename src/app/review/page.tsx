@@ -3,7 +3,11 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, Clock, MessageSquarePlus, Send } from "lucide-react";
 import { AppShell, ClientActor } from "@/components/AppShell";
-import { formatHumanLabel, formatNaturalDateTime } from "@/lib/constants";
+import {
+  formatHumanLabel,
+  formatNaturalDateTime,
+  sanitizeHumanText,
+} from "@/lib/constants";
 import { Role } from "@prisma/client";
 
 interface ThreadItem {
@@ -234,7 +238,7 @@ export default function ReviewPage() {
                       </span>
                     </div>
                     <h2 className="font-editorial text-xl md:text-2xl font-semibold text-[#0F172A]">
-                      {t.title}
+                      {sanitizeHumanText(t.title)}
                     </h2>
                   </div>
 
@@ -266,7 +270,9 @@ export default function ReviewPage() {
                         </span>
                         <span>{formatNaturalDateTime(r.createdAt)}</span>
                       </div>
-                      <p className="text-base text-[#0F172A] leading-relaxed">{r.body}</p>
+                      <p className="text-base text-[#0F172A] leading-relaxed">
+                        {sanitizeHumanText(r.body)}
+                      </p>
                     </div>
                   ))}
                 </div>

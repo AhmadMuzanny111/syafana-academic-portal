@@ -25,6 +25,7 @@ import {
   formatHumanLabel,
   formatNaturalDate,
   RAPOR_STAGE_ORDER,
+  sanitizeHumanText,
 } from "@/lib/constants";
 import { downloadEventIcs } from "@/lib/ics";
 import { Curriculum, GradeLevel, RaporStatus } from "@prisma/client";
@@ -376,7 +377,7 @@ export default function DashboardOverviewPage() {
                           </span>
                         </div>
                         <h3 className="font-editorial text-lg font-semibold text-[#0F172A] truncate">
-                          {ev.title}
+                          {sanitizeHumanText(ev.title)}
                         </h3>
                         <p className="text-sm text-[#334155]">
                           {formatNaturalDate(ev.startDate)}
@@ -506,7 +507,7 @@ export default function DashboardOverviewPage() {
                   )}
                 </div>
                 <h2 className="font-editorial text-2xl font-bold text-[#004A87]">
-                  {selectedEvent.title}
+                  {sanitizeHumanText(selectedEvent.title)}
                 </h2>
               </div>
               <button
@@ -554,7 +555,7 @@ export default function DashboardOverviewPage() {
               <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200 space-y-1">
                 <div className="text-sm font-bold text-[#004A87]">Deskripsi Kegiatan</div>
                 <p className="text-base text-[#0F172A] leading-relaxed">
-                  {selectedEvent.description ||
+                  {sanitizeHumanText(selectedEvent.description) ||
                     "Kegiatan resmi terdaftar pada Kalender Akademik Syafana Islamic School."}
                 </p>
               </div>

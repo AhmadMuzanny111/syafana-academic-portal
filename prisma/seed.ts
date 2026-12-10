@@ -146,8 +146,8 @@ async function main() {
   // 3. Seed 14 Calendar Events for TA 2026/2027 (Including Oct 14, 2026 Grade 9 Conflict!)
   const eventsData = [
     {
-      title: "Masa Pengenalan Lingkungan Sekolah (MPLS) & Orientasi SPARK",
-      description: "Orientasi siswa baru kelas 7 dan pengenalan sistem pembelajaran terpadu SPARK.",
+      title: "Masa Pengenalan Lingkungan Sekolah (MPLS)",
+      description: "Orientasi siswa baru kelas 7 dan pengenalan lingkungan belajar terpadu.",
       startDate: new Date("2026-07-13T07:30:00Z"),
       endDate: new Date("2026-07-15T14:00:00Z"),
       curriculum: Curriculum.NASIONAL,
@@ -177,12 +177,12 @@ async function main() {
     },
     {
       title: "Upacara HUT RI ke-81 & Syafana Leadership Fair",
-      description: "Upacara bendera lintas kampus dan pameran proyek kepemimpinan siswa.",
+      description: "Upacara bendera lintas cabang dan pameran proyek kepemimpinan siswa.",
       startDate: new Date("2026-08-17T07:00:00Z"),
       endDate: new Date("2026-08-17T13:00:00Z"),
       curriculum: Curriculum.NASIONAL,
       grade: GradeLevel.SEMUA_JENJANG,
-      campus: "Semua Kampus",
+      campus: "Semua Cabang",
       category: EventCategory.KEGIATAN_SISWA,
     },
     {
@@ -227,8 +227,8 @@ async function main() {
       category: EventCategory.UJIAN,
     },
     {
-      title: "Syafana Science & Innovation Expo (SPARK Showcase)",
-      description: "Pameran karya ilmiah siswa Secondary dan kolaborasi riset antar kampus.",
+      title: "Syafana Science & Innovation Expo",
+      description: "Pameran karya ilmiah siswa Secondary dan kolaborasi riset antar cabang.",
       startDate: new Date("2026-10-28T08:00:00Z"),
       endDate: new Date("2026-10-29T15:00:00Z"),
       curriculum: Curriculum.CAMBRIDGE,
@@ -238,7 +238,7 @@ async function main() {
     },
     {
       title: "Mabit & Mukhayyam Al-Qur'an Grade 8",
-      description: "Penguatan hafalan dan karakter Islami di kampus Utama.",
+      description: "Penguatan hafalan dan karakter Islami di Cabang Utama.",
       startDate: new Date("2026-11-13T15:00:00Z"),
       endDate: new Date("2026-11-14T10:00:00Z"),
       curriculum: Curriculum.AL_AZHAR,
@@ -257,13 +257,13 @@ async function main() {
       category: EventCategory.UJIAN,
     },
     {
-      title: "Pembagian Rapor Semester Ganjil (PPB Mobile & Tatap Muka)",
-      description: "Penerbitan rapor hasil belajar Subbab 2.5 dan konsultasi orang tua.",
+      title: "Pembagian Rapor Semester Ganjil",
+      description: "Penerbitan rapor hasil belajar dan konsultasi orang tua.",
       startDate: new Date("2026-12-18T08:00:00Z"),
       endDate: new Date("2026-12-18T14:00:00Z"),
       curriculum: Curriculum.NASIONAL,
       grade: GradeLevel.SEMUA_JENJANG,
-      campus: "Semua Kampus",
+      campus: "Semua Cabang",
       category: EventCategory.RAPOR,
     },
     {
@@ -273,7 +273,7 @@ async function main() {
       endDate: new Date("2027-01-03T23:59:00Z"),
       curriculum: Curriculum.NASIONAL,
       grade: GradeLevel.SEMUA_JENJANG,
-      campus: "Semua Kampus",
+      campus: "Semua Cabang",
       category: EventCategory.LIBUR,
     },
     {
@@ -340,7 +340,7 @@ async function main() {
       endDate: new Date("2026-06-19T14:00:00Z"),
       curriculum: Curriculum.NASIONAL,
       grade: GradeLevel.SEMUA_JENJANG,
-      campus: "Semua Kampus",
+      campus: "Semua Cabang",
       category: EventCategory.RAPOR,
     },
   ];
@@ -389,7 +389,7 @@ async function main() {
   const thread2 = await prisma.reviewThread.create({
     data: {
       academicYearId: ay2026.id,
-      title: "Validasi Durasi Libur Semester Ganjil & Sinkronisasi 7 Kampus",
+      title: "Validasi Durasi Libur Semester Ganjil & Sinkronisasi 7 Cabang",
       authorId: vpUser.id,
       authorRole: Role.VP_AKADEMIK,
       status: ThreadStatus.RESOLVED,
@@ -401,7 +401,7 @@ async function main() {
       threadId: thread2.id,
       authorId: adminUser.id,
       authorRole: Role.ADMIN_AKADEMIK,
-      body: "Tanggal libur telah disinkronkan mulai 21 Desember 2026 hingga 3 Januari 2027 untuk seluruh 7 kampus Syafana.",
+      body: "Tanggal libur telah disinkronkan mulai 21 Desember 2026 hingga 3 Januari 2027 untuk seluruh 7 cabang Syafana.",
     },
   });
 
@@ -440,17 +440,17 @@ async function main() {
       },
       {
         academicYearId: ay2026.id,
-        unitName: "Sarana, Prasarana & Operasional 7 Kampus",
+        unitName: "Sarana, Prasarana & Operasional 7 Cabang",
         picName: "Bpk. Dedi Kurniawan",
         status: DistributionStatus.MENUNGGU,
-        notes: "Menunggu pengesahan final Yayasan untuk booking aula.",
+        notes: "Menunggu pengesahan final Yayasan untuk pemesanan aula.",
       },
       {
         academicYearId: ay2026.id,
-        unitName: "Humas, SPARK & Portal Orang Tua",
+        unitName: "Humas & Portal Orang Tua",
         picName: "Ibu Maya Putri",
         status: DistributionStatus.MENUNGGU,
-        notes: "Siap dipublikasikan ke portal publik setelah APPROVED.",
+        notes: "Siap dipublikasikan ke portal publik setelah disahkan Yayasan.",
       },
     ],
   });
@@ -466,7 +466,7 @@ async function main() {
         action: "CALENDAR_INITIALIZED",
         entityType: "ACADEMIC_YEAR",
         entityId: ay2026.id,
-        summary: "Inisialisasi draf Kalender Akademik Terpadu TA 2026/2027 (v1.0) lintas 3 kurikulum.",
+        summary: "Inisialisasi draf Kalender Akademik Terpadu Tahun Ajaran 2026/2027 lintas 3 kurikulum.",
         beforeSnapshot: { status: null, version: null, eventCount: 0 },
         afterSnapshot: { status: "DRAFT", version: "v1.0", eventCount: 14 },
       },

@@ -4,7 +4,12 @@ import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { Archive, CheckCircle2, Printer, Send } from "lucide-react";
 import { AppShell, ClientActor } from "@/components/AppShell";
-import { CURRICULUM_META, formatHumanLabel, formatNaturalDate } from "@/lib/constants";
+import {
+  CURRICULUM_META,
+  formatHumanLabel,
+  formatNaturalDate,
+  sanitizeHumanText,
+} from "@/lib/constants";
 import { Curriculum, GradeLevel } from "@prisma/client";
 
 interface UnitDist {
@@ -121,7 +126,48 @@ export default function PublikasiPage() {
             </span>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Stacked Cards (< 768px) */}
+          <div className="md:hidden divide-y divide-slate-200">
+            {distributions.map((d, idx) => (
+              <div
+                key={d.id}
+                style={{ animationDelay: `${idx * 55}ms` }}
+                className="animate-bouncy-in p-4 space-y-2.5"
+              >
+                <div className="font-bold text-base text-[#0F172A]">
+                  {sanitizeHumanText(d.unitName)}
+                </div>
+                <div className="text-sm text-[#334155]">Penanggung Jawab: {d.picName}</div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                      d.status === "DIKONFIRMASI"
+                        ? "bg-[#0072BC] text-white"
+                        : d.status === "TERKIRIM"
+                        ? "bg-[#0284C7] text-white"
+                        : "bg-slate-200 text-[#0F172A]"
+                    }`}
+                  >
+                    {d.status === "DIKONFIRMASI" && <CheckCircle2 className="w-3.5 h-3.5" />}
+                    {formatHumanLabel(d.status)}
+                  </span>
+
+                  {canManageDist && d.status !== "DIKONFIRMASI" && (
+                    <button
+                      type="button"
+                      onClick={() => updateDistStatus(d.id, "DIKONFIRMASI")}
+                      className="btn-bouncy min-h-[44px] px-4 rounded-[8px] bg-[#0072BC] text-white text-sm font-semibold hover:bg-[#005A96]"
+                    >
+                      Konfirmasi
+                    </button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table (>= 768px) */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-[#F4F8FB] border-b border-slate-300/80 text-[#334155] font-bold">
@@ -134,7 +180,9 @@ export default function PublikasiPage() {
               <tbody className="divide-y divide-slate-200">
                 {distributions.map((d) => (
                   <tr key={d.id} className="hover:bg-[#F4F8FB]">
-                    <td className="py-3.5 px-4 font-bold text-[#0F172A]">{d.unitName}</td>
+                    <td className="py-3.5 px-4 font-bold text-[#0F172A]">
+                      {sanitizeHumanText(d.unitName)}
+                    </td>
                     <td className="py-3.5 px-4 text-[#334155]">{d.picName}</td>
                     <td className="py-3.5 px-4">
                       <span
@@ -156,7 +204,7 @@ export default function PublikasiPage() {
                           <button
                             type="button"
                             onClick={() => updateDistStatus(d.id, "TERKIRIM")}
-                            className="min-h-[44px] px-3.5 rounded-[8px] border border-slate-300 text-sm font-semibold text-[#0F172A] hover:bg-slate-50 inline-flex items-center gap-1.5"
+                            className="btn-bouncy min-h-[44px] px-3.5 rounded-[8px] border border-slate-300 text-sm font-semibold text-[#0F172A] hover:bg-slate-50 inline-flex items-center gap-1.5"
                           >
                             <Send className="w-3.5 h-3.5" />
                             <span>Kirim</span>
@@ -166,7 +214,7 @@ export default function PublikasiPage() {
                           <button
                             type="button"
                             onClick={() => updateDistStatus(d.id, "DIKONFIRMASI")}
-                            className="min-h-[44px] px-4 rounded-[8px] bg-[#0072BC] text-white text-sm font-semibold hover:bg-[#005A96]"
+                            className="btn-bouncy min-h-[44px] px-4 rounded-[8px] bg-[#0072BC] text-white text-sm font-semibold hover:bg-[#005A96]"
                           >
                             Konfirmasi
                           </button>
@@ -205,7 +253,6 @@ export default function PublikasiPage() {
                 {currentYear?.label ?? "Tahun Ajaran 2026/2027"}
               </div>
               <div className="text-[#334155]">
-                {currentYear?.version ?? "v1.0"} —{" "}
                 {currentYear ? formatHumanLabel(currentYear.status) : "Draf Admin"}
               </div>
             </div>
@@ -234,7 +281,7 @@ export default function PublikasiPage() {
                     {formatNaturalDate(ev.startDate)}
                   </td>
                   <td className="py-2.5 px-4 border-r border-slate-200 font-semibold text-[#0F172A]">
-                    {ev.title}
+                    {sanitizeHumanText(ev.title)}
                   </td>
                   <td className="py-2.5 px-4 border-r border-slate-200">
                     {CURRICULUM_META[ev.curriculum].shortLabel}
@@ -286,7 +333,7 @@ export default function PublikasiPage() {
               >
                 <div>
                   <p className="font-editorial text-base font-bold text-[#0F172A]">
-                    {arc.label} ({arc.version})
+                    {arc.label}
                   </p>
                   <p className="text-sm text-[#334155] mt-0.5">{arc._count.events} Agenda</p>
                 </div>

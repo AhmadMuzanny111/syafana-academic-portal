@@ -12,7 +12,12 @@ import {
   XCircle,
 } from "lucide-react";
 import { AppShell, ClientActor } from "@/components/AppShell";
-import { formatHumanLabel, formatNaturalDateTime } from "@/lib/constants";
+import {
+  formatHumanLabel,
+  formatNaturalDate,
+  formatNaturalDateTime,
+  sanitizeHumanText,
+} from "@/lib/constants";
 
 interface AcademicYearApproval {
   id: string;
@@ -131,7 +136,7 @@ export default function ApprovalPage() {
           {academicYear && (
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-3.5 py-1.5 rounded-full bg-[#0072BC] text-white text-sm font-bold">
-                {academicYear.code} ({academicYear.version})
+                Tahun Ajaran {academicYear.code}
               </span>
               <span className="px-3.5 py-1.5 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-[#004A87] text-sm font-bold">
                 {formatHumanLabel(academicYear.status)}
@@ -315,7 +320,48 @@ export default function ApprovalPage() {
             </span>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Stacked Cards (< 768px) */}
+          <div className="md:hidden divide-y divide-slate-200">
+            {auditLogs.map((log, idx) => (
+              <div
+                key={log.id}
+                style={{ animationDelay: `${Math.min(idx * 50, 300)}ms` }}
+                className="animate-bouncy-in p-4 space-y-2.5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#0072BC] text-white text-xs font-semibold">
+                    {formatHumanLabel(log.action)}
+                  </span>
+                  <span className="text-xs font-medium text-[#334155]">
+                    {formatNaturalDateTime(log.createdAt)}
+                  </span>
+                </div>
+
+                <div>
+                  <div className="font-bold text-base text-[#0F172A]">{log.actorName}</div>
+                  <div className="text-sm text-[#334155]">{formatHumanLabel(log.actorRole)}</div>
+                </div>
+
+                <p className="text-sm text-[#0F172A] leading-relaxed">
+                  {sanitizeHumanText(log.summary)}
+                </p>
+
+                <div className="pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setDiffLog(log)}
+                    className="btn-bouncy min-h-[44px] w-full inline-flex items-center justify-center gap-2 px-4 rounded-[8px] border border-slate-300 text-sm font-semibold text-[#0072BC] hover:bg-slate-50"
+                  >
+                    <Eye className="w-4 h-4" />
+                    <span>Lihat Rincian</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table (>= 768px) */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-[#F4F8FB] border-b border-slate-300/80 text-[#334155] font-bold">
@@ -343,12 +389,14 @@ export default function ApprovalPage() {
                         {formatHumanLabel(log.action)}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-[#0F172A]">{log.summary}</td>
+                    <td className="py-3.5 px-4 text-[#0F172A]">
+                      {sanitizeHumanText(log.summary)}
+                    </td>
                     <td className="py-3.5 px-4 text-right">
                       <button
                         type="button"
                         onClick={() => setDiffLog(log)}
-                        className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 rounded-[8px] border border-slate-300 text-sm font-semibold text-[#0072BC] hover:bg-slate-50"
+                        className="btn-bouncy min-h-[44px] inline-flex items-center gap-1.5 px-3.5 rounded-[8px] border border-slate-300 text-sm font-semibold text-[#0072BC] hover:bg-slate-50"
                       >
                         <Eye className="w-4 h-4" />
                         <span>Lihat</span>
@@ -385,42 +433,90 @@ export default function ApprovalPage() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-300/80 space-y-2">
-                <p className="text-sm font-bold text-[#334155]">Sebelum</p>
-                {diffLog.beforeSnapshot && Object.keys(diffLog.beforeSnapshot).length > 0 ? (
-                  <dl className="space-y-1.5 text-sm">
-                    {Object.entries(diffLog.beforeSnapshot).map(([k, v]) => (
-                      <div key={k} className="flex justify-between gap-2">
-                        <dt className="font-semibold text-[#334155]">{formatHumanLabel(k)}</dt>
-                        <dd className="text-[#0F172A] text-right">
-                          {typeof v === "string" ? formatHumanLabel(v) : String(v ?? "-")}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : (
-                  <p className="text-sm text-[#334155]">Tidak ada data sebelumnya.</p>
-                )}
+            <div className="p-6 space-y-4">
+              <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200">
+                <p className="text-sm font-bold text-[#004A87] mb-1">Keterangan Aktivitas</p>
+                <p className="text-base text-[#0F172A] leading-relaxed">
+                  {sanitizeHumanText(diffLog.summary)}
+                </p>
               </div>
 
-              <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-[#0072BC] space-y-2">
-                <p className="text-sm font-bold text-[#0072BC]">Sesudah</p>
-                {diffLog.afterSnapshot && Object.keys(diffLog.afterSnapshot).length > 0 ? (
-                  <dl className="space-y-1.5 text-sm">
-                    {Object.entries(diffLog.afterSnapshot).map(([k, v]) => (
-                      <div key={k} className="flex justify-between gap-2">
-                        <dt className="font-semibold text-[#334155]">{formatHumanLabel(k)}</dt>
-                        <dd className="text-[#0F172A] text-right">
-                          {typeof v === "string" ? formatHumanLabel(v) : String(v ?? "-")}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : (
-                  <p className="text-sm text-[#334155]">Data dihapus.</p>
-                )}
-              </div>
+              {JSON.stringify(diffLog.beforeSnapshot ?? {}) ===
+              JSON.stringify(diffLog.afterSnapshot ?? {}) ? (
+                <div className="p-4 rounded-[8px] bg-[#E0F2FE] border border-[#38A3E2] space-y-2">
+                  <p className="text-sm font-bold text-[#004A87]">Status Saat Ini</p>
+                  {diffLog.afterSnapshot && Object.keys(diffLog.afterSnapshot).length > 0 ? (
+                    <dl className="space-y-1.5 text-sm">
+                      {Object.entries(diffLog.afterSnapshot).map(([k, v]) => (
+                        <div key={k} className="flex justify-between gap-3">
+                          <dt className="font-semibold text-[#334155]">
+                            {k === "status" ? "Status Saat Ini" : formatHumanLabel(k)}
+                          </dt>
+                          <dd className="font-bold text-[#004A87] text-right">
+                            {typeof v === "string"
+                              ? k.includes("Date") || k === "lockedAt" || k === "publishedAt"
+                                ? formatNaturalDate(v)
+                                : formatHumanLabel(sanitizeHumanText(v))
+                              : String(v ?? "-")}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : (
+                    <p className="text-sm text-[#0F172A]">Tidak ada perubahan status.</p>
+                  )}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-300/80 space-y-2">
+                    <p className="text-sm font-bold text-[#334155]">Status Sebelumnya</p>
+                    {diffLog.beforeSnapshot && Object.keys(diffLog.beforeSnapshot).length > 0 ? (
+                      <dl className="space-y-1.5 text-sm">
+                        {Object.entries(diffLog.beforeSnapshot).map(([k, v]) => (
+                          <div key={k} className="flex justify-between gap-2">
+                            <dt className="font-semibold text-[#334155]">
+                              {k === "status" ? "Status Sebelumnya" : formatHumanLabel(k)}
+                            </dt>
+                            <dd className="text-[#0F172A] text-right">
+                              {typeof v === "string"
+                                ? k.includes("Date") || k === "lockedAt" || k === "publishedAt"
+                                  ? formatNaturalDate(v)
+                                  : formatHumanLabel(sanitizeHumanText(v))
+                                : String(v ?? "-")}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    ) : (
+                      <p className="text-sm text-[#334155]">Tidak ada data sebelumnya.</p>
+                    )}
+                  </div>
+
+                  <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-[#0072BC] space-y-2">
+                    <p className="text-sm font-bold text-[#004A87]">Status Terbaru</p>
+                    {diffLog.afterSnapshot && Object.keys(diffLog.afterSnapshot).length > 0 ? (
+                      <dl className="space-y-1.5 text-sm">
+                        {Object.entries(diffLog.afterSnapshot).map(([k, v]) => (
+                          <div key={k} className="flex justify-between gap-2">
+                            <dt className="font-semibold text-[#334155]">
+                              {k === "status" ? "Status Terbaru" : formatHumanLabel(k)}
+                            </dt>
+                            <dd className="font-bold text-[#004A87] text-right">
+                              {typeof v === "string"
+                                ? k.includes("Date") || k === "lockedAt" || k === "publishedAt"
+                                  ? formatNaturalDate(v)
+                                  : formatHumanLabel(sanitizeHumanText(v))
+                                : String(v ?? "-")}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    ) : (
+                      <p className="text-sm text-[#334155]">Data dihapus.</p>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

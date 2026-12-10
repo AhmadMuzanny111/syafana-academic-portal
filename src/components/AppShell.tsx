@@ -109,32 +109,27 @@ export function AppShell({
     <div className="min-h-screen flex flex-col bg-[#F4F8FB] text-[#0F172A]">
       {/* Top Bar */}
       <header className="no-print sticky top-0 z-30 bg-[#FFFFFF] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 h-20 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3.5 min-w-0">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 min-h-[72px] py-2 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
             <Image
               src="/images/syafana-logo.jpeg"
               alt="Logo Syafana Islamic School"
               width={40}
               height={40}
-              className="h-10 w-10 rounded-full bg-white p-0.5 object-contain shadow-sm ring-1 ring-slate-200 shrink-0"
+              className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white p-0.5 object-contain shadow-sm ring-1 ring-slate-200 shrink-0"
             />
-            <div className="min-w-0">
-              <div className="font-editorial font-semibold text-lg md:text-xl text-[#004A87] truncate">
-                Syafana Academic Portal
-              </div>
-              <div className="text-sm text-[#334155] truncate">
-                Secondary BSD
-              </div>
+            <div className="font-editorial font-semibold text-base sm:text-lg leading-tight text-[#004A87]">
+              Syafana Academic Portal
             </div>
           </Link>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/publik/kalender"
-              className="btn-bouncy min-h-[44px] px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#004A87] hover:bg-[#F4F8FB]"
+              className="btn-bouncy min-h-[44px] px-3 sm:px-4 inline-flex items-center gap-1.5 sm:gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#004A87] hover:bg-[#F4F8FB]"
             >
-              <Globe className="w-4 h-4 text-[#0072BC]" />
-              <span className="hidden sm:inline">Portal Publik</span>
+              <Globe className="w-4 h-4 text-[#0072BC] shrink-0" />
+              <span>Publik</span>
             </Link>
 
             {isAuthenticated && actor ? (
@@ -148,18 +143,18 @@ export function AppShell({
                   type="button"
                   onClick={handleSignOut}
                   aria-label="Keluar dari Portal"
-                  className="min-h-[44px] px-4 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#0F172A] hover:bg-[#F4F8FB] transition-colors"
+                  className="btn-bouncy min-h-[44px] px-3 sm:px-4 inline-flex items-center gap-1.5 sm:gap-2 text-sm font-semibold rounded-[8px] border border-slate-300 bg-[#FFFFFF] text-[#0F172A] hover:bg-[#F4F8FB] transition-colors"
                 >
-                  <LogOut className="w-4 h-4 text-[#6E7781]" />
-                  <span className="hidden sm:inline">Keluar</span>
+                  <LogOut className="w-4 h-4 text-[#6E7781] shrink-0" />
+                  <span>Keluar</span>
                 </button>
               </>
             ) : (
               <Link
                 href="/login"
-                className="btn-bouncy min-h-[44px] px-5 inline-flex items-center gap-2 text-sm font-semibold rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white"
+                className="btn-bouncy min-h-[44px] px-3.5 sm:px-5 inline-flex items-center gap-1.5 sm:gap-2 text-sm font-semibold rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white"
               >
-                <Lock className="w-4 h-4" />
+                <Lock className="w-4 h-4 shrink-0" />
                 <span>Masuk</span>
               </Link>
             )}

@@ -16,7 +16,12 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { CURRICULUM_META, formatHumanLabel, formatNaturalDate } from "@/lib/constants";
+import {
+  CURRICULUM_META,
+  formatHumanLabel,
+  formatNaturalDate,
+  sanitizeHumanText,
+} from "@/lib/constants";
 import { downloadEventIcs } from "@/lib/ics";
 import { Curriculum, GradeLevel } from "@prisma/client";
 
@@ -235,7 +240,7 @@ export default function PublicCalendarPage() {
                       </span>
                     </div>
                     <h3 className="font-editorial text-lg md:text-xl font-semibold text-[#0F172A]">
-                      {ev.title}
+                      {sanitizeHumanText(ev.title)}
                     </h3>
                   </div>
 
@@ -279,7 +284,7 @@ export default function PublicCalendarPage() {
                   </span>
                 </div>
                 <h2 className="font-editorial text-2xl font-bold text-[#004A87] leading-snug">
-                  {selectedEvent.title}
+                  {sanitizeHumanText(selectedEvent.title)}
                 </h2>
               </div>
 
@@ -339,7 +344,7 @@ export default function PublicCalendarPage() {
               <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200 space-y-1">
                 <div className="text-sm font-bold text-[#004A87]">Deskripsi Kegiatan</div>
                 <p className="text-base text-[#0F172A] leading-relaxed">
-                  {selectedEvent.description ||
+                  {sanitizeHumanText(selectedEvent.description) ||
                     "Kegiatan resmi terdaftar pada Kalender Akademik Syafana Islamic School."}
                 </p>
               </div>

@@ -20,6 +20,7 @@ import {
   CURRICULUM_META,
   formatHumanLabel,
   formatNaturalDate,
+  sanitizeHumanText,
   SYAFANA_CAMPUSES,
 } from "@/lib/constants";
 import {
@@ -337,9 +338,6 @@ export default function KalenderWorkspacePage() {
               <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#334155]">
                 <span>{academicYear.label}</span>
                 <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#004A87] text-[0.8125rem] font-bold">
-                  {academicYear.version}
-                </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-[#0F172A] text-[0.8125rem] font-bold">
                   {formatHumanLabel(academicYear.status)}
                 </span>
               </div>
@@ -621,9 +619,9 @@ export default function KalenderWorkspacePage() {
                               className={`w-full text-left px-2 py-1 rounded-[5px] text-xs font-semibold truncate ${
                                 CURRICULUM_META[ev.curriculum].badgeClass
                               }`}
-                              title={ev.title}
+                              title={sanitizeHumanText(ev.title)}
                             >
-                              {ev.title}
+                              {sanitizeHumanText(ev.title)}
                             </button>
                           ))}
                         </div>
@@ -663,7 +661,7 @@ export default function KalenderWorkspacePage() {
                           {CURRICULUM_META[ev.curriculum].shortLabel}
                         </span>
                         <span className="font-editorial text-base font-bold text-[#0F172A]">
-                          {ev.title}
+                          {sanitizeHumanText(ev.title)}
                         </span>
                       </div>
                       <span className="text-sm font-semibold text-[#334155] shrink-0">
@@ -719,7 +717,7 @@ export default function KalenderWorkspacePage() {
                       </span>
                     </div>
                     <h3 className="font-editorial text-lg font-bold text-[#0F172A]">
-                      {ev.title}
+                      {sanitizeHumanText(ev.title)}
                     </h3>
                   </div>
                   <div className="text-sm font-bold text-[#0072BC] shrink-0">
@@ -789,7 +787,7 @@ export default function KalenderWorkspacePage() {
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="event-start"
@@ -826,7 +824,7 @@ export default function KalenderWorkspacePage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="event-curriculum"
@@ -869,7 +867,7 @@ export default function KalenderWorkspacePage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="event-campus"

@@ -163,7 +163,7 @@ const HUMAN_LABEL_DICTIONARY: Record<string, string> = {
   VERIFIKASI_WALIKELAS: "Verifikasi Wali Kelas",
   REVIEW_VP: "Tinjauan Wakil Kepala",
   PENGESAHAN_PRINCIPAL: "Pengesahan Kepala Sekolah",
-  DITERBITKAN_ORTU: "Diterbitkan",
+  DITERBITKAN_ORTU: "Diterbitkan untuk Orang Tua",
   NEEDS_FOLLOWUP: "Perlu Tindak Lanjut",
   RESOLVED: "Selesai",
   TERKIRIM: "Terkirim",
@@ -186,6 +186,22 @@ const HUMAN_LABEL_DICTIONARY: Record<string, string> = {
   "Semua Cabang": "Semua Cabang",
   "Secondary BSD": "Secondary BSD",
   "Primary BSD": "Primary BSD",
+  status: "Status",
+  title: "Judul Agenda",
+  startDate: "Tanggal Mulai",
+  endDate: "Tanggal Selesai",
+  curriculum: "Kurikulum",
+  grade: "Jenjang",
+  campus: "Cabang",
+  version: "Versi",
+  lockedAt: "Waktu Penguncian",
+  approvedBy: "Disahkan Oleh",
+  rejectionNote: "Catatan Revisi",
+  conflictStatus: "Status Bentrok",
+  date: "Tanggal",
+  score: "Nilai",
+  predicate: "Predikat",
+  publishedAt: "Tanggal Terbit",
 };
 
 /**
@@ -206,6 +222,44 @@ export function formatHumanLabel(raw: string | null | undefined): string {
     .toLowerCase()
     .replace(/\b\w/g, (c) => c.toUpperCase())
     .replace(/\bBsd\b/g, "BSD");
+}
+
+/**
+ * Sanitizes free-text summaries, event titles, and audit descriptions
+ * so no underscores, technical terms (SPARK), version codes (v1.0/v2.4),
+ * or "Kampus" ever appear on screen.
+ */
+export function sanitizeHumanText(text: string | null | undefined): string {
+  if (!text) return "";
+  let out = text;
+
+  // Replace curriculum+grade parentheses like (NASIONAL - SEMUA_JENJANG)
+  out = out.replace(
+    /\((NASIONAL|CAMBRIDGE|AL_AZHAR)\s*[-–—]\s*([A-Z0-9_]+)\)/g,
+    (_, curr: string, gr: string) =>
+      `(Kurikulum ${formatHumanLabel(curr)} — ${formatHumanLabel(gr)})`
+  );
+
+  // Replace known phrases
+  out = out
+    .replace(/Membuka utas review:/gi, "Membuka utas tinjauan:")
+    .replace(/\s*&\s*Orientasi SPARK/gi, "")
+    .replace(/\s*\(SPARK Showcase\)/gi, "")
+    .replace(/\bSPARK\b/gi, "")
+    .replace(/\s*\(v\d+\.\d+\)/gi, "")
+    .replace(/\bv\d+\.\d+\b/gi, "")
+    .replace(/7\s+Kampus/g, "7 Cabang")
+    .replace(/7\s+kampus/g, "7 cabang")
+    .replace(/\bKampus\b/g, "Cabang")
+    .replace(/\bkampus\b/g, "cabang");
+
+  // Replace any remaining UPPER_SNAKE_CASE or ALL_CAPS enum tokens
+  out = out.replace(
+    /\b(PENGESAHAN_PRINCIPAL|DITERBITKAN_ORTU|REVIEW_VP|VERIFIKASI_WALIKELAS|INPUT_GURU|SEMUA_JENJANG|GRADE_7|GRADE_8|GRADE_9|NEEDS_FOLLOWUP|DIKONFIRMASI|TERKIRIM|MENUNGGU|APPROVED|DRAFT|REJECTED|ARCHIVED|RESOLVED|[A-Z]{2,}_[A-Z0-9_]+)\b/g,
+    (match) => formatHumanLabel(match)
+  );
+
+  return out.replace(/\s{2,}/g, " ").trim();
 }
 
 /**
