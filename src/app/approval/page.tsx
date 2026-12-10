@@ -111,7 +111,7 @@ export default function ApprovalPage() {
     setRejectNote("");
     setFeedback({
       type: "ok",
-      msg: `${formatHumanLabel(data.academicYear.status)} (${data.academicYear.version})`,
+      msg: `Status diperbarui: ${formatHumanLabel(data.academicYear.status)}`,
     });
     await loadApproval();
   }

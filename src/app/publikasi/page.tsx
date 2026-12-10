@@ -252,9 +252,6 @@ export default function PublikasiPage() {
               <div className="font-bold text-[#0F172A]">
                 {currentYear?.label ?? "Tahun Ajaran 2026/2027"}
               </div>
-              <div className="text-[#334155]">
-                {currentYear ? formatHumanLabel(currentYear.status) : "Draf Admin"}
-              </div>
             </div>
           </div>
 
