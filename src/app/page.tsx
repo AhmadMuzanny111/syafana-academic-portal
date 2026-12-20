@@ -4,21 +4,14 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
-  AlertTriangle,
   ArrowRight,
-  ArrowUpRight,
-  BookOpen,
   Building2,
   Calendar,
   CheckCircle2,
   ChevronRight,
-  Clock,
   Download,
-  FileText,
-  Lock,
   MapPin,
   Plus,
-  Users,
   X,
 } from "lucide-react";
 import { AppShell, ClientActor } from "@/components/AppShell";
@@ -402,46 +395,41 @@ export default function DashboardOverviewPage() {
           </div>
         </div>
       ) : (
-        /* ================= INTERNAL VIEW (Workspace Staf, Guru & Wali Murid) ================= */
-        <div className="space-y-6">
-          {/* Institutional Workspace Header */}
-          <div className="animate-bouncy-in relative overflow-hidden rounded-[14px] bg-gradient-to-br from-[#002F5D] via-[#004A87] to-[#0062A8] text-white p-6 sm:p-8 shadow-md">
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div className="space-y-2 min-w-0">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold tracking-wide text-[#BAE6FD]">
-                  <span className="w-2 h-2 rounded-full bg-[#F59E0B]" />
-                  <span>
-                    {actor ? formatHumanLabel(actor.role) : "Portal Internal"}
-                    {academicYearLabel ? ` • ${academicYearLabel}` : ""}
-                  </span>
-                </div>
-                <h1 className="font-editorial text-2xl sm:text-3xl font-bold leading-snug text-white tracking-tight">
-                  Selamat Datang{actor?.name ? `, ${actor.name}` : ""}
-                </h1>
-                <p className="text-sm sm:text-base text-[#E0F2FE] max-w-2xl leading-relaxed">
-                  {isStaff
-                    ? "Pantau agenda kalender akademik, deteksi bentrok jadwal, persetujuan yayasan, dan progres rapor siswa."
-                    : "Pantau agenda resmi sekolah dan rapor hasil belajar putra-putri Anda."}
-                </p>
+        /* ================= INTERNAL VIEW (Calm & Functional Workspace) ================= */
+        <div className="space-y-8 py-2 sm:py-4">
+          {/* Calm Editorial Workspace Header */}
+          <div className="border-b border-stone-300/90 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5 min-w-0">
+              <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
+                {actor ? formatHumanLabel(actor.role) : "Portal Internal"}
+                {academicYearLabel ? ` • ${academicYearLabel}` : ""}
               </div>
+              <h1 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug text-[#0B2545] tracking-tight">
+                Selamat Datang{actor?.name ? `, ${actor.name}` : ""}
+              </h1>
+              <p className="text-sm sm:text-base text-[#475569] max-w-2xl leading-relaxed">
+                {isStaff
+                  ? "Pantau agenda kalender akademik, deteksi bentrok jadwal, persetujuan yayasan, dan progres rapor siswa."
+                  : "Pantau agenda resmi sekolah dan rapor hasil belajar putra-putri Anda."}
+              </p>
             </div>
           </div>
 
-          {/* Workflow Stepper for Staff */}
+          {/* Calm Workflow Stepper for Staff */}
           {isStaff && academicYearStatus && (
-            <div className="bg-[#FFFFFF] border border-slate-200 rounded-[12px] p-4 sm:p-5 shadow-xs">
+            <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] px-5 py-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#004A87]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                   Alur Pengesahan Kalender Akademik
                 </span>
-                <span className="text-xs font-semibold text-[#64748B]">
+                <span className="text-xs font-medium text-[#64748B]">
                   Status saat ini:{" "}
-                  <strong className="text-[#003366]">
+                  <strong className="text-[#0B2545]">
                     {formatHumanLabel(academicYearStatus)}
                   </strong>
                 </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {[
                   { key: "DRAFT", label: "1. Draf Admin" },
                   { key: "REVIEW_GURU", label: "2. Tinjauan Guru" },
@@ -455,15 +443,15 @@ export default function DashboardOverviewPage() {
                   return (
                     <div
                       key={step.key}
-                      className={`px-3 py-2.5 rounded-[8px] border text-xs font-bold flex items-center gap-2 ${
+                      className={`px-3 py-2 rounded-[6px] border text-xs font-semibold flex items-center gap-2 ${
                         isCurrent
-                          ? "bg-[#004A87] border-[#004A87] text-white"
+                          ? "bg-[#F7F6F2] border-[#0B2545] text-[#0B2545]"
                           : isDone
-                            ? "bg-[#E0F2FE] border-[#38A3E2] text-[#004A87]"
-                            : "bg-[#F8FAFC] border-slate-200 text-[#64748B]"
+                            ? "bg-[#FFFFFF] border-stone-300 text-[#0072BC]"
+                            : "bg-[#FFFFFF] border-stone-200 text-[#94A3B8]"
                       }`}
                     >
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
+                      <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                       <span className="truncate">{step.label}</span>
                     </div>
                   );
@@ -472,47 +460,40 @@ export default function DashboardOverviewPage() {
             </div>
           )}
 
-          {/* Top Row: Operational KPI Cards */}
+          {/* Unified Calm Metric Strip (No Loud Colored Icon Boxes) */}
           <div
-            className={`grid grid-cols-1 sm:grid-cols-2 ${
+            className={`bg-[#FFFFFF] border border-stone-200 rounded-[8px] grid grid-cols-1 sm:grid-cols-2 ${
               isStaff ? "lg:grid-cols-4" : "lg:grid-cols-3"
-            } gap-4 sm:gap-5`}
+            } divide-y sm:divide-y-0 sm:divide-x divide-stone-200`}
           >
-            <div className="animate-bouncy-in card-bouncy bg-[#FFFFFF] border border-slate-200 border-t-4 border-t-[#0072BC] hover:border-[#0072BC] rounded-[10px] p-5 sm:p-6 shadow-sm relative">
+            <div className="p-5 sm:p-6 flex flex-col justify-between gap-3">
               <Link
                 href={isStaff ? "/kalender" : "/publik/kalender"}
-                aria-label="Buka Kalender untuk Agenda Terdaftar"
-                className="flex items-center justify-between gap-3"
+                className="group block space-y-1"
               >
-                <ArrowUpRight className="w-4 h-4 text-[#64748B] absolute top-3.5 right-3.5" />
-                <div className="min-w-0 flex-1">
-                  {!dataLoaded ? (
-                    <div className="font-editorial text-4xl font-bold text-[#004A87]/40 tabular-nums">
-                      —
-                    </div>
-                  ) : events.length === 0 ? (
-                    <div className="text-base font-semibold text-[#0F172A]">
-                      Belum ada agenda aktif
-                    </div>
-                  ) : (
-                    <div className="font-editorial text-4xl font-bold text-[#003366] tabular-nums">
-                      {events.length}
-                    </div>
-                  )}
-                  <div className="text-sm font-semibold text-[#475569] mt-1">
-                    Agenda Terdaftar
+                <div className="text-xs font-bold uppercase tracking-wider text-[#64748B] group-hover:text-[#0072BC] transition-colors">
+                  Agenda Terdaftar
+                </div>
+                {!dataLoaded ? (
+                  <div className="font-editorial text-3xl sm:text-4xl font-bold text-stone-300 tabular-nums">
+                    —
                   </div>
-                </div>
-                <div className="w-12 h-12 rounded-[10px] bg-[#0072BC] text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <Calendar className="w-6 h-6" />
-                </div>
+                ) : events.length === 0 ? (
+                  <div className="text-base font-semibold text-[#141B24]">
+                    Belum ada agenda
+                  </div>
+                ) : (
+                  <div className="font-editorial text-3xl sm:text-4xl font-bold text-[#0B2545] tabular-nums">
+                    {events.length}
+                  </div>
+                )}
               </Link>
               {dataLoaded && events.length === 0 && isStaff && (
                 <Link
                   href="/kalender"
-                  className="btn-bouncy mt-4 min-h-[44px] px-4 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-1.5"
+                  className="text-xs font-semibold text-[#0072BC] hover:underline inline-flex items-center gap-1"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-3.5 h-3.5" />
                   <span>Tambah Agenda</span>
                 </Link>
               )}
@@ -520,19 +501,13 @@ export default function DashboardOverviewPage() {
 
             <Link
               href={isStaff ? "/kalender" : "/publik/kalender"}
-              className="animate-bouncy-in card-bouncy group relative bg-[#FFFFFF] border border-slate-200 border-t-4 border-t-[#003366] hover:border-[#004A87] rounded-[10px] p-5 sm:p-6 shadow-sm flex items-center justify-between gap-3"
+              className="group p-5 sm:p-6 block space-y-1 hover:bg-[#F7F6F2]/60 transition-colors"
             >
-              <ArrowUpRight className="w-4 h-4 text-[#64748B] group-hover:text-[#004A87] absolute top-3.5 right-3.5" />
-              <div className="min-w-0 flex-1">
-                <div className="font-editorial text-4xl font-bold text-[#003366] tabular-nums">
-                  3
-                </div>
-                <div className="text-sm font-semibold text-[#475569] mt-1">
-                  Kurikulum Aktif
-                </div>
+              <div className="text-xs font-bold uppercase tracking-wider text-[#64748B] group-hover:text-[#0072BC] transition-colors">
+                Kurikulum Aktif
               </div>
-              <div className="w-12 h-12 rounded-[10px] bg-[#003366] text-white flex items-center justify-center shrink-0 shadow-xs">
-                <BookOpen className="w-6 h-6" />
+              <div className="font-editorial text-3xl sm:text-4xl font-bold text-[#0B2545] tabular-nums">
+                3
               </div>
             </Link>
 
@@ -540,120 +515,86 @@ export default function DashboardOverviewPage() {
               <>
                 <Link
                   href="/kalender"
-                  className={`animate-bouncy-in card-bouncy group relative bg-[#FFFFFF] border border-slate-200 border-t-4 rounded-[10px] p-5 sm:p-6 shadow-sm flex items-center justify-between gap-3 ${
-                    conflictCount > 0
-                      ? "border-t-[#DC2626] hover:border-[#DC2626]"
-                      : "border-t-[#0D9488] hover:border-[#0D9488]"
-                  }`}
+                  className="group p-5 sm:p-6 block space-y-1 hover:bg-[#F7F6F2]/60 transition-colors"
                 >
-                  <ArrowUpRight className="w-4 h-4 text-[#64748B] group-hover:text-[#004A87] absolute top-3.5 right-3.5" />
-                  <div className="min-w-0 flex-1">
-                    <div
-                      className={`font-editorial text-4xl font-bold tabular-nums ${
-                        conflictCount > 0 ? "text-[#DC2626]" : "text-[#0F172A]"
-                      }`}
-                    >
-                      {conflictCount}
-                    </div>
-                    <div className="text-sm font-semibold text-[#475569] mt-1">
-                      Bentrok Jadwal
-                    </div>
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#64748B] group-hover:text-[#0072BC] transition-colors">
+                    Bentrok Jadwal
                   </div>
                   <div
-                    className={`w-12 h-12 rounded-[10px] flex items-center justify-center shrink-0 ${
-                      conflictCount > 0
-                        ? "bg-[#FEE2E2] text-[#DC2626]"
-                        : "bg-[#CCFBF1] text-[#0F766E]"
+                    className={`font-editorial text-3xl sm:text-4xl font-bold tabular-nums ${
+                      conflictCount > 0 ? "text-[#B91C1C]" : "text-[#0B2545]"
                     }`}
                   >
-                    <AlertTriangle className="w-6 h-6" />
+                    {conflictCount}
                   </div>
                 </Link>
 
                 <Link
                   href="/approval"
-                  className={`animate-bouncy-in card-bouncy group relative bg-[#FFFFFF] rounded-[10px] p-5 sm:p-6 shadow-sm flex items-center justify-between gap-3 ${
-                    pendingApprovalCount > 0
-                      ? "border border-[#F59E0B] border-t-4 border-t-[#D97706] hover:border-[#D97706]"
-                      : "border border-slate-200 border-t-4 border-t-[#D97706] hover:border-[#D97706]"
-                  }`}
+                  className="group p-5 sm:p-6 block space-y-1 hover:bg-[#F7F6F2]/60 transition-colors"
                 >
-                  <ArrowUpRight className="w-4 h-4 text-[#64748B] group-hover:text-[#D97706] absolute top-3.5 right-3.5" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-editorial text-4xl font-bold text-[#0F172A] tabular-nums">
-                        {pendingApprovalCount}
-                      </span>
-                      {pendingApprovalCount > 0 && (
-                        <span className="px-2.5 py-1 rounded-full bg-[#FEF3C7] border border-[#F59E0B] text-[#92400E] text-xs font-bold">
-                          Perlu ditinjau
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-sm font-semibold text-[#475569] mt-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#64748B] group-hover:text-[#0072BC] transition-colors">
                       Menunggu Persetujuan
-                    </div>
+                    </span>
+                    {pendingApprovalCount > 0 && (
+                      <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">
+                        Perlu ditinjau
+                      </span>
+                    )}
                   </div>
-                  <div className="w-12 h-12 rounded-[10px] bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0">
-                    <Clock className="w-6 h-6" />
+                  <div className="font-editorial text-3xl sm:text-4xl font-bold text-[#0B2545] tabular-nums">
+                    {pendingApprovalCount}
                   </div>
                 </Link>
               </>
             ) : (
               <Link
                 href="/rapor"
-                className="animate-bouncy-in card-bouncy group relative bg-[#FFFFFF] border border-slate-200 border-t-4 border-t-[#D97706] hover:border-[#D97706] rounded-[10px] p-5 sm:p-6 shadow-sm flex items-center justify-between gap-3"
+                className="group p-5 sm:p-6 block space-y-1 hover:bg-[#F7F6F2]/60 transition-colors"
               >
-                <ArrowUpRight className="w-4 h-4 text-[#64748B] group-hover:text-[#D97706] absolute top-3.5 right-3.5" />
-                <div className="min-w-0 flex-1">
-                  <div className="font-editorial text-4xl font-bold text-[#0F172A] tabular-nums">
-                    {raporList.length}
-                  </div>
-                  <div className="text-sm font-semibold text-[#475569] mt-1">
-                    Rapor Diterbitkan
-                  </div>
+                <div className="text-xs font-bold uppercase tracking-wider text-[#64748B] group-hover:text-[#0072BC] transition-colors">
+                  Rapor Diterbitkan
                 </div>
-                <div className="w-12 h-12 rounded-[10px] bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0">
-                  <FileText className="w-6 h-6" />
+                <div className="font-editorial text-3xl sm:text-4xl font-bold text-[#0B2545] tabular-nums">
+                  {raporList.length}
                 </div>
               </Link>
             )}
           </div>
 
-          {/* Bottom Row: Solid Daily Work Split */}
+          {/* Bottom Row: Calm Split Workspace */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
             {/* Left: Agenda Terdekat */}
-            <div className="animate-bouncy-in bg-[#FFFFFF] border border-slate-200 rounded-[12px] shadow-sm overflow-hidden min-w-0">
-              <div className="px-5 sm:px-6 py-4 border-b border-slate-200 bg-[#F8FAFC] flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-[8px] bg-[#004A87] text-white flex items-center justify-center shrink-0">
-                    <Calendar className="w-4 h-4" />
-                  </div>
-                  <h2 className="font-editorial text-lg sm:text-xl font-bold text-[#003366] truncate">
-                    Agenda Terdekat
-                  </h2>
-                </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#E0F2FE] text-xs font-bold text-[#004A87] shrink-0 tabular-nums">
+            <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] overflow-hidden min-w-0">
+              <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-2">
+                <h2 className="font-editorial text-xl font-bold text-[#0B2545] truncate">
+                  Agenda Terdekat
+                </h2>
+                <span className="text-xs font-semibold text-[#64748B] shrink-0 tabular-nums">
                   {dataLoaded ? `${upcomingEvents.length} Kegiatan` : "Memuat..."}
                 </span>
               </div>
 
-              <div className="p-5 sm:p-6 space-y-3">
+              <div className="px-6 py-2">
                 {!dataLoaded ? (
-                  <div className="p-6 text-center bg-[#F8FAFC] rounded-[8px] border border-slate-200">
-                    <p className="text-base font-semibold text-[#475569]">
-                      Memuat agenda akademik...
-                    </p>
+                  <div className="py-6 space-y-4">
+                    {[1, 2, 3].map((n) => (
+                      <div key={n} className="flex items-center gap-4 animate-pulse">
+                        <div className="h-4 w-24 bg-stone-200 rounded shrink-0" />
+                        <div className="h-4 w-2/3 bg-stone-200 rounded" />
+                      </div>
+                    ))}
                   </div>
                 ) : upcomingEvents.length === 0 ? (
-                  <div className="p-6 text-center space-y-3 bg-[#F8FAFC] rounded-[8px] border border-slate-200">
-                    <p className="text-base font-semibold text-[#475569]">
-                      Belum ada agenda aktif
+                  <div className="py-8 text-center space-y-3">
+                    <p className="text-sm font-medium text-[#64748B]">
+                      Belum ada agenda aktif.
                     </p>
                     {isStaff && (
                       <Link
                         href="/kalender"
-                        className="btn-bouncy min-h-[44px] px-4 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-1.5"
+                        className="min-h-[40px] px-4 rounded-[6px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-1.5"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Tambah Agenda</span>
@@ -661,61 +602,41 @@ export default function DashboardOverviewPage() {
                     )}
                   </div>
                 ) : (
-                  upcomingEvents.map((ev) => {
-                    const dt = new Date(ev.startDate);
-                    const dayNum = dt.getUTCDate();
-                    const monthShort = new Intl.DateTimeFormat("id-ID", {
-                      month: "short",
-                      timeZone: "UTC",
-                    }).format(dt);
-                    return (
+                  <div className="divide-y divide-stone-200">
+                    {upcomingEvents.map((ev) => (
                       <button
                         key={ev.id}
                         type="button"
                         onClick={() => setSelectedEvent(ev)}
-                        className="card-bouncy w-full text-left p-3.5 sm:p-4 rounded-[10px] bg-[#F8FAFC] border border-slate-200 hover:bg-[#FFFFFF] hover:border-[#0072BC] flex items-center gap-3.5 sm:gap-4 cursor-pointer"
+                        className="group w-full text-left py-4 flex items-baseline justify-between gap-4 hover:bg-[#F7F6F2]/60 px-2 -mx-2 rounded-[6px] transition-colors cursor-pointer"
                       >
-                        <div className="w-14 sm:w-16 rounded-[8px] bg-[#FFFFFF] border border-slate-200 overflow-hidden shadow-xs shrink-0 text-center">
-                          <div className="bg-[#004A87] text-white text-[11px] font-bold uppercase py-0.5 tracking-wider">
-                            {monthShort}
-                          </div>
-                          <div className="py-1.5 font-editorial text-xl sm:text-2xl font-bold text-[#0F172A] leading-none tabular-nums">
-                            {dayNum}
-                          </div>
-                        </div>
-
                         <div className="min-w-0 flex-1 space-y-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span
-                              className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
-                                CURRICULUM_META[ev.curriculum].badgeClass
-                              }`}
-                            >
+                          <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
+                            <span className="font-semibold text-[#0B2545] tabular-nums">
+                              {formatNaturalDate(ev.startDate)}
+                            </span>
+                            <span>•</span>
+                            <span className="font-semibold text-[#0072BC]">
                               {CURRICULUM_META[ev.curriculum].shortLabel}
                             </span>
-                            <span className="text-xs sm:text-sm font-medium text-[#475569]">
-                              {formatHumanLabel(ev.campus)}
-                            </span>
+                            <span>•</span>
+                            <span>{formatHumanLabel(ev.campus)}</span>
                           </div>
-                          <h3 className="font-editorial text-base sm:text-lg font-semibold text-[#0F172A] line-clamp-2">
+                          <h3 className="font-editorial text-base font-semibold text-[#141B24] group-hover:text-[#0072BC] transition-colors line-clamp-2">
                             {sanitizeHumanText(ev.title)}
                           </h3>
-                          <p className="text-xs sm:text-sm text-[#64748B]">
-                            {formatNaturalDate(ev.startDate)}
-                          </p>
                         </div>
-
-                        <ChevronRight className="w-5 h-5 text-[#0072BC] shrink-0" />
+                        <ChevronRight className="w-4 h-4 text-[#94A3B8] group-hover:text-[#0072BC] shrink-0 self-center" />
                       </button>
-                    );
-                  })
+                    ))}
+                  </div>
                 )}
               </div>
 
-              <div className="px-5 sm:px-6 py-4 border-t border-slate-200 bg-[#F8FAFC] flex justify-end">
+              <div className="px-6 py-4 border-t border-stone-200 bg-[#F7F6F2]/70 flex justify-end">
                 <Link
                   href={isStaff ? "/kalender" : "/publik/kalender"}
-                  className="btn-bouncy min-h-[44px] px-5 rounded-[8px] bg-[#004A87] hover:bg-[#003366] text-white text-sm font-semibold inline-flex items-center gap-2"
+                  className="min-h-[40px] px-4 rounded-[6px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
                 >
                   <span>{isStaff ? "Buka Kalender Kerja" : "Lihat Kalender Lengkap"}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -724,69 +645,53 @@ export default function DashboardOverviewPage() {
             </div>
 
             {/* Right: Progres Rapor per Kelas */}
-            <div className="animate-bouncy-in bg-[#FFFFFF] border border-slate-200 rounded-[12px] shadow-sm overflow-hidden min-w-0">
-              <div className="px-5 sm:px-6 py-4 border-b border-slate-200 bg-[#F8FAFC] flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-[8px] bg-[#0072BC] text-white flex items-center justify-center shrink-0">
-                    <FileText className="w-4 h-4" />
-                  </div>
-                  <h2 className="font-editorial text-lg sm:text-xl font-bold text-[#003366] truncate">
-                    {isStaff ? "Progres Rapor per Kelas" : "Rapor Hasil Belajar"}
-                  </h2>
-                </div>
-                <span className="px-2.5 py-1 rounded-full bg-[#E0F2FE] text-xs font-bold text-[#004A87] shrink-0 tabular-nums">
+            <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] overflow-hidden min-w-0">
+              <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-2">
+                <h2 className="font-editorial text-xl font-bold text-[#0B2545] truncate">
+                  {isStaff ? "Progres Rapor per Kelas" : "Rapor Hasil Belajar"}
+                </h2>
+                <span className="text-xs font-semibold text-[#64748B] shrink-0 tabular-nums">
                   {classProgress.length} Kelas
                 </span>
               </div>
 
-              <div className="p-5 sm:p-6 space-y-4">
+              <div className="p-6 space-y-5">
                 {classProgress.length === 0 ? (
-                  <div className="p-6 rounded-[10px] bg-[#F8FAFC] border border-slate-200 text-center">
-                    <p className="text-base font-semibold text-[#475569]">
-                      Belum ada data rapor kelas terdaftar.
-                    </p>
-                  </div>
+                  <p className="text-sm font-medium text-[#64748B] text-center py-6">
+                    Belum ada data rapor kelas terdaftar.
+                  </p>
                 ) : (
                   classProgress.map((cls) => (
-                    <div
-                      key={cls.className}
-                      className="card-bouncy p-4 rounded-[10px] bg-[#F8FAFC] border border-slate-200 space-y-2.5"
-                    >
+                    <div key={cls.className} className="space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-editorial text-lg font-bold text-[#0F172A]">
+                        <span className="font-editorial text-base font-bold text-[#141B24]">
                           Kelas {cls.className}
                         </span>
-                        <span
-                          className={`px-3 py-1 rounded-full text-xs font-bold ${
-                            cls.published === cls.total
-                              ? "bg-[#0072BC] text-white"
-                              : "bg-[#E0F2FE] border border-[#38A3E2] text-[#004A87]"
-                          }`}
-                        >
+                        <span className="text-xs font-semibold text-[#0072BC]">
                           {cls.summaryText}
                         </span>
                       </div>
 
-                      <div className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div className="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#0072BC] transition-all duration-300"
+                          className="h-full bg-[#0B2545] transition-all duration-300"
                           style={{ width: `${cls.pct}%` }}
                         />
                       </div>
 
-                      <div className="flex items-center justify-between text-sm text-[#475569]">
+                      <div className="flex items-center justify-between text-xs text-[#64748B]">
                         <span>{cls.total} siswa terdaftar</span>
-                        <span className="font-bold text-[#004A87] tabular-nums">{cls.pct}%</span>
+                        <span className="font-semibold text-[#0B2545] tabular-nums">{cls.pct}%</span>
                       </div>
                     </div>
                   ))
                 )}
               </div>
 
-              <div className="px-5 sm:px-6 py-4 border-t border-slate-200 bg-[#F8FAFC] flex justify-end">
+              <div className="px-6 py-4 border-t border-stone-200 bg-[#F7F6F2]/70 flex justify-end">
                 <Link
                   href="/rapor"
-                  className="btn-bouncy min-h-[44px] px-5 rounded-[8px] bg-[#004A87] hover:bg-[#003366] text-white text-sm font-semibold inline-flex items-center gap-2"
+                  className="min-h-[40px] px-4 rounded-[6px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
                 >
                   <span>{isStaff ? "Kelola Rapor Kelas" : "Buka Rapor Siswa"}</span>
                   <ArrowRight className="w-4 h-4" />
