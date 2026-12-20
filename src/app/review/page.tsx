@@ -135,8 +135,8 @@ export default function ReviewPage() {
   return (
     <AppShell onActorChange={setActor}>
       <div className="space-y-6">
-        <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 flex items-center justify-between">
-          <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87]">
+        <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-6 flex items-center justify-between">
+          <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#0B2545]">
             Tinjauan & Masukan
           </h1>
           <span className="px-3.5 py-1.5 rounded-full bg-[#0072BC] text-white text-sm font-bold">
@@ -145,7 +145,7 @@ export default function ReviewPage() {
         </div>
 
         {errorMsg && (
-          <div className="p-4 rounded-[10px] bg-[#FEF2F2] border border-[#B91C1C] text-sm text-[#B91C1C] font-semibold">
+          <div className="p-4 rounded-[8px] bg-[#FEF2F2] border border-[#B91C1C] text-sm text-[#B91C1C] font-semibold">
             {errorMsg}
           </div>
         )}
@@ -153,7 +153,7 @@ export default function ReviewPage() {
         {actor && actor.role !== "ORANG_TUA" && (
           <form
             onSubmit={handleCreateThread}
-            className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 space-y-4"
+            className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-6 space-y-4"
           >
             <div className="inline-flex items-center gap-2 text-base font-bold text-[#0072BC]">
               <MessageSquarePlus className="w-5 h-5" />
@@ -170,7 +170,7 @@ export default function ReviewPage() {
                 value={newTitle}
                 onChange={(e) => setNewTitle(e.target.value)}
                 placeholder="Judul topik..."
-                className="w-full min-h-[44px] px-4 text-base border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
+                className="w-full min-h-[44px] px-4 text-base border border-stone-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
               />
             </div>
             <div>
@@ -184,14 +184,14 @@ export default function ReviewPage() {
                 value={newBody}
                 onChange={(e) => setNewBody(e.target.value)}
                 placeholder="Catatan masukan..."
-                className="w-full p-4 text-base border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
+                className="w-full p-4 text-base border border-stone-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
               />
             </div>
             <div className="flex justify-end">
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-[44px] px-6 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold"
+                className="min-h-[44px] px-6 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold"
               >
                 {submitting ? "Mengirim..." : "Kirim Utas"}
               </button>
@@ -200,11 +200,11 @@ export default function ReviewPage() {
         )}
 
         {loading ? (
-          <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-10 text-center text-base text-[#334155]">
+          <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-10 text-center text-base text-[#334155]">
             Memuat...
           </div>
         ) : threads.length === 0 ? (
-          <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-12 text-center space-y-2">
+          <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-12 text-center space-y-2">
             <MessageSquarePlus className="w-10 h-10 text-[#334155] mx-auto" />
             <p className="text-base font-semibold text-[#334155]">Belum ada utas tinjauan</p>
           </div>
@@ -214,9 +214,9 @@ export default function ReviewPage() {
               <div
                 key={t.id}
                 style={{ animationDelay: `${idx * 70}ms` }}
-                className="animate-bouncy-in bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 space-y-4"
+                className=" bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-6 space-y-4"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <span
@@ -251,7 +251,7 @@ export default function ReviewPage() {
                           t.status === "RESOLVED" ? "NEEDS_FOLLOWUP" : "RESOLVED"
                         )
                       }
-                      className="min-h-[44px] px-4 rounded-[8px] border border-slate-300 text-sm font-semibold text-[#0F172A] hover:bg-slate-50 shrink-0"
+                      className="min-h-[44px] px-4 rounded-[8px] border border-stone-300 text-sm font-semibold text-[#0F172A] hover:bg-slate-50 shrink-0"
                     >
                       {t.status === "RESOLVED" ? "Buka Lagi" : "Selesaikan"}
                     </button>
@@ -262,7 +262,7 @@ export default function ReviewPage() {
                   {t.replies.map((r) => (
                     <div
                       key={r.id}
-                      className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-300/80"
+                      className="p-4 rounded-[8px] bg-[#F7F6F2] border border-stone-200"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[#334155] mb-1.5">
                         <span className="font-bold text-[#0F172A]">
@@ -287,12 +287,12 @@ export default function ReviewPage() {
                         setReplyDrafts((prev) => ({ ...prev, [t.id]: e.target.value }))
                       }
                       placeholder="Tulis balasan..."
-                      className="flex-1 min-h-[44px] px-4 text-base border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
+                      className="flex-1 min-h-[44px] px-4 text-base border border-stone-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
                     />
                     <button
                       type="button"
                       onClick={() => handleSendReply(t.id)}
-                      className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center justify-center gap-2"
+                      className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center justify-center gap-2"
                     >
                       <Send className="w-4 h-4" />
                       <span>Balas</span>

@@ -129,8 +129,8 @@ export default function ApprovalPage() {
   return (
     <AppShell onActorChange={setActor}>
       <div className="space-y-6">
-        <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87]">
+        <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#0B2545]">
             Persetujuan Yayasan
           </h1>
           {academicYear && (
@@ -138,7 +138,7 @@ export default function ApprovalPage() {
               <span className="px-3.5 py-1.5 rounded-full bg-[#0072BC] text-white text-sm font-bold">
                 Tahun Ajaran {academicYear.code}
               </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-[#004A87] text-sm font-bold">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-[#0B2545] text-sm font-bold">
                 {formatHumanLabel(academicYear.status)}
               </span>
             </div>
@@ -146,7 +146,7 @@ export default function ApprovalPage() {
         </div>
 
         {/* 5-Stage Stepper */}
-        <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 space-y-5">
+        <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-6 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
             {STEPPER_STAGES.map((stage, idx) => {
               const done = idx < activeIdx || academicYear?.status === "APPROVED";
@@ -155,12 +155,12 @@ export default function ApprovalPage() {
                 <div
                   key={stage.key}
                   style={{ animationDelay: `${idx * 65}ms` }}
-                  className={`animate-bouncy-in p-3.5 rounded-[8px] border text-sm ${
+                  className={` p-3.5 rounded-[8px] border text-sm ${
                     done
-                      ? "bg-[#F4F8FB] border-[#0072BC] text-[#0072BC]"
+                      ? "bg-[#F7F6F2] border-[#0072BC] text-[#0072BC]"
                       : current
                       ? "bg-[#0072BC] border-[#0072BC] text-white font-bold"
-                      : "bg-[#F4F8FB] border-slate-300 text-[#334155]"
+                      : "bg-[#F7F6F2] border-stone-300 text-[#334155]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -190,7 +190,7 @@ export default function ApprovalPage() {
             <div
               className={`p-4 rounded-[8px] border text-sm font-semibold ${
                 feedback.type === "ok"
-                  ? "bg-[#F4F8FB] border-[#0072BC] text-[#0072BC]"
+                  ? "bg-[#F7F6F2] border-[#0072BC] text-[#0072BC]"
                   : "bg-[#FEF2F2] border-[#B91C1C] text-[#B91C1C]"
               }`}
             >
@@ -198,12 +198,12 @@ export default function ApprovalPage() {
             </div>
           )}
 
-          <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center gap-3">
+          <div className="pt-4 border-t border-stone-200 flex flex-wrap items-center gap-3">
             {(academicYear?.status === "DRAFT" || academicYear?.status === "REJECTED") && (
               <button
                 type="button"
                 onClick={() => runAction("SUBMIT_TO_REVIEW")}
-                className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold"
+                className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold"
               >
                 Ajukan Tinjauan
               </button>
@@ -213,7 +213,7 @@ export default function ApprovalPage() {
               <button
                 type="button"
                 onClick={() => runAction("SUBMIT_TO_VP")}
-                className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold"
+                className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold"
               >
                 Ajukan ke Wakil Kepala
               </button>
@@ -224,7 +224,7 @@ export default function ApprovalPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmApproveOpen(true)}
-                  className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-2"
+                  className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-2"
                 >
                   <Lock className="w-4 h-4" />
                   <span>Sahkan & Kunci</span>
@@ -253,7 +253,7 @@ export default function ApprovalPage() {
           </div>
 
           {confirmApproveOpen && (
-            <div className="animate-bouncy-pop p-4 rounded-[8px] bg-[#F4F8FB] border-2 border-[#0072BC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className=" p-4 rounded-[8px] bg-[#F7F6F2] border-2 border-[#0072BC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="text-base font-bold text-[#0072BC]">
                 Konfirmasi pengesahan dan penguncian kalender?
               </div>
@@ -261,7 +261,7 @@ export default function ApprovalPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmApproveOpen(false)}
-                  className="min-h-[44px] px-4 rounded-[8px] border border-slate-300 bg-white text-sm font-semibold"
+                  className="min-h-[44px] px-4 rounded-[8px] border border-stone-300 bg-white text-sm font-semibold"
                 >
                   Batal
                 </button>
@@ -277,7 +277,7 @@ export default function ApprovalPage() {
           )}
 
           {showRejectBox && (
-            <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-300 space-y-3">
+            <div className="p-4 rounded-[8px] bg-[#F7F6F2] border border-stone-300 space-y-3">
               <label htmlFor="reject-note" className="block text-sm font-bold text-[#0F172A]">
                 Catatan Revisi
               </label>
@@ -287,13 +287,13 @@ export default function ApprovalPage() {
                 value={rejectNote}
                 onChange={(e) => setRejectNote(e.target.value)}
                 placeholder="Alasan penolakan..."
-                className="w-full p-3 text-base border border-slate-300 rounded-[8px] bg-white"
+                className="w-full p-3 text-base border border-stone-300 rounded-[8px] bg-white"
               />
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowRejectBox(false)}
-                  className="min-h-[44px] px-4 rounded-[8px] border border-slate-300 text-sm font-semibold"
+                  className="min-h-[44px] px-4 rounded-[8px] border border-stone-300 text-sm font-semibold"
                 >
                   Batal
                 </button>
@@ -310,9 +310,9 @@ export default function ApprovalPage() {
         </div>
 
         {/* Human-Readable Activity History Table (ZERO Underscores, ZERO font-mono) */}
-        <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-300/80 flex items-center justify-between">
-            <h2 className="font-editorial text-xl font-bold text-[#004A87]">
+        <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] overflow-hidden">
+          <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between">
+            <h2 className="font-editorial text-xl font-bold text-[#0B2545]">
               Riwayat Aktivitas
             </h2>
             <span className="text-sm font-semibold text-[#334155]">
@@ -326,7 +326,7 @@ export default function ApprovalPage() {
               <div
                 key={log.id}
                 style={{ animationDelay: `${Math.min(idx * 50, 300)}ms` }}
-                className="animate-bouncy-in p-4 space-y-2.5"
+                className=" p-4 space-y-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-block px-3 py-1 rounded-full bg-[#0072BC] text-white text-xs font-semibold">
@@ -350,7 +350,7 @@ export default function ApprovalPage() {
                   <button
                     type="button"
                     onClick={() => setDiffLog(log)}
-                    className="btn-bouncy min-h-[44px] w-full inline-flex items-center justify-center gap-2 px-4 rounded-[8px] border border-slate-300 text-sm font-semibold text-[#0072BC] hover:bg-slate-50"
+                    className=" min-h-[44px] w-full inline-flex items-center justify-center gap-2 px-4 rounded-[8px] border border-stone-300 text-sm font-semibold text-[#0072BC] hover:bg-slate-50"
                   >
                     <Eye className="w-4 h-4" />
                     <span>Lihat Rincian</span>
@@ -364,7 +364,7 @@ export default function ApprovalPage() {
           <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#F4F8FB] border-b border-slate-300/80 text-[#334155] font-bold">
+                <tr className="bg-[#F7F6F2] border-b border-stone-200 text-[#334155] font-bold">
                   <th className="py-3.5 px-4">Waktu</th>
                   <th className="py-3.5 px-4">Aktor</th>
                   <th className="py-3.5 px-4">Aksi</th>
@@ -374,7 +374,7 @@ export default function ApprovalPage() {
               </thead>
               <tbody className="divide-y divide-slate-200">
                 {auditLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-[#F4F8FB]">
+                  <tr key={log.id} className="hover:bg-[#F7F6F2]">
                     <td className="py-3.5 px-4 text-[#334155] whitespace-nowrap">
                       {formatNaturalDateTime(log.createdAt)}
                     </td>
@@ -396,7 +396,7 @@ export default function ApprovalPage() {
                       <button
                         type="button"
                         onClick={() => setDiffLog(log)}
-                        className="btn-bouncy min-h-[44px] inline-flex items-center gap-1.5 px-3.5 rounded-[8px] border border-slate-300 text-sm font-semibold text-[#0072BC] hover:bg-slate-50"
+                        className=" min-h-[44px] inline-flex items-center gap-1.5 px-3.5 rounded-[8px] border border-stone-300 text-sm font-semibold text-[#0072BC] hover:bg-slate-50"
                       >
                         <Eye className="w-4 h-4" />
                         <span>Lihat</span>
@@ -417,11 +417,11 @@ export default function ApprovalPage() {
           onClick={() => setDiffLog(null)}
         >
           <div
-            className="animate-bouncy-pop w-full max-w-2xl bg-[#FFFFFF] border border-slate-300 rounded-[10px] overflow-hidden"
+            className=" w-full max-w-2xl bg-[#FFFFFF] border border-stone-300 rounded-[8px] overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-slate-300/80 flex items-center justify-between">
-              <h3 className="font-editorial text-xl font-bold text-[#004A87]">
+            <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between">
+              <h3 className="font-editorial text-xl font-bold text-[#0B2545]">
                 {formatHumanLabel(diffLog.action)}
               </h3>
               <button
@@ -434,8 +434,8 @@ export default function ApprovalPage() {
               </button>
             </div>
             <div className="p-6 space-y-4">
-              <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-200">
-                <p className="text-sm font-bold text-[#004A87] mb-1">Keterangan Aktivitas</p>
+              <div className="p-4 rounded-[8px] bg-[#F7F6F2] border border-stone-200">
+                <p className="text-sm font-bold text-[#0B2545] mb-1">Keterangan Aktivitas</p>
                 <p className="text-base text-[#0F172A] leading-relaxed">
                   {sanitizeHumanText(diffLog.summary)}
                 </p>
@@ -444,7 +444,7 @@ export default function ApprovalPage() {
               {JSON.stringify(diffLog.beforeSnapshot ?? {}) ===
               JSON.stringify(diffLog.afterSnapshot ?? {}) ? (
                 <div className="p-4 rounded-[8px] bg-[#E0F2FE] border border-[#38A3E2] space-y-2">
-                  <p className="text-sm font-bold text-[#004A87]">Status Saat Ini</p>
+                  <p className="text-sm font-bold text-[#0B2545]">Status Saat Ini</p>
                   {diffLog.afterSnapshot && Object.keys(diffLog.afterSnapshot).length > 0 ? (
                     <dl className="space-y-1.5 text-sm">
                       {Object.entries(diffLog.afterSnapshot).map(([k, v]) => (
@@ -452,7 +452,7 @@ export default function ApprovalPage() {
                           <dt className="font-semibold text-[#334155]">
                             {k === "status" ? "Status Saat Ini" : formatHumanLabel(k)}
                           </dt>
-                          <dd className="font-bold text-[#004A87] text-right">
+                          <dd className="font-bold text-[#0B2545] text-right">
                             {typeof v === "string"
                               ? k.includes("Date") || k === "lockedAt" || k === "publishedAt"
                                 ? formatNaturalDate(v)
@@ -468,7 +468,7 @@ export default function ApprovalPage() {
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-slate-300/80 space-y-2">
+                  <div className="p-4 rounded-[8px] bg-[#F7F6F2] border border-stone-200 space-y-2">
                     <p className="text-sm font-bold text-[#334155]">Status Sebelumnya</p>
                     {diffLog.beforeSnapshot && Object.keys(diffLog.beforeSnapshot).length > 0 ? (
                       <dl className="space-y-1.5 text-sm">
@@ -492,8 +492,8 @@ export default function ApprovalPage() {
                     )}
                   </div>
 
-                  <div className="p-4 rounded-[8px] bg-[#F4F8FB] border border-[#0072BC] space-y-2">
-                    <p className="text-sm font-bold text-[#004A87]">Status Terbaru</p>
+                  <div className="p-4 rounded-[8px] bg-[#F7F6F2] border border-[#0072BC] space-y-2">
+                    <p className="text-sm font-bold text-[#0B2545]">Status Terbaru</p>
                     {diffLog.afterSnapshot && Object.keys(diffLog.afterSnapshot).length > 0 ? (
                       <dl className="space-y-1.5 text-sm">
                         {Object.entries(diffLog.afterSnapshot).map(([k, v]) => (
@@ -501,7 +501,7 @@ export default function ApprovalPage() {
                             <dt className="font-semibold text-[#334155]">
                               {k === "status" ? "Status Terbaru" : formatHumanLabel(k)}
                             </dt>
-                            <dd className="font-bold text-[#004A87] text-right">
+                            <dd className="font-bold text-[#0B2545] text-right">
                               {typeof v === "string"
                                 ? k.includes("Date") || k === "lockedAt" || k === "publishedAt"
                                   ? formatNaturalDate(v)

@@ -329,15 +329,15 @@ export default function KalenderWorkspacePage() {
     <AppShell onActorChange={setActor}>
       <div className="space-y-6">
         {/* Header */}
-        <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="space-y-1">
-            <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87]">
+            <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#0B2545]">
               Kalender Kerja
             </h1>
             {academicYear && (
               <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#334155]">
                 <span>{academicYear.label}</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#004A87] text-[0.8125rem] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#0B2545] text-[0.8125rem] font-bold">
                   {formatHumanLabel(academicYear.status)}
                 </span>
               </div>
@@ -345,7 +345,7 @@ export default function KalenderWorkspacePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex rounded-[8px] border border-slate-300 bg-[#F4F8FB] p-1">
+            <div className="inline-flex rounded-[8px] border border-stone-300 bg-[#F7F6F2] p-1">
               <button
                 type="button"
                 onClick={() => setViewMode("month")}
@@ -372,7 +372,7 @@ export default function KalenderWorkspacePage() {
               <button
                 type="button"
                 onClick={() => openNewDrawer()}
-                className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+                className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>Tambah Agenda</span>
@@ -383,7 +383,7 @@ export default function KalenderWorkspacePage() {
 
         {/* Locked Banner */}
         {isLocked && (
-          <div className="bg-[#FFFFFF] border-2 border-[#0072BC] rounded-[10px] p-4 flex items-center gap-3 text-base font-semibold text-[#0072BC]">
+          <div className="bg-[#FFFFFF] border-2 border-[#0072BC] rounded-[8px] p-4 flex items-center gap-3 text-base font-semibold text-[#0072BC]">
             <Lock className="w-5 h-5 shrink-0" />
             <span>Kalender telah disahkan yayasan dan terkunci.</span>
           </div>
@@ -392,7 +392,7 @@ export default function KalenderWorkspacePage() {
         {/* Feedback */}
         {feedback && (
           <div
-            className={`p-4 rounded-[10px] border text-sm font-semibold flex items-center justify-between ${
+            className={`p-4 rounded-[8px] border text-sm font-semibold flex items-center justify-between ${
               feedback.type === "ok"
                 ? "bg-[#FFFFFF] border-[#0072BC] text-[#0072BC]"
                 : "bg-[#FEF2F2] border-[#B91C1C] text-[#B91C1C]"
@@ -412,7 +412,7 @@ export default function KalenderWorkspacePage() {
 
         {/* Conflict Alert */}
         {conflicts.length > 0 && (
-          <div className="bg-[#FFFFFF] border-2 border-[#B91C1C] rounded-[10px] p-5 space-y-3">
+          <div className="bg-[#FFFFFF] border-2 border-[#B91C1C] rounded-[8px] p-5 space-y-3">
             <div className="inline-flex items-center gap-2 text-base font-bold text-[#B91C1C]">
               <AlertTriangle className="w-5 h-5" />
               <span>{conflicts.length} Bentrok Jadwal Terdeteksi</span>
@@ -448,7 +448,7 @@ export default function KalenderWorkspacePage() {
         )}
 
         {/* Filters */}
-        <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="relative">
             <Search className="w-4 h-4 text-[#334155] absolute left-3.5 top-3.5" />
             <input
@@ -457,7 +457,7 @@ export default function KalenderWorkspacePage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari agenda..."
-              className="w-full min-h-[44px] pl-10 pr-3 text-sm border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
+              className="w-full min-h-[44px] pl-10 pr-3 text-sm border border-stone-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
             />
           </div>
 
@@ -465,7 +465,7 @@ export default function KalenderWorkspacePage() {
             aria-label="Filter Kurikulum"
             value={curriculumFilter}
             onChange={(e) => setCurriculumFilter(e.target.value)}
-            className="min-h-[44px] px-3 text-sm font-medium border border-slate-300 rounded-[8px] bg-[#FFFFFF]"
+            className="min-h-[44px] px-3 text-sm font-medium border border-stone-300 rounded-[8px] bg-[#FFFFFF]"
           >
             <option value="">Semua Kurikulum</option>
             <option value="NASIONAL">Nasional</option>
@@ -477,7 +477,7 @@ export default function KalenderWorkspacePage() {
             aria-label="Filter Jenjang"
             value={gradeFilter}
             onChange={(e) => setGradeFilter(e.target.value)}
-            className="min-h-[44px] px-3 text-sm font-medium border border-slate-300 rounded-[8px] bg-[#FFFFFF]"
+            className="min-h-[44px] px-3 text-sm font-medium border border-stone-300 rounded-[8px] bg-[#FFFFFF]"
           >
             <option value="">Semua Jenjang</option>
             <option value="GRADE_7">Kelas 7</option>
@@ -489,7 +489,7 @@ export default function KalenderWorkspacePage() {
             aria-label="Filter Cabang"
             value={campusFilter}
             onChange={(e) => setCampusFilter(e.target.value)}
-            className="min-h-[44px] px-3 text-sm font-medium border border-slate-300 rounded-[8px] bg-[#FFFFFF]"
+            className="min-h-[44px] px-3 text-sm font-medium border border-stone-300 rounded-[8px] bg-[#FFFFFF]"
           >
             {SYAFANA_CAMPUSES.map((c) => (
               <option key={c} value={c}>
@@ -501,20 +501,20 @@ export default function KalenderWorkspacePage() {
 
         {/* Main Calendar Body */}
         {loading ? (
-          <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-12 text-center text-base text-[#334155]">
+          <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-12 text-center text-base text-[#334155]">
             Memuat kalender...
           </div>
         ) : viewMode === "month" ? (
-          <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] overflow-hidden">
-            <div className="px-6 py-4 border-b border-slate-300/80 flex items-center justify-between">
-              <h2 className="font-editorial text-xl font-bold text-[#004A87]">
+          <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] overflow-hidden">
+            <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between">
+              <h2 className="font-editorial text-xl font-bold text-[#0B2545]">
                 {MONTH_NAMES[currentMonth.month]} {currentMonth.year}
               </h2>
               <div className="inline-flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => shiftMonth(-1)}
-                  className="min-w-[44px] min-h-[44px] rounded-[8px] border border-slate-300 flex items-center justify-center hover:bg-slate-50"
+                  className="min-w-[44px] min-h-[44px] rounded-[8px] border border-stone-300 flex items-center justify-center hover:bg-slate-50"
                   aria-label="Bulan sebelumnya"
                 >
                   <ChevronLeft className="w-5 h-5 text-[#0F172A]" />
@@ -522,14 +522,14 @@ export default function KalenderWorkspacePage() {
                 <button
                   type="button"
                   onClick={() => setCurrentMonth({ year: 2026, month: 9 })}
-                  className="min-h-[44px] px-4 rounded-[8px] border border-slate-300 text-sm font-semibold text-[#0072BC] hover:bg-slate-50"
+                  className="min-h-[44px] px-4 rounded-[8px] border border-stone-300 text-sm font-semibold text-[#0072BC] hover:bg-slate-50"
                 >
                   Hari Ini
                 </button>
                 <button
                   type="button"
                   onClick={() => shiftMonth(1)}
-                  className="min-w-[44px] min-h-[44px] rounded-[8px] border border-slate-300 flex items-center justify-center hover:bg-slate-50"
+                  className="min-w-[44px] min-h-[44px] rounded-[8px] border border-stone-300 flex items-center justify-center hover:bg-slate-50"
                   aria-label="Bulan berikutnya"
                 >
                   <ChevronRight className="w-5 h-5 text-[#0F172A]" />
@@ -539,11 +539,11 @@ export default function KalenderWorkspacePage() {
 
             <div className="overflow-x-auto">
               <div className="min-w-[720px]">
-                <div className="grid grid-cols-7 border-b border-slate-300/80 bg-[#F4F8FB] text-sm font-bold text-[#334155]">
+                <div className="grid grid-cols-7 border-b border-stone-200 bg-[#F7F6F2] text-sm font-bold text-[#334155]">
                   {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d) => (
                     <div
                       key={d}
-                      className="py-3 text-center border-r last:border-r-0 border-slate-300/80"
+                      className="py-3 text-center border-r last:border-r-0 border-stone-200"
                     >
                       {d}
                     </div>
@@ -556,7 +556,7 @@ export default function KalenderWorkspacePage() {
                       return (
                         <div
                           key={`empty-${idx}`}
-                          className="bg-[#F4F8FB]/60 border-b border-r border-slate-300/80"
+                          className="bg-[#F7F6F2]/60 border-b border-r border-stone-200"
                         />
                       );
                     }
@@ -567,12 +567,12 @@ export default function KalenderWorkspacePage() {
                       <div
                         key={cell.dateStr}
                         onClick={() => setSelectedDate(cell.dateStr)}
-                        className={`p-2 border-b border-r border-slate-300/80 flex flex-col gap-1.5 cursor-pointer ${
+                        className={`p-2 border-b border-r border-stone-200 flex flex-col gap-1.5 cursor-pointer ${
                           hasConflictOnDay
                             ? "bg-[#FEF2F2] ring-1 ring-inset ring-[#B91C1C]"
                             : isSelected
                             ? "bg-slate-100/70 ring-1 ring-inset ring-[#0072BC]"
-                            : "bg-white hover:bg-[#F4F8FB]"
+                            : "bg-white hover:bg-[#F7F6F2]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -633,7 +633,7 @@ export default function KalenderWorkspacePage() {
             </div>
 
             {/* Selected Date Agenda List */}
-            <div className="p-5 border-t border-slate-300/80 bg-[#F4F8FB] space-y-3">
+            <div className="p-5 border-t border-stone-200 bg-[#F7F6F2] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="font-editorial text-lg font-bold text-[#0072BC]">
                   Agenda {formatNaturalDate(selectedDate)}
@@ -650,7 +650,7 @@ export default function KalenderWorkspacePage() {
                     <div
                       key={ev.id}
                       onClick={() => openEditDrawer(ev)}
-                      className="min-h-[44px] p-4 rounded-[8px] bg-white border border-slate-300/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer hover:border-[#0072BC]"
+                      className="min-h-[44px] p-4 rounded-[8px] bg-white border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer hover:border-[#0072BC]"
                     >
                       <div className="flex flex-wrap items-center gap-2.5">
                         <span
@@ -674,7 +674,7 @@ export default function KalenderWorkspacePage() {
             </div>
           </div>
         ) : (
-          <div className="bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] divide-y divide-slate-300/80">
+          <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] divide-y divide-slate-300/80">
             {events.length === 0 ? (
               <div className="p-12 text-center space-y-4">
                 <CalendarIcon className="w-10 h-10 text-[#334155] mx-auto" />
@@ -685,7 +685,7 @@ export default function KalenderWorkspacePage() {
                   <button
                     type="button"
                     onClick={() => openNewDrawer()}
-                    className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-2"
+                    className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-2"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Tambah Agenda</span>
@@ -698,7 +698,7 @@ export default function KalenderWorkspacePage() {
                   key={ev.id}
                   onClick={() => openEditDrawer(ev)}
                   style={{ animationDelay: `${Math.min(idx * 55, 385)}ms` }}
-                  className="animate-bouncy-in card-bouncy p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F4F8FB] cursor-pointer"
+                  className="  p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F6F2] cursor-pointer"
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -737,11 +737,11 @@ export default function KalenderWorkspacePage() {
           onClick={() => setDrawerOpen(false)}
         >
           <div
-            className="animate-bouncy-pop w-full max-w-md bg-[#FFFFFF] h-full border-l border-slate-300 flex flex-col"
+            className=" w-full max-w-md bg-[#FFFFFF] h-full border-l border-stone-300 flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-slate-300/80 flex items-center justify-between">
-              <h2 className="font-editorial text-xl font-bold text-[#004A87]">
+            <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between">
+              <h2 className="font-editorial text-xl font-bold text-[#0B2545]">
                 {editingEvent ? "Detail Agenda" : "Agenda Baru"}
               </h2>
               <button
@@ -783,7 +783,7 @@ export default function KalenderWorkspacePage() {
                   disabled={!canMutate}
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
-                  className="w-full min-h-[44px] px-3.5 text-base border border-slate-300 rounded-[8px] disabled:bg-slate-100"
+                  className="w-full min-h-[44px] px-3.5 text-base border border-stone-300 rounded-[8px] disabled:bg-slate-100"
                 />
               </div>
 
@@ -802,7 +802,7 @@ export default function KalenderWorkspacePage() {
                     disabled={!canMutate}
                     value={formStartDate}
                     onChange={(e) => setFormStartDate(e.target.value)}
-                    className="w-full min-h-[44px] px-3 text-sm border border-slate-300 rounded-[8px] disabled:bg-slate-100"
+                    className="w-full min-h-[44px] px-3 text-sm border border-stone-300 rounded-[8px] disabled:bg-slate-100"
                   />
                 </div>
                 <div>
@@ -819,7 +819,7 @@ export default function KalenderWorkspacePage() {
                     disabled={!canMutate}
                     value={formEndDate}
                     onChange={(e) => setFormEndDate(e.target.value)}
-                    className="w-full min-h-[44px] px-3 text-sm border border-slate-300 rounded-[8px] disabled:bg-slate-100"
+                    className="w-full min-h-[44px] px-3 text-sm border border-stone-300 rounded-[8px] disabled:bg-slate-100"
                   />
                 </div>
               </div>
@@ -837,7 +837,7 @@ export default function KalenderWorkspacePage() {
                     disabled={!canMutate}
                     value={formCurriculum}
                     onChange={(e) => setFormCurriculum(e.target.value as Curriculum)}
-                    className="w-full min-h-[44px] px-3 text-sm border border-slate-300 rounded-[8px] bg-white disabled:bg-slate-100"
+                    className="w-full min-h-[44px] px-3 text-sm border border-stone-300 rounded-[8px] bg-white disabled:bg-slate-100"
                   >
                     <option value="NASIONAL">Nasional</option>
                     <option value="CAMBRIDGE">Cambridge</option>
@@ -857,7 +857,7 @@ export default function KalenderWorkspacePage() {
                     disabled={!canMutate}
                     value={formGrade}
                     onChange={(e) => setFormGrade(e.target.value as GradeLevel)}
-                    className="w-full min-h-[44px] px-3 text-sm border border-slate-300 rounded-[8px] bg-white disabled:bg-slate-100"
+                    className="w-full min-h-[44px] px-3 text-sm border border-stone-300 rounded-[8px] bg-white disabled:bg-slate-100"
                   >
                     <option value="GRADE_7">Kelas 7</option>
                     <option value="GRADE_8">Kelas 8</option>
@@ -880,7 +880,7 @@ export default function KalenderWorkspacePage() {
                     disabled={!canMutate}
                     value={formCampus}
                     onChange={(e) => setFormCampus(e.target.value)}
-                    className="w-full min-h-[44px] px-3 text-sm border border-slate-300 rounded-[8px] bg-white disabled:bg-slate-100"
+                    className="w-full min-h-[44px] px-3 text-sm border border-stone-300 rounded-[8px] bg-white disabled:bg-slate-100"
                   >
                     {SYAFANA_CAMPUSES.map((c) => (
                       <option key={c} value={c}>
@@ -902,7 +902,7 @@ export default function KalenderWorkspacePage() {
                     disabled={!canMutate}
                     value={formCategory}
                     onChange={(e) => setFormCategory(e.target.value as EventCategory)}
-                    className="w-full min-h-[44px] px-3 text-sm border border-slate-300 rounded-[8px] bg-white disabled:bg-slate-100"
+                    className="w-full min-h-[44px] px-3 text-sm border border-stone-300 rounded-[8px] bg-white disabled:bg-slate-100"
                   >
                     <option value="AKADEMIK">Akademik</option>
                     <option value="UJIAN">Ujian</option>
@@ -927,12 +927,12 @@ export default function KalenderWorkspacePage() {
                   disabled={!canMutate}
                   value={formDescription}
                   onChange={(e) => setFormDescription(e.target.value)}
-                  className="w-full p-3 text-sm border border-slate-300 rounded-[8px] disabled:bg-slate-100"
+                  className="w-full p-3 text-sm border border-stone-300 rounded-[8px] disabled:bg-slate-100"
                 />
               </div>
 
               {canMutate && (
-                <div className="pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+                <div className="pt-4 border-t border-stone-200 flex items-center justify-between gap-2">
                   {editingEvent && canDelete ? (
                     <button
                       type="button"
@@ -950,7 +950,7 @@ export default function KalenderWorkspacePage() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold disabled:opacity-60"
+                    className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold disabled:opacity-60"
                   >
                     {saving ? "Menyimpan..." : "Simpan"}
                   </button>
@@ -964,7 +964,7 @@ export default function KalenderWorkspacePage() {
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteOpen(false)}
-                      className="min-h-[44px] px-4 rounded-[8px] border border-slate-300 bg-white text-sm font-semibold"
+                      className="min-h-[44px] px-4 rounded-[8px] border border-stone-300 bg-white text-sm font-semibold"
                     >
                       Batal
                     </button>

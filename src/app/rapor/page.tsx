@@ -187,8 +187,8 @@ export default function RaporPage() {
     <AppShell onActorChange={setActor}>
       <div className="space-y-6">
         {/* Header */}
-        <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 flex flex-wrap items-center justify-between gap-3">
-          <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87]">
+        <div className="no-print bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-6 flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#0B2545]">
             Rapor Hasil Belajar
           </h1>
           {actor && (
@@ -200,7 +200,7 @@ export default function RaporPage() {
 
         {feedback && (
           <div
-            className={`no-print p-4 rounded-[10px] border text-sm font-semibold ${
+            className={`no-print p-4 rounded-[8px] border text-sm font-semibold ${
               feedback.type === "ok"
                 ? "bg-[#FFFFFF] border-[#0072BC] text-[#0072BC]"
                 : "bg-[#FEF2F2] border-[#B91C1C] text-[#B91C1C]"
@@ -211,16 +211,16 @@ export default function RaporPage() {
         )}
 
         {/* Class & Student Selector */}
-        <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 space-y-4">
+        <div className="no-print bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 className="font-editorial text-xl font-bold text-[#004A87]">
+            <h2 className="font-editorial text-xl font-bold text-[#0B2545]">
               Pilih Kelas & Siswa
             </h2>
             <select
               aria-label="Filter Kelas"
               value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
-              className="min-h-[44px] px-4 text-sm font-semibold border border-slate-300 rounded-[8px] bg-white"
+              className="min-h-[44px] px-4 text-sm font-semibold border border-stone-300 rounded-[8px] bg-white"
             >
               <option value="">Semua Kelas ({reportCards.length} Siswa)</option>
               {classOptions.map((cls) => (
@@ -246,10 +246,10 @@ export default function RaporPage() {
                     setConfirmPublishOpen(false);
                   }}
                   style={{ animationDelay: `${idx * 65}ms` }}
-                  className={`animate-bouncy-in card-bouncy min-h-[44px] p-4 rounded-[8px] border text-left ${
+                  className={`  min-h-[44px] p-4 rounded-[8px] border text-left ${
                     rc.id === activeRapor?.id
-                      ? "border-2 border-[#0072BC] bg-[#F4F8FB]"
-                      : "border-slate-300/80 bg-[#FFFFFF] hover:bg-[#F4F8FB]"
+                      ? "border-2 border-[#0072BC] bg-[#F7F6F2]"
+                      : "border-stone-200 bg-[#FFFFFF] hover:bg-[#F7F6F2]"
                   }`}
                 >
                   <div className="font-editorial text-base font-bold text-[#0F172A]">
@@ -270,7 +270,7 @@ export default function RaporPage() {
         {activeRapor && (
           <>
             {/* 5-Stage Stepper (Single Place for Process Flow) */}
-            <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-6 space-y-4">
+            <div className="no-print bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-editorial text-xl font-bold text-[#0F172A]">
                   Alur Pengesahan — {activeRapor.student.name}
@@ -300,10 +300,10 @@ export default function RaporPage() {
                       key={stage}
                       className={`p-3 rounded-[8px] border text-xs ${
                         done
-                          ? "bg-[#F4F8FB] border-[#0072BC] text-[#0072BC]"
+                          ? "bg-[#F7F6F2] border-[#0072BC] text-[#0072BC]"
                           : active
                           ? "bg-[#0072BC] border-[#0072BC] text-white font-bold"
-                          : "bg-[#F4F8FB] border-slate-300 text-[#334155]"
+                          : "bg-[#F7F6F2] border-stone-300 text-[#334155]"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
@@ -316,14 +316,14 @@ export default function RaporPage() {
               </div>
 
               {nextStage && actor?.role !== "ORANG_TUA" && (
-                <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
+                <div className="pt-4 border-t border-stone-200 flex flex-col sm:flex-row gap-3">
                   <input
                     type="text"
                     aria-label="Catatan pengesahan rapor"
                     value={stageNote}
                     onChange={(e) => setStageNote(e.target.value)}
                     placeholder="Catatan verifikasi..."
-                    className="flex-1 min-h-[44px] px-4 text-base border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
+                    className="flex-1 min-h-[44px] px-4 text-base border border-stone-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
                   />
                   <button
                     type="button"
@@ -334,7 +334,7 @@ export default function RaporPage() {
                         handleTransition(nextStage);
                       }
                     }}
-                    className="min-h-[44px] px-5 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0"
+                    className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shrink-0"
                   >
                     <span>
                       {nextStage === "DITERBITKAN_ORTU"
@@ -347,7 +347,7 @@ export default function RaporPage() {
               )}
 
               {confirmPublishOpen && nextStage === "DITERBITKAN_ORTU" && (
-                <div className="animate-bouncy-pop p-4 rounded-[8px] bg-[#F4F8FB] border-2 border-[#0072BC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className=" p-4 rounded-[8px] bg-[#F7F6F2] border-2 border-[#0072BC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span className="text-base font-bold text-[#0072BC]">
                     Terbitkan rapor kepada Orang Tua?
                   </span>
@@ -355,7 +355,7 @@ export default function RaporPage() {
                     <button
                       type="button"
                       onClick={() => setConfirmPublishOpen(false)}
-                      className="min-h-[44px] px-4 rounded-[8px] border border-slate-300 bg-white text-sm font-semibold"
+                      className="min-h-[44px] px-4 rounded-[8px] border border-stone-300 bg-white text-sm font-semibold"
                     >
                       Batal
                     </button>
@@ -375,9 +375,9 @@ export default function RaporPage() {
             {activeRapor.status === "INPUT_GURU" &&
               actor !== null &&
               ["GURU", "ADMIN_AKADEMIK"].includes(actor.role) && (
-                <div className="no-print bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] overflow-hidden">
-                  <div className="px-6 py-4 border-b border-slate-300/80">
-                    <h3 className="font-editorial text-xl font-bold text-[#004A87]">
+                <div className="no-print bg-[#FFFFFF] border border-stone-200 rounded-[8px] overflow-hidden">
+                  <div className="px-6 py-4 border-b border-stone-200">
+                    <h3 className="font-editorial text-xl font-bold text-[#0B2545]">
                       Input Nilai Mata Pelajaran
                     </h3>
                   </div>
@@ -416,12 +416,12 @@ export default function RaporPage() {
                                 [sub.id]: Number(e.target.value),
                               }))
                             }
-                            className="w-20 min-h-[44px] px-2 text-base font-bold text-center border border-slate-300 rounded-[8px]"
+                            className="w-20 min-h-[44px] px-2 text-base font-bold text-center border border-stone-300 rounded-[8px]"
                           />
                           <button
                             type="button"
                             onClick={() => handleSaveScore(sub)}
-                            className="min-h-[44px] px-4 rounded-[8px] bg-[#0072BC] hover:bg-[#005A96] text-white text-sm font-semibold inline-flex items-center gap-1.5"
+                            className="min-h-[44px] px-4 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-1.5"
                           >
                             <Save className="w-4 h-4" />
                             <span>Simpan</span>
@@ -434,11 +434,11 @@ export default function RaporPage() {
               )}
 
             {/* Formal Report Card Sheet Preview (From Parent Perspective, NO Dark Phone Bezel) */}
-            <div className="print-only-area bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] overflow-hidden">
-              <div className="no-print px-6 py-4 border-b border-slate-300/80 bg-[#F4F8FB] flex flex-wrap items-center justify-between gap-3">
+            <div className="print-only-area bg-[#FFFFFF] border border-stone-200 rounded-[8px] overflow-hidden">
+              <div className="no-print px-6 py-4 border-b border-stone-200 bg-[#F7F6F2] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <FileText className="w-5 h-5 text-[#0072BC]" />
-                  <h2 className="font-editorial text-xl font-bold text-[#004A87]">
+                  <h2 className="font-editorial text-xl font-bold text-[#0B2545]">
                     Lembar Rapor Hasil Belajar
                   </h2>
                 </div>
@@ -446,7 +446,7 @@ export default function RaporPage() {
                   <button
                     type="button"
                     onClick={() => setParentModalOpen(true)}
-                    className="btn-bouncy min-h-[44px] px-4 rounded-[8px] border border-[#0072BC] bg-white hover:bg-slate-50 text-[#0072BC] text-sm font-semibold inline-flex items-center gap-2"
+                    className=" min-h-[44px] px-4 rounded-[8px] border border-[#0072BC] bg-white hover:bg-slate-50 text-[#0072BC] text-sm font-semibold inline-flex items-center gap-2"
                   >
                     <Eye className="w-4 h-4" />
                     <span>Lihat sebagai Orang Tua</span>
@@ -454,7 +454,7 @@ export default function RaporPage() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="min-h-[44px] px-4 rounded-[8px] border border-slate-300 bg-white hover:bg-slate-50 text-[#0F172A] text-sm font-semibold inline-flex items-center gap-2"
+                    className="min-h-[44px] px-4 rounded-[8px] border border-stone-300 bg-white hover:bg-slate-50 text-[#0F172A] text-sm font-semibold inline-flex items-center gap-2"
                   >
                     <Download className="w-4 h-4" />
                     <span>Unduh PDF</span>
@@ -478,9 +478,9 @@ export default function RaporPage() {
                 </div>
 
                 {/* Student Identity */}
-                <div className="border-b border-slate-300/80 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="border-b border-stone-200 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <div className="text-sm font-bold text-[#004A87] uppercase tracking-wider">
+                    <div className="text-sm font-bold text-[#0B2545] uppercase tracking-wider">
                       Syafana Islamic School — {activeRapor.student.campus}
                     </div>
                     <h3 className="font-editorial text-xl md:text-2xl font-semibold text-[#0F172A] mt-1">
@@ -506,15 +506,15 @@ export default function RaporPage() {
 
                 {/* Subject Scores Table */}
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse text-sm border border-slate-300">
+                  <table className="w-full text-left border-collapse text-sm border border-stone-300">
                     <thead>
-                      <tr className="bg-[#F4F8FB] border-b border-slate-300 font-bold text-[#0F172A]">
-                        <th className="py-3.5 px-4 border-r border-slate-300">Mata Pelajaran</th>
-                        <th className="py-3.5 px-4 border-r border-slate-300">Kurikulum</th>
-                        <th className="py-3.5 px-4 border-r border-slate-300 text-center">
+                      <tr className="bg-[#F7F6F2] border-b border-stone-300 font-bold text-[#0F172A]">
+                        <th className="py-3.5 px-4 border-r border-stone-300">Mata Pelajaran</th>
+                        <th className="py-3.5 px-4 border-r border-stone-300">Kurikulum</th>
+                        <th className="py-3.5 px-4 border-r border-stone-300 text-center">
                           Nilai
                         </th>
-                        <th className="py-3.5 px-4 border-r border-slate-300 text-center">
+                        <th className="py-3.5 px-4 border-r border-stone-300 text-center">
                           Predikat
                         </th>
                         <th className="py-3.5 px-4">Capaian Kompetensi</th>
@@ -523,10 +523,10 @@ export default function RaporPage() {
                     <tbody className="divide-y divide-slate-200">
                       {activeRapor.subjects.map((sub) => (
                         <tr key={sub.id}>
-                          <td className="py-3.5 px-4 border-r border-slate-200 font-bold text-[#0F172A]">
+                          <td className="py-3.5 px-4 border-r border-stone-200 font-bold text-[#0F172A]">
                             {sub.subjectName}
                           </td>
-                          <td className="py-3.5 px-4 border-r border-slate-200">
+                          <td className="py-3.5 px-4 border-r border-stone-200">
                             <span
                               className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
                                 CURRICULUM_META[sub.curriculum].badgeClass
@@ -535,10 +535,10 @@ export default function RaporPage() {
                               {CURRICULUM_META[sub.curriculum].shortLabel}
                             </span>
                           </td>
-                          <td className="py-3.5 px-4 border-r border-slate-200 text-center font-editorial text-lg font-bold text-[#0072BC] tabular-nums">
+                          <td className="py-3.5 px-4 border-r border-stone-200 text-center font-editorial text-lg font-bold text-[#0072BC] tabular-nums">
                             {sub.score}
                           </td>
-                          <td className="py-3.5 px-4 border-r border-slate-200 text-center font-bold text-[#0F172A]">
+                          <td className="py-3.5 px-4 border-r border-stone-200 text-center font-bold text-[#0F172A]">
                             {sub.predicate}
                           </td>
                           <td className="py-3.5 px-4 text-[#334155] leading-relaxed">
@@ -552,24 +552,24 @@ export default function RaporPage() {
 
                 {/* Attendance Summary + Homeroom Teacher Note */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="p-5 rounded-[8px] bg-[#F4F8FB] border border-slate-300/80 space-y-3">
+                  <div className="p-5 rounded-[8px] bg-[#F7F6F2] border border-stone-200 space-y-3">
                     <h4 className="font-editorial text-lg font-bold text-[#0072BC]">
                       Rekap Kehadiran
                     </h4>
                     <div className="grid grid-cols-3 gap-3 text-center">
-                      <div className="bg-white border border-slate-300/80 rounded-[8px] p-3">
+                      <div className="bg-white border border-stone-200 rounded-[8px] p-3">
                         <div className="font-editorial text-2xl font-bold text-[#0072BC] tabular-nums">
                           {activeRapor.attendancePresent}
                         </div>
                         <div className="text-sm font-semibold text-[#334155]">Hadir</div>
                       </div>
-                      <div className="bg-white border border-slate-300/80 rounded-[8px] p-3">
+                      <div className="bg-white border border-stone-200 rounded-[8px] p-3">
                         <div className="font-editorial text-2xl font-bold text-[#B91C1C] tabular-nums">
                           {activeRapor.attendanceSick}
                         </div>
                         <div className="text-sm font-semibold text-[#334155]">Sakit</div>
                       </div>
-                      <div className="bg-white border border-slate-300/80 rounded-[8px] p-3">
+                      <div className="bg-white border border-stone-200 rounded-[8px] p-3">
                         <div className="font-editorial text-2xl font-bold text-[#0284C7] tabular-nums">
                           {activeRapor.attendancePermit}
                         </div>
@@ -578,7 +578,7 @@ export default function RaporPage() {
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-[8px] bg-[#F4F8FB] border border-slate-300/80 space-y-2">
+                  <div className="p-5 rounded-[8px] bg-[#F7F6F2] border border-stone-200 space-y-2">
                     <h4 className="font-editorial text-lg font-bold text-[#0072BC]">
                       Catatan Wali Kelas
                     </h4>
@@ -590,7 +590,7 @@ export default function RaporPage() {
               </div>
 
               {/* Error Prevention: Send Action at Bottom After Preview */}
-              <div className="no-print px-8 py-5 border-t border-slate-300/80 bg-[#F4F8FB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="no-print px-8 py-5 border-t border-stone-200 bg-[#F7F6F2] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="text-sm font-semibold text-[#334155]">
                   {isPublishedToParent ? (
                     <span className="text-[#0072BC]">
@@ -615,7 +615,7 @@ export default function RaporPage() {
                   }
                   className={`min-h-[44px] px-6 rounded-[8px] text-base font-semibold inline-flex items-center justify-center gap-2 shrink-0 transition-colors ${
                     isPublishedToParent
-                      ? "bg-[#0072BC] hover:bg-[#005A96] text-white"
+                      ? "bg-[#0B2545] hover:bg-[#133863] text-white"
                       : "bg-slate-200 text-[#334155] cursor-not-allowed"
                   }`}
                 >
@@ -635,7 +635,7 @@ export default function RaporPage() {
           onClick={() => setParentModalOpen(false)}
         >
           <div
-            className="animate-bouncy-pop w-full max-w-3xl max-h-[90vh] bg-[#FFFFFF] border border-slate-300 rounded-[12px] overflow-hidden flex flex-col"
+            className=" w-full max-w-3xl max-h-[90vh] bg-[#FFFFFF] border border-stone-300 rounded-[8px] overflow-hidden flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-[#0072BC] text-white px-6 py-4 flex items-center justify-between">
@@ -657,8 +657,8 @@ export default function RaporPage() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-[#F4F8FB]">
-              <div className="bg-white border border-slate-300/80 rounded-[8px] p-5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex-1 overflow-y-auto p-6 space-y-5 bg-[#F7F6F2]">
+              <div className="bg-white border border-stone-200 rounded-[8px] p-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="font-editorial text-xl font-bold text-[#0F172A]">
                     {activeRapor.student.name}
@@ -677,7 +677,7 @@ export default function RaporPage() {
                 {activeRapor.subjects.map((sub) => (
                   <div
                     key={sub.id}
-                    className="bg-white border border-slate-300/80 rounded-[8px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="bg-white border border-stone-200 rounded-[8px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="space-y-1">
                       <div className="font-editorial text-base font-bold text-[#0F172A]">
@@ -692,7 +692,7 @@ export default function RaporPage() {
                 ))}
               </div>
 
-              <div className="bg-white border border-slate-300/80 rounded-[8px] p-5 space-y-2">
+              <div className="bg-white border border-stone-200 rounded-[8px] p-5 space-y-2">
                 <div className="font-editorial text-base font-bold text-[#0072BC]">
                   Catatan Wali Kelas ({activeRapor.student.waliKelasName})
                 </div>

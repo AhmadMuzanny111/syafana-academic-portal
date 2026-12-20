@@ -224,7 +224,7 @@ export default function PublicCalendarPage() {
         </div>
 
         {/* Filters + View Mode Switcher */}
-        <div className="bg-[#FFFFFF] border border-slate-200 rounded-[12px] p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
             <div className="relative">
               <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-3.5" />
@@ -234,7 +234,7 @@ export default function PublicCalendarPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari agenda..."
-                className="w-full min-h-[44px] pl-10 pr-3 text-sm border border-slate-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
+                className="w-full min-h-[44px] pl-10 pr-3 text-sm border border-stone-300 rounded-[8px] focus:outline-none focus:border-[#0072BC]"
               />
             </div>
 
@@ -242,7 +242,7 @@ export default function PublicCalendarPage() {
               aria-label="Filter Kurikulum"
               value={curriculum}
               onChange={(e) => setCurriculum(e.target.value)}
-              className="min-h-[44px] px-3 text-sm font-medium border border-slate-300 rounded-[8px] bg-[#FFFFFF]"
+              className="min-h-[44px] px-3 text-sm font-medium border border-stone-300 rounded-[8px] bg-[#FFFFFF]"
             >
               <option value="">Semua Kurikulum</option>
               <option value="NASIONAL">Nasional</option>
@@ -254,7 +254,7 @@ export default function PublicCalendarPage() {
               aria-label="Filter Jenjang"
               value={grade}
               onChange={(e) => setGrade(e.target.value)}
-              className="min-h-[44px] px-3 text-sm font-medium border border-slate-300 rounded-[8px] bg-[#FFFFFF]"
+              className="min-h-[44px] px-3 text-sm font-medium border border-stone-300 rounded-[8px] bg-[#FFFFFF]"
             >
               <option value="">Semua Jenjang</option>
               <option value="GRADE_7">Kelas 7</option>
@@ -266,14 +266,14 @@ export default function PublicCalendarPage() {
           <div
             role="group"
             aria-label="Mode Tampilan Kalender"
-            className="inline-flex rounded-[8px] bg-[#EEF2F6] p-1 border border-slate-200 shrink-0 self-start lg:self-auto"
+            className="inline-flex rounded-[8px] bg-[#EEF2F6] p-1 border border-stone-200 shrink-0 self-start lg:self-auto"
           >
             <button
               type="button"
               onClick={() => setViewMode("calendar")}
               className={`min-h-[38px] px-3.5 rounded-[6px] text-sm font-semibold inline-flex items-center gap-1.5 transition-colors ${
                 viewMode === "calendar"
-                  ? "bg-[#004A87] text-white shadow-xs"
+                  ? "bg-[#0B2545] text-white shadow-xs"
                   : "text-[#475569] hover:text-[#0F172A]"
               }`}
             >
@@ -285,7 +285,7 @@ export default function PublicCalendarPage() {
               onClick={() => setViewMode("list")}
               className={`min-h-[38px] px-3.5 rounded-[6px] text-sm font-semibold inline-flex items-center gap-1.5 transition-colors ${
                 viewMode === "list"
-                  ? "bg-[#004A87] text-white shadow-xs"
+                  ? "bg-[#0B2545] text-white shadow-xs"
                   : "text-[#475569] hover:text-[#0F172A]"
               }`}
             >
@@ -301,7 +301,7 @@ export default function PublicCalendarPage() {
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="bg-[#FFFFFF] border border-slate-200 rounded-[12px] p-5 flex items-center gap-4 animate-pulse"
+                className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-5 flex items-center gap-4 animate-pulse"
               >
                 <div className="w-16 h-16 rounded-[8px] bg-slate-200 shrink-0" />
                 <div className="flex-1 space-y-2.5">
@@ -312,10 +312,10 @@ export default function PublicCalendarPage() {
             ))}
           </div>
         ) : viewMode === "calendar" ? (
-          <div className="bg-[#FFFFFF] border border-slate-200 rounded-[14px] shadow-sm overflow-hidden">
+          <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] shadow-sm overflow-hidden">
             {/* Month & Year Header with Direct Selectors */}
-            <div className="px-5 sm:px-6 py-4 bg-[#F8FAFC] border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#003366] capitalize">
+            <div className="px-5 sm:px-6 py-4 bg-[#F7F6F2] border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#0B2545] capitalize">
                 {monthLabel}
               </h2>
               <div className="flex flex-wrap items-center gap-2">
@@ -328,7 +328,7 @@ export default function PublicCalendarPage() {
                       month: Number(e.target.value),
                     }))
                   }
-                  className="min-h-[40px] px-3 rounded-[8px] border border-slate-300 bg-white text-sm font-semibold text-[#003366] focus:outline-none focus:border-[#0072BC]"
+                  className="min-h-[40px] px-3 rounded-[8px] border border-stone-300 bg-white text-sm font-semibold text-[#0B2545] focus:outline-none focus:border-[#0072BC]"
                 >
                   {MONTH_OPTIONS.map((name, idx) => (
                     <option key={name} value={idx}>
@@ -346,7 +346,7 @@ export default function PublicCalendarPage() {
                       year: Number(e.target.value),
                     }))
                   }
-                  className="min-h-[40px] px-3 rounded-[8px] border border-slate-300 bg-white text-sm font-semibold text-[#003366] tabular-nums focus:outline-none focus:border-[#0072BC]"
+                  className="min-h-[40px] px-3 rounded-[8px] border border-stone-300 bg-white text-sm font-semibold text-[#0B2545] tabular-nums focus:outline-none focus:border-[#0072BC]"
                 >
                   {yearOptions.map((yr) => (
                     <option key={yr} value={yr}>
@@ -360,7 +360,7 @@ export default function PublicCalendarPage() {
                     type="button"
                     aria-label="Bulan sebelumnya"
                     onClick={() => shiftMonth(-1)}
-                    className="btn-bouncy min-w-[40px] min-h-[40px] rounded-[8px] border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-center text-[#003366]"
+                    className=" min-w-[40px] min-h-[40px] rounded-[8px] border border-stone-300 bg-white hover:bg-slate-50 flex items-center justify-center text-[#0B2545]"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -368,7 +368,7 @@ export default function PublicCalendarPage() {
                     type="button"
                     aria-label="Bulan berikutnya"
                     onClick={() => shiftMonth(1)}
-                    className="btn-bouncy min-w-[40px] min-h-[40px] rounded-[8px] border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-center text-[#003366]"
+                    className=" min-w-[40px] min-h-[40px] rounded-[8px] border border-stone-300 bg-white hover:bg-slate-50 flex items-center justify-center text-[#0B2545]"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -377,7 +377,7 @@ export default function PublicCalendarPage() {
             </div>
 
             {/* Weekday Headers */}
-            <div className="grid grid-cols-7 border-b border-slate-200 bg-[#F8FAFC]">
+            <div className="grid grid-cols-7 border-b border-stone-200 bg-[#F7F6F2]">
               {WEEKDAY_HEADERS.map((wd) => (
                 <div
                   key={wd}
@@ -392,7 +392,7 @@ export default function PublicCalendarPage() {
             <div className="grid grid-cols-7 divide-x divide-y divide-slate-200">
               {monthCells.map((cell, idx) => {
                 if (!cell.day || !cell.dateKey) {
-                  return <div key={`empty-${idx}`} className="min-h-[84px] sm:min-h-[112px] bg-[#F8FAFC]/60" />;
+                  return <div key={`empty-${idx}`} className="min-h-[84px] sm:min-h-[112px] bg-[#F7F6F2]/60" />;
                 }
                 const dayEvents = getEventsForDate(cell.dateKey);
                 return (
@@ -405,7 +405,7 @@ export default function PublicCalendarPage() {
                     <span
                       className={`text-xs sm:text-sm font-bold tabular-nums self-end px-1.5 py-0.5 rounded-md ${
                         dayEvents.length > 0
-                          ? "bg-[#004A87] text-white"
+                          ? "bg-[#0B2545] text-white"
                           : "text-[#475569]"
                       }`}
                     >
@@ -440,7 +440,7 @@ export default function PublicCalendarPage() {
         ) : (
           <div className="space-y-3">
             {events.length === 0 ? (
-              <div className="bg-[#FFFFFF] border border-slate-200 rounded-[12px] p-12 text-center text-base text-[#475569]">
+              <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] p-12 text-center text-base text-[#475569]">
                 Belum ada agenda resmi terdaftar.
               </div>
             ) : (
@@ -457,11 +457,11 @@ export default function PublicCalendarPage() {
                     key={ev.id}
                     type="button"
                     onClick={() => setSelectedEvent(ev)}
-                    className="card-bouncy w-full text-left bg-[#FFFFFF] border border-slate-200 hover:border-[#0072BC] shadow-sm rounded-[12px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer"
+                    className=" w-full text-left bg-[#FFFFFF] border border-stone-200 hover:border-[#0072BC] shadow-sm rounded-[8px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer"
                   >
                     <div className="flex items-center gap-4 min-w-0">
-                      <div className="w-14 sm:w-16 rounded-[8px] bg-[#F8FAFC] border border-slate-200 overflow-hidden shadow-xs shrink-0 text-center">
-                        <div className="bg-[#004A87] text-white text-[11px] font-bold uppercase py-0.5 tracking-wider">
+                      <div className="w-14 sm:w-16 rounded-[8px] bg-[#F7F6F2] border border-stone-200 overflow-hidden shadow-xs shrink-0 text-center">
+                        <div className="bg-[#0B2545] text-white text-[11px] font-bold uppercase py-0.5 tracking-wider">
                           {monthShort}
                         </div>
                         <div className="py-1.5 font-editorial text-xl sm:text-2xl font-bold text-[#0F172A] leading-none tabular-nums">
@@ -489,7 +489,7 @@ export default function PublicCalendarPage() {
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-2 text-sm font-bold text-[#004A87] shrink-0 bg-[#E0F2FE] px-4 py-2 rounded-full border border-[#38A3E2] self-start sm:self-center">
+                    <div className="inline-flex items-center gap-2 text-sm font-bold text-[#0B2545] shrink-0 bg-[#E0F2FE] px-4 py-2 rounded-full border border-[#38A3E2] self-start sm:self-center">
                       <Calendar className="w-4 h-4 text-[#0072BC]" />
                       <span>{formatNaturalDate(ev.startDate)}</span>
                       <ChevronRight className="w-4 h-4 text-[#0072BC]" />
@@ -509,7 +509,7 @@ export default function PublicCalendarPage() {
           onClick={() => setSelectedEvent(null)}
         >
           <div
-            className="animate-bouncy-pop w-full max-w-xl bg-[#FFFFFF] border border-stone-200 rounded-[12px] overflow-hidden shadow-2xl"
+            className=" w-full max-w-xl bg-[#FFFFFF] border border-stone-200 rounded-[8px] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-6 py-5 bg-[#0B2545] text-white flex items-start justify-between gap-4">
