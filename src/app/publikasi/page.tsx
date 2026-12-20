@@ -140,7 +140,7 @@ export default function PublikasiPage() {
                 <div className="text-sm text-[#334155]">Penanggung Jawab: {d.picName}</div>
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <span
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full whitespace-nowrap shrink-0 text-xs font-bold ${
                       d.status === "DIKONFIRMASI"
                         ? "bg-[#0072BC] text-white"
                         : d.status === "TERKIRIM"
@@ -186,7 +186,7 @@ export default function PublikasiPage() {
                     <td className="py-3.5 px-4 text-[#334155]">{d.picName}</td>
                     <td className="py-3.5 px-4">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full whitespace-nowrap shrink-0 text-xs font-bold ${
                           d.status === "DIKONFIRMASI"
                             ? "bg-[#0072BC] text-white"
                             : d.status === "TERKIRIM"
@@ -334,7 +334,7 @@ export default function PublikasiPage() {
                   </p>
                   <p className="text-sm text-[#334155] mt-0.5">{arc._count.events} Agenda</p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-[#0072BC] text-white text-xs font-bold">
+                <span className="px-3 py-1 rounded-full whitespace-nowrap shrink-0 bg-[#0072BC] text-white text-xs font-bold">
                   {formatHumanLabel(arc.status)}
                 </span>
               </div>

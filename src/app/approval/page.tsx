@@ -135,10 +135,10 @@ export default function ApprovalPage() {
           </h1>
           {academicYear && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3.5 py-1.5 rounded-full bg-[#0072BC] text-white text-sm font-bold">
+              <span className="px-3.5 py-1.5 rounded-full whitespace-nowrap shrink-0 bg-[#0072BC] text-white text-sm font-bold">
                 Tahun Ajaran {academicYear.code}
               </span>
-              <span className="px-3.5 py-1.5 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-[#0B2545] text-sm font-bold">
+              <span className="px-3.5 py-1.5 rounded-full whitespace-nowrap shrink-0 bg-[#E0F2FE] border border-[#38A3E2] text-[#0B2545] text-sm font-bold">
                 {formatHumanLabel(academicYear.status)}
               </span>
             </div>
@@ -329,7 +329,7 @@ export default function ApprovalPage() {
                 className=" p-4 space-y-2.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#0072BC] text-white text-xs font-semibold">
+                  <span className="inline-block px-3 py-1 rounded-full whitespace-nowrap shrink-0 bg-[#0072BC] text-white text-xs font-semibold">
                     {formatHumanLabel(log.action)}
                   </span>
                   <span className="text-xs font-medium text-[#334155]">
@@ -385,7 +385,7 @@ export default function ApprovalPage() {
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
-                      <span className="inline-block px-3 py-1 rounded-full bg-[#0072BC] text-white text-xs font-semibold">
+                      <span className="inline-block px-3 py-1 rounded-full whitespace-nowrap shrink-0 bg-[#0072BC] text-white text-xs font-semibold">
                         {formatHumanLabel(log.action)}
                       </span>
                     </td>

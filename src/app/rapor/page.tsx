@@ -192,7 +192,7 @@ export default function RaporPage() {
             Rapor Hasil Belajar
           </h1>
           {actor && (
-            <span className="px-4 py-1.5 rounded-full bg-[#0072BC] text-white text-sm font-semibold">
+            <span className="px-4 py-1.5 rounded-full whitespace-nowrap shrink-0 bg-[#0072BC] text-white text-sm font-semibold">
               {formatHumanLabel(actor.role)}
             </span>
           )}
@@ -258,7 +258,7 @@ export default function RaporPage() {
                   <div className="text-sm text-[#334155] mt-1">
                     Kelas {rc.student.className} — NIS {rc.student.nis}
                   </div>
-                  <div className="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-[#0072BC] text-white text-xs font-semibold">
+                  <div className="mt-2 inline-block px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0 bg-[#0072BC] text-white text-xs font-semibold">
                     {formatHumanLabel(rc.status)}
                   </div>
                 </button>
@@ -280,7 +280,7 @@ export default function RaporPage() {
                 </span>
               </div>
 
-              <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-slate-200 rounded-full whitespace-nowrap shrink-0 overflow-hidden">
                 <div
                   className="h-full bg-[#0072BC] transition-all duration-300"
                   style={{
@@ -390,7 +390,7 @@ export default function RaporPage() {
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
                             <span
-                              className={`px-3 py-0.5 text-xs font-bold rounded-full ${
+                              className={`px-3 py-0.5 text-xs font-bold rounded-full whitespace-nowrap shrink-0 ${
                                 CURRICULUM_META[sub.curriculum].badgeClass
                               }`}
                             >
@@ -492,7 +492,7 @@ export default function RaporPage() {
                     </p>
                   </div>
                   <div className="sm:text-right space-y-1">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0072BC] text-white text-xs font-bold">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full whitespace-nowrap shrink-0 bg-[#0072BC] text-white text-xs font-bold">
                       {activeRapor.status !== "DITERBITKAN_ORTU" && (
                         <Lock className="w-3.5 h-3.5" />
                       )}
@@ -528,7 +528,7 @@ export default function RaporPage() {
                           </td>
                           <td className="py-3.5 px-4 border-r border-stone-200">
                             <span
-                              className={`px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                              className={`px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0 text-xs font-bold ${
                                 CURRICULUM_META[sub.curriculum].badgeClass
                               }`}
                             >
@@ -668,7 +668,7 @@ export default function RaporPage() {
                     {activeRapor.semester} {activeRapor.academicYear.code}
                   </div>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-[#0072BC] text-white text-xs font-bold">
+                <span className="px-3 py-1 rounded-full whitespace-nowrap shrink-0 bg-[#0072BC] text-white text-xs font-bold">
                   {formatHumanLabel(activeRapor.status)}
                 </span>
               </div>
@@ -685,7 +685,7 @@ export default function RaporPage() {
                       </div>
                       <p className="text-sm text-[#334155]">{sub.competencyNote}</p>
                     </div>
-                    <div className="px-4 py-1.5 rounded-full bg-[#0072BC] text-white font-editorial text-lg font-bold shrink-0">
+                    <div className="px-4 py-1.5 rounded-full whitespace-nowrap shrink-0 bg-[#0072BC] text-white font-editorial text-lg font-bold shrink-0">
                       {sub.score} ({sub.predicate})
                     </div>
                   </div>

@@ -139,7 +139,7 @@ export default function ReviewPage() {
           <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#0B2545]">
             Tinjauan & Masukan
           </h1>
-          <span className="px-3.5 py-1.5 rounded-full bg-[#0072BC] text-white text-sm font-bold">
+          <span className="px-3.5 py-1.5 rounded-full whitespace-nowrap shrink-0 bg-[#0072BC] text-white text-sm font-bold">
             {threads.length} Utas
           </span>
         </div>
@@ -220,7 +220,7 @@ export default function ReviewPage() {
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2.5">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full whitespace-nowrap shrink-0 text-xs font-bold ${
                           t.status === "RESOLVED"
                             ? "bg-[#0072BC] text-white"
                             : "bg-[#B91C1C] text-white"

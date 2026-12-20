@@ -337,7 +337,7 @@ export default function KalenderWorkspacePage() {
             {academicYear && (
               <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#334155]">
                 <span>{academicYear.label}</span>
-                <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#0B2545] text-[0.8125rem] font-bold">
+                <span className="px-2.5 py-0.5 rounded-full whitespace-nowrap shrink-0 bg-[#E0F2FE] text-[#0B2545] text-[0.8125rem] font-bold">
                   {formatHumanLabel(academicYear.status)}
                 </span>
               </div>
@@ -654,7 +654,7 @@ export default function KalenderWorkspacePage() {
                     >
                       <div className="flex flex-wrap items-center gap-2.5">
                         <span
-                          className={`px-3 py-1 text-xs font-bold rounded-full ${
+                          className={`px-3 py-1 text-xs font-bold rounded-full whitespace-nowrap shrink-0 ${
                             CURRICULUM_META[ev.curriculum].badgeClass
                           }`}
                         >
@@ -703,13 +703,13 @@ export default function KalenderWorkspacePage() {
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`px-3 py-1 text-xs font-bold rounded-full ${
+                        className={`px-3 py-1 text-xs font-bold rounded-full whitespace-nowrap shrink-0 ${
                           CURRICULUM_META[ev.curriculum].badgeClass
                         }`}
                       >
                         {CURRICULUM_META[ev.curriculum].shortLabel}
                       </span>
-                      <span className="px-3 py-1 text-xs font-semibold rounded-full bg-slate-100 text-[#0F172A]">
+                      <span className="px-3 py-1 text-xs font-semibold rounded-full whitespace-nowrap shrink-0 bg-slate-100 text-[#0F172A]">
                         {formatHumanLabel(ev.grade)}
                       </span>
                       <span className="text-sm text-[#334155]">
