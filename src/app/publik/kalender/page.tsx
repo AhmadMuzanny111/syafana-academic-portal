@@ -206,15 +206,19 @@ export default function PublicCalendarPage() {
         {/* Editorial Page Title — Unified with Home Theme */}
         <div className="border-b border-stone-300/90 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
-              Syafana Islamic School, Portal Publik
+            <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC] flex items-center gap-2.5">
+              <span>Syafana Islamic School</span>
+              <span aria-hidden="true" className="w-px h-3 bg-stone-300" />
+              <span>Portal Publik</span>
             </div>
             <h1 className="font-editorial text-3xl sm:text-4xl font-bold text-[#0B2545] tracking-tight mt-1">
               Kalender Akademik Resmi
             </h1>
             {academicYear && (
-              <p className="text-sm text-[#475569] mt-1.5">
-                {academicYear.label} (Disetujui Yayasan)
+              <p className="text-sm text-[#475569] mt-1.5 flex items-center gap-2.5">
+                <span>{academicYear.label}</span>
+                <span aria-hidden="true" className="w-px h-3.5 bg-stone-300" />
+                <span>Disetujui Yayasan</span>
               </p>
             )}
           </div>

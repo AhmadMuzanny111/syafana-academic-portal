@@ -161,9 +161,16 @@ export default function DashboardOverviewPage() {
           {/* Open Asymmetric Editorial Hero */}
           <section className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
             <div className="lg:col-span-7 space-y-6 min-w-0">
-              <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
-                Syafana Islamic School, Secondary BSD
-                {academicYearLabel ? ` (${academicYearLabel})` : ""}
+              <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC] flex flex-wrap items-center gap-2.5">
+                <span>Syafana Islamic School</span>
+                <span aria-hidden="true" className="w-px h-3 bg-stone-300" />
+                <span>Secondary BSD</span>
+                {academicYearLabel && (
+                  <>
+                    <span aria-hidden="true" className="w-px h-3 bg-stone-300" />
+                    <span>{academicYearLabel}</span>
+                  </>
+                )}
               </div>
 
               <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[3.15rem] font-bold leading-[1.12] text-[#0B2545] tracking-tight">
@@ -203,8 +210,10 @@ export default function DashboardOverviewPage() {
                   priority
                 />
               </div>
-              <p className="text-xs text-[#64748B] mt-2.5">
-                Kampus Secondary BSD, Jl. Lengkong Kyai, Pagedangan, Tangerang
+              <p className="text-xs text-[#64748B] mt-2.5 flex items-center gap-2">
+                <span className="font-medium text-[#475569]">Kampus Secondary BSD</span>
+                <span aria-hidden="true" className="w-px h-3 bg-stone-300" />
+                <span>Jl. Lengkong Kyai, Pagedangan, Tangerang</span>
               </p>
             </div>
           </section>
@@ -317,11 +326,11 @@ export default function DashboardOverviewPage() {
                         <h3 className="font-editorial text-base sm:text-lg font-semibold text-[#141B24] group-hover:text-[#0072BC] transition-colors">
                           {sanitizeHumanText(ev.title)}
                         </h3>
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
+                        <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#64748B]">
                           <span className="font-semibold text-[#0072BC]">
                             {CURRICULUM_META[ev.curriculum].shortLabel}
                           </span>
-                          <span className="text-stone-300">/</span>
+                          <span aria-hidden="true" className="w-px h-3 bg-stone-300" />
                           <span>{formatHumanLabel(ev.campus)}</span>
                         </div>
                       </div>
@@ -400,9 +409,14 @@ export default function DashboardOverviewPage() {
           {/* Calm Editorial Workspace Header */}
           <div className="border-b border-stone-300/90 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5 min-w-0">
-              <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
-                {actor ? formatHumanLabel(actor.role) : "Portal Internal"}
-                {academicYearLabel ? ` (${academicYearLabel})` : ""}
+              <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC] flex flex-wrap items-center gap-2.5">
+                <span>{actor ? formatHumanLabel(actor.role) : "Portal Internal"}</span>
+                {academicYearLabel && (
+                  <>
+                    <span aria-hidden="true" className="w-px h-3 bg-stone-300" />
+                    <span>{academicYearLabel}</span>
+                  </>
+                )}
               </div>
               <h1 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug text-[#0B2545] tracking-tight">
                 Selamat Datang{actor?.name ? `, ${actor.name}` : ""}
@@ -611,15 +625,15 @@ export default function DashboardOverviewPage() {
                         className="group w-full text-left py-4 flex items-baseline justify-between gap-4 hover:bg-[#F7F6F2]/60 px-2 -mx-2 rounded-[6px] transition-colors cursor-pointer"
                       >
                         <div className="min-w-0 flex-1 space-y-1">
-                          <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
+                          <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#64748B]">
                             <span className="font-semibold text-[#0B2545] tabular-nums">
                               {formatNaturalDate(ev.startDate)}
                             </span>
-                            <span className="text-stone-300">/</span>
+                            <span aria-hidden="true" className="w-px h-3 bg-stone-300" />
                             <span className="font-semibold text-[#0072BC]">
                               {CURRICULUM_META[ev.curriculum].shortLabel}
                             </span>
-                            <span className="text-stone-300">/</span>
+                            <span aria-hidden="true" className="w-px h-3 bg-stone-300" />
                             <span>{formatHumanLabel(ev.campus)}</span>
                           </div>
                           <h3 className="font-editorial text-base font-semibold text-[#141B24] group-hover:text-[#0072BC] transition-colors line-clamp-2">

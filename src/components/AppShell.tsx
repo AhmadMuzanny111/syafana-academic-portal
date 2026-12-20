@@ -128,7 +128,7 @@ export function AppShell({
                 Syafana Academic Portal
               </div>
               <div className="hidden sm:block text-[11px] text-slate-300 tracking-wide">
-                Secondary BSD, Islamic School
+                Secondary BSD
               </div>
             </div>
           </Link>
@@ -240,8 +240,10 @@ export function AppShell({
 
       <footer className="no-print border-t border-slate-200 bg-[#FFFFFF] mt-12">
         <div className="max-w-7xl mx-auto px-4 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-[#475569]">
-          <div className="font-medium text-[#003366]">
-            Syafana Islamic School, Secondary BSD
+          <div className="font-medium text-[#003366] flex items-center gap-2.5">
+            <span>Syafana Islamic School</span>
+            <span aria-hidden="true" className="w-px h-3.5 bg-stone-300" />
+            <span className="text-[#64748B] font-normal">Secondary BSD</span>
           </div>
           <div className="flex items-center gap-6">
             <Link href="/publik/kalender" className="hover:text-[#0072BC] font-medium">
