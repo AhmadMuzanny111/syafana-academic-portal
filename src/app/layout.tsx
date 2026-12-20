@@ -15,7 +15,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Syafana Academic Portal — Secondary BSD (TA 2026/2027)",
+  title: "Syafana Academic Portal — Secondary BSD",
   description:
     "Portal Akademik Terpadu Syafana Islamic School Secondary BSD untuk Kalender Akademik dan Rapor Hasil Belajar.",
 };
