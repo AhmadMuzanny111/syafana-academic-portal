@@ -159,10 +159,16 @@ export default function PublicCalendarPage() {
   const monthCells = getMonthDays(activeMonth.year, activeMonth.month);
 
   function getEventsForDate(dateKey: string): PublicEvent[] {
+    const dayOfWeek = new Date(`${dateKey}T00:00:00Z`).getUTCDay();
+    const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+
     return events.filter((ev) => {
       const startKey = ev.startDate.slice(0, 10);
       const endKey = ev.endDate.slice(0, 10);
-      return dateKey >= startKey && dateKey <= endKey;
+      if (dateKey < startKey || dateKey > endKey) return false;
+      // Skip weekend cells for multi-day school-week spans
+      if (isWeekend && startKey !== endKey) return false;
+      return true;
     });
   }
 

@@ -51,13 +51,13 @@ function LoginFormContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#002850] via-[#003E78] to-[#005A96] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#0B2545] flex items-center justify-center p-4">
       <div
         className={`w-full ${
           isDemoLoginEnabled
             ? "max-w-4xl grid grid-cols-1 md:grid-cols-2"
             : "max-w-md"
-        } bg-[#FFFFFF] border border-white/20 rounded-[14px] overflow-hidden shadow-2xl`}
+        } bg-[#FFFFFF] border border-white/15 rounded-[12px] overflow-hidden shadow-2xl`}
       >
         {/* Left: Login Form */}
         <div
@@ -65,7 +65,7 @@ function LoginFormContent() {
             isDemoLoginEnabled ? "border-b md:border-b-0 md:border-r border-slate-200" : ""
           }`}
         >
-          <div className="h-1.5 w-full bg-gradient-to-r from-[#0072BC] via-[#38A3E2] to-[#F59E0B]" />
+          <div className="h-1 w-full bg-[#0072BC]" />
           <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
           <div>
             <div className="mb-6 pb-4 border-b border-slate-200 text-center">
