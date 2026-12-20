@@ -162,8 +162,8 @@ export default function DashboardOverviewPage() {
           <section className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
             <div className="lg:col-span-7 space-y-6 min-w-0">
               <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
-                Syafana Islamic School • Secondary BSD
-                {academicYearLabel ? ` — ${academicYearLabel}` : ""}
+                Syafana Islamic School, Secondary BSD
+                {academicYearLabel ? ` (${academicYearLabel})` : ""}
               </div>
 
               <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[3.15rem] font-bold leading-[1.12] text-[#0B2545] tracking-tight">
@@ -204,7 +204,7 @@ export default function DashboardOverviewPage() {
                 />
               </div>
               <p className="text-xs text-[#64748B] mt-2.5">
-                Kampus Secondary BSD — Jl. Lengkong Kyai, Pagedangan, Tangerang
+                Kampus Secondary BSD, Jl. Lengkong Kyai, Pagedangan, Tangerang
               </p>
             </div>
           </section>
@@ -321,7 +321,7 @@ export default function DashboardOverviewPage() {
                           <span className="font-semibold text-[#0072BC]">
                             {CURRICULUM_META[ev.curriculum].shortLabel}
                           </span>
-                          <span>•</span>
+                          <span className="text-stone-300">/</span>
                           <span>{formatHumanLabel(ev.campus)}</span>
                         </div>
                       </div>
@@ -352,7 +352,7 @@ export default function DashboardOverviewPage() {
                       Jenjang &amp; Program
                     </dt>
                     <dd className="text-[#141B24] mt-0.5">
-                      Lower Secondary (Kelas 7 – 9) • Nasional, Cambridge &amp; Al-Azhar
+                      Lower Secondary (Kelas 7–9): Nasional, Cambridge, dan Al-Azhar
                     </dd>
                   </div>
                   <div>
@@ -360,7 +360,7 @@ export default function DashboardOverviewPage() {
                       Front Office
                     </dt>
                     <dd className="text-[#141B24] mt-0.5">
-                      +62 819-3043-7474 • syafana.sch.id
+                      +62 819-3043-7474 | syafana.sch.id
                     </dd>
                   </div>
                 </dl>
@@ -402,7 +402,7 @@ export default function DashboardOverviewPage() {
             <div className="space-y-1.5 min-w-0">
               <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
                 {actor ? formatHumanLabel(actor.role) : "Portal Internal"}
-                {academicYearLabel ? ` • ${academicYearLabel}` : ""}
+                {academicYearLabel ? ` (${academicYearLabel})` : ""}
               </div>
               <h1 className="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug text-[#0B2545] tracking-tight">
                 Selamat Datang{actor?.name ? `, ${actor.name}` : ""}
@@ -615,11 +615,11 @@ export default function DashboardOverviewPage() {
                             <span className="font-semibold text-[#0B2545] tabular-nums">
                               {formatNaturalDate(ev.startDate)}
                             </span>
-                            <span>•</span>
+                            <span className="text-stone-300">/</span>
                             <span className="font-semibold text-[#0072BC]">
                               {CURRICULUM_META[ev.curriculum].shortLabel}
                             </span>
-                            <span>•</span>
+                            <span className="text-stone-300">/</span>
                             <span>{formatHumanLabel(ev.campus)}</span>
                           </div>
                           <h3 className="font-editorial text-base font-semibold text-[#141B24] group-hover:text-[#0072BC] transition-colors line-clamp-2">

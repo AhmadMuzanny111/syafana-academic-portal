@@ -207,14 +207,14 @@ export default function PublicCalendarPage() {
         <div className="border-b border-stone-300/90 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
-              Syafana Islamic School • Portal Publik
+              Syafana Islamic School, Portal Publik
             </div>
             <h1 className="font-editorial text-3xl sm:text-4xl font-bold text-[#0B2545] tracking-tight mt-1">
               Kalender Akademik Resmi
             </h1>
             {academicYear && (
               <p className="text-sm text-[#475569] mt-1.5">
-                {academicYear.label} • Disetujui Yayasan
+                {academicYear.label} (Disetujui Yayasan)
               </p>
             )}
           </div>
@@ -519,7 +519,7 @@ export default function PublicCalendarPage() {
                     {CURRICULUM_META[selectedEvent.curriculum].shortLabel}
                   </span>
                   <span className="text-slate-300">
-                    {formatHumanLabel(selectedEvent.grade)} • {formatHumanLabel(selectedEvent.campus)}
+                    {formatHumanLabel(selectedEvent.grade)}, {formatHumanLabel(selectedEvent.campus)}
                   </span>
                 </div>
                 <h2 className="font-editorial text-xl sm:text-2xl font-bold text-white leading-snug">

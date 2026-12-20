@@ -80,7 +80,7 @@ function LoginFormContent() {
                 Masuk ke Portal
               </h1>
               <p className="text-sm text-[#334155] mt-1">
-                Secondary BSD — Portal Akademik Terpadu
+                Secondary BSD | Portal Akademik Terpadu
               </p>
             </div>
 
