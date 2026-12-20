@@ -163,128 +163,110 @@ export default function DashboardOverviewPage() {
       onPendingChange={setPendingApprovalCount}
     >
       {!isAuthenticated ? (
-        /* ================= PUBLIC VIEW (Editorial Showcase & Gateway) ================= */
-        <div className="space-y-10">
-          {/* Split Editorial Hero */}
-          <section className="animate-bouncy-in relative overflow-hidden rounded-[16px] bg-gradient-to-br from-[#002447] via-[#003E78] to-[#005C9E] text-white shadow-lg">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8 p-6 sm:p-10">
-              <div className="lg:col-span-7 space-y-5 min-w-0">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-bold tracking-wide text-[#BAE6FD]">
-                  <span className="w-2 h-2 rounded-full bg-[#F59E0B]" />
-                  <span>
-                    Syafana Islamic School • Secondary BSD
-                    {academicYearLabel ? ` • ${academicYearLabel}` : ""}
-                  </span>
-                </div>
-
-                <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[2.85rem] font-bold leading-[1.15] text-white tracking-tight">
-                  Portal Akademik Terpadu Secondary BSD
-                </h1>
-
-                <p className="text-base sm:text-lg text-[#E0F2FE]/95 leading-relaxed max-w-xl">
-                  Pusat informasi resmi kalender akademik sekolah, penyelarasan tiga kurikulum, serta
-                  layanan akses rapor hasil belajar bagi wali murid dan pendidik.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <Link
-                    href="/publik/kalender"
-                    className="btn-bouncy min-h-[46px] px-5 rounded-[8px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] text-sm sm:text-base font-bold inline-flex items-center gap-2 shadow-sm"
-                  >
-                    <Calendar className="w-4 h-4" />
-                    <span>Lihat Kalender Resmi</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <Link
-                    href="/login"
-                    className="btn-bouncy min-h-[46px] px-5 rounded-[8px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-sm sm:text-base font-semibold inline-flex items-center gap-2"
-                  >
-                    <Lock className="w-4 h-4 text-[#7DD3FC]" />
-                    <span>Masuk Portal</span>
-                  </Link>
-                </div>
+        /* ================= PUBLIC VIEW (Open Editorial & Un-boxed Layout) ================= */
+        <div className="space-y-14 sm:space-y-16 py-2 sm:py-4">
+          {/* Open Asymmetric Editorial Hero */}
+          <section className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
+            <div className="lg:col-span-7 space-y-6 min-w-0">
+              <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
+                Syafana Islamic School • Secondary BSD
+                {academicYearLabel ? ` — ${academicYearLabel}` : ""}
               </div>
 
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] w-full rounded-[12px] overflow-hidden shadow-xl ring-1 ring-white/20">
-                  <Image
-                    src="/images/syafana-campus.jpg"
-                    alt="Lingkungan Kampus Syafana Islamic School Secondary BSD"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                    priority
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#001A33]/85 via-[#001A33]/35 to-transparent p-4">
-                    <p className="text-xs font-semibold text-[#E0F2FE] tracking-wide">
-                      Kampus Secondary BSD • Kelas 7 – 9
-                    </p>
-                  </div>
-                </div>
+              <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[3.15rem] font-bold leading-[1.12] text-[#0B2545] tracking-tight">
+                Portal Akademik Terpadu Secondary BSD
+              </h1>
+
+              <p className="text-base sm:text-[1.1rem] text-[#475569] leading-[1.7] max-w-xl">
+                Akses resmi kalender akademik sekolah, penyelarasan kurikulum Nasional, Cambridge,
+                dan Al-Azhar, serta distribusi rapor hasil belajar siswa.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-1">
+                <Link
+                  href="/publik/kalender"
+                  className="min-h-[46px] px-6 rounded-[6px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-2.5 transition-colors"
+                >
+                  <span>Lihat Kalender Resmi</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/login"
+                  className="min-h-[46px] px-5 rounded-[6px] border border-stone-300 bg-white/70 hover:bg-white text-[#0B2545] text-sm font-semibold inline-flex items-center transition-colors"
+                >
+                  Masuk Portal
+                </Link>
               </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[4/3] w-full rounded-[8px] overflow-hidden shadow-md ring-1 ring-black/5">
+                <Image
+                  src="/images/syafana-campus.jpg"
+                  alt="Gedung Syafana Islamic School Secondary BSD"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <p className="text-xs text-[#64748B] mt-2.5">
+                Kampus Secondary BSD — Jl. Lengkong Kyai, Pagedangan, Tangerang
+              </p>
             </div>
           </section>
 
-          {/* Tiga Pilar Kurikulum — Borderless Editorial Strip */}
-          <section className="bg-[#FFFFFF] rounded-[16px] border border-slate-200/90 shadow-xs overflow-hidden">
-            <div className="px-6 sm:px-8 pt-6 pb-4 border-b border-slate-200/80 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          {/* Tiga Pilar Kurikulum — Open Typographic Grid */}
+          <section className="border-t border-stone-300/90 pt-10 space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#0072BC]">
+                <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
                   Fondasi Pendidikan
-                </span>
-                <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#003366] mt-0.5">
+                </div>
+                <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B2545] mt-1">
                   Tiga Pilar Kurikulum Terintegrasi
                 </h2>
               </div>
-              <p className="text-xs sm:text-sm text-[#64748B]">
+              <p className="text-sm text-[#64748B]">
                 Penyelarasan program Kelas 7 hingga Kelas 9
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
-              <div className="p-6 sm:p-8 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-editorial text-2xl font-bold text-[#0072BC]/40 tabular-nums">
-                    01
-                  </span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#0072BC]" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+              <div className="space-y-2.5">
+                <div className="font-editorial text-2xl font-bold text-[#0072BC]/60 tabular-nums">
+                  01
                 </div>
-                <h3 className="font-editorial text-lg font-bold text-[#003366]">
+                <h3 className="font-editorial text-xl font-bold text-[#0B2545]">
                   Kurikulum Nasional
                 </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
+                <p className="text-sm text-[#475569] leading-[1.7]">
                   Standar kompetensi nasional terpadu dengan asesmen sumatif, proyek penguatan profil
                   pelajar, dan pelaporan rapor berkala.
                 </p>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-editorial text-2xl font-bold text-[#003366]/40 tabular-nums">
-                    02
-                  </span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#003366]" />
+              <div className="space-y-2.5">
+                <div className="font-editorial text-2xl font-bold text-[#0B2545]/45 tabular-nums">
+                  02
                 </div>
-                <h3 className="font-editorial text-lg font-bold text-[#003366]">
+                <h3 className="font-editorial text-xl font-bold text-[#0B2545]">
                   Cambridge International
                 </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
+                <p className="text-sm text-[#475569] leading-[1.7]">
                   Program Cambridge Lower Secondary untuk penguatan literasi sains, matematika, dan
                   bahasa Inggris berstandar global.
                 </p>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <span className="font-editorial text-2xl font-bold text-[#D97706]/50 tabular-nums">
-                    03
-                  </span>
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" />
+              <div className="space-y-2.5">
+                <div className="font-editorial text-2xl font-bold text-[#B45309]/60 tabular-nums">
+                  03
                 </div>
-                <h3 className="font-editorial text-lg font-bold text-[#003366]">
+                <h3 className="font-editorial text-xl font-bold text-[#0B2545]">
                   Ma&apos;had Al-Azhar &amp; Tahfidz
                 </h3>
-                <p className="text-sm text-[#475569] leading-relaxed">
+                <p className="text-sm text-[#475569] leading-[1.7]">
                   Pembinaan tahfidz Al-Qur&apos;an, bahasa Arab, dan dirasah Islamiyah menuju
                   kelulusan berkarakter Qur&apos;ani.
                 </p>
@@ -292,80 +274,63 @@ export default function DashboardOverviewPage() {
             </div>
           </section>
 
-          {/* Public Bottom Split: Vertical Timeline Agenda + Akses Portal */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Agenda Akademik Resmi — Vertical Timeline (7 cols) */}
-            <div className="lg:col-span-7 bg-[#FFFFFF] border border-slate-200 rounded-[16px] shadow-xs p-6 sm:p-8 space-y-6 min-w-0">
-              <div className="flex items-center justify-between gap-2 pb-4 border-b border-slate-200">
+          {/* Open Editorial Split: Jadwal Akademik + Info Kampus */}
+          <div className="border-t border-stone-300/90 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            {/* Agenda Akademik Resmi — Clean Horizontal Rows (7 cols) */}
+            <div className="lg:col-span-7 space-y-5 min-w-0">
+              <div className="flex items-end justify-between gap-4">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#0072BC]">
+                  <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
                     Jadwal Terpublikasi
-                  </span>
-                  <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#003366] mt-0.5">
+                  </div>
+                  <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B2545] mt-1">
                     Agenda Akademik Resmi
                   </h2>
                 </div>
                 <Link
                   href="/publik/kalender"
-                  className="text-sm font-bold text-[#0072BC] hover:text-[#004A87] inline-flex items-center gap-1 shrink-0"
+                  className="text-sm font-semibold text-[#0B2545] hover:text-[#0072BC] underline underline-offset-4 shrink-0"
                 >
-                  <span>Buka Kalender</span>
-                  <ArrowRight className="w-4 h-4" />
+                  Semua agenda
                 </Link>
               </div>
 
               {!dataLoaded ? (
-                <div className="space-y-4">
+                <div className="divide-y divide-stone-200 border-t border-b border-stone-200">
                   {[1, 2, 3].map((n) => (
-                    <div key={n} className="flex items-center gap-4 animate-pulse">
-                      <div className="w-12 h-12 rounded-[8px] bg-slate-200 shrink-0" />
-                      <div className="flex-1 space-y-2">
-                        <div className="h-3.5 w-28 bg-slate-200 rounded-full" />
-                        <div className="h-4 w-3/4 bg-slate-200 rounded" />
-                      </div>
+                    <div key={n} className="py-5 flex items-center gap-6 animate-pulse">
+                      <div className="h-4 w-28 bg-stone-200 rounded shrink-0" />
+                      <div className="h-5 w-2/3 bg-stone-200 rounded" />
                     </div>
                   ))}
                 </div>
               ) : upcomingEvents.length === 0 ? (
-                <p className="text-base font-medium text-[#64748B] py-4">
+                <p className="text-base text-[#64748B] py-6 border-t border-stone-200">
                   Belum ada agenda resmi yang dipublikasikan.
                 </p>
               ) : (
-                <div className="relative border-l-2 border-slate-200 ml-2.5 pl-6 space-y-5">
+                <div className="divide-y divide-stone-200 border-t border-b border-stone-200">
                   {upcomingEvents.map((ev) => (
                     <button
                       key={ev.id}
                       type="button"
                       onClick={() => setSelectedEvent(ev)}
-                      className="group relative w-full text-left block rounded-[10px] p-3 -ml-2 hover:bg-[#F8FAFC] transition-colors cursor-pointer"
+                      className="group w-full text-left py-4 sm:py-5 flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-6 hover:bg-white/60 px-2 -mx-2 rounded-[6px] transition-colors cursor-pointer"
                     >
-                      <span
-                        className="absolute -left-[25px] top-4.5 w-3 h-3 rounded-full ring-4 ring-white"
-                        style={{ backgroundColor: CURRICULUM_META[ev.curriculum].dotColor }}
-                      />
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0 space-y-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-bold text-[#004A87] tabular-nums">
-                              {formatNaturalDate(ev.startDate)}
-                            </span>
-                            <span className="text-slate-300">•</span>
-                            <span
-                              className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                                CURRICULUM_META[ev.curriculum].badgeClass
-                              }`}
-                            >
-                              {CURRICULUM_META[ev.curriculum].shortLabel}
-                            </span>
-                            <span className="text-xs text-[#64748B]">
-                              {formatHumanLabel(ev.campus)}
-                            </span>
-                          </div>
-                          <h3 className="font-editorial text-base sm:text-lg font-semibold text-[#0F172A] group-hover:text-[#0072BC] transition-colors">
-                            {sanitizeHumanText(ev.title)}
-                          </h3>
+                      <div className="sm:w-36 shrink-0 text-xs sm:text-sm font-semibold text-[#475569] tabular-nums">
+                        {formatNaturalDate(ev.startDate)}
+                      </div>
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <h3 className="font-editorial text-base sm:text-lg font-semibold text-[#141B24] group-hover:text-[#0072BC] transition-colors">
+                          {sanitizeHumanText(ev.title)}
+                        </h3>
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
+                          <span className="font-semibold text-[#0072BC]">
+                            {CURRICULUM_META[ev.curriculum].shortLabel}
+                          </span>
+                          <span>•</span>
+                          <span>{formatHumanLabel(ev.campus)}</span>
                         </div>
-                        <ChevronRight className="w-4 h-4 text-[#64748B] group-hover:text-[#0072BC] shrink-0 mt-1" />
                       </div>
                     </button>
                   ))}
@@ -373,84 +338,67 @@ export default function DashboardOverviewPage() {
               )}
             </div>
 
-            {/* Informasi Kampus & Layanan Resmi (5 cols) */}
-            <div className="lg:col-span-5 space-y-5">
-              <div className="bg-[#FFFFFF] border border-slate-200 rounded-[16px] shadow-xs p-6 sm:p-7 space-y-4">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#0072BC]">
-                    Profil Lokasi
-                  </span>
-                  <h3 className="font-editorial text-xl font-bold text-[#003366] mt-0.5">
-                    Kampus Secondary BSD
-                  </h3>
-                </div>
+            {/* Informasi Kampus & FAQ — Subtle Warm Inset (5 cols) */}
+            <aside className="lg:col-span-5 bg-[#EFECE6] rounded-[8px] p-6 sm:p-8 space-y-7">
+              <div className="space-y-4">
+                <h3 className="font-editorial text-xl font-bold text-[#0B2545]">
+                  Kampus Secondary BSD
+                </h3>
 
-                <div className="divide-y divide-slate-100 text-sm">
-                  <div className="py-2.5 flex items-start gap-3">
-                    <MapPin className="w-4 h-4 text-[#0072BC] shrink-0 mt-0.5" />
-                    <div>
-                      <div className="font-semibold text-[#0F172A]">Alamat Kampus</div>
-                      <p className="text-[#475569] leading-relaxed">
-                        Jl. Lengkong Kyai, Lengkong Kulon, Pagedangan, BSD City, Kab. Tangerang
-                      </p>
-                    </div>
+                <dl className="space-y-3.5 text-sm">
+                  <div>
+                    <dt className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                      Alamat
+                    </dt>
+                    <dd className="text-[#141B24] mt-0.5 leading-relaxed">
+                      Jl. Lengkong Kyai, Lengkong Kulon, Pagedangan, BSD City, Kab. Tangerang
+                    </dd>
                   </div>
-
-                  <div className="py-2.5 flex items-start gap-3">
-                    <Building2 className="w-4 h-4 text-[#0072BC] shrink-0 mt-0.5" />
-                    <div>
-                      <div className="font-semibold text-[#0F172A]">Jenjang Pendidikan</div>
-                      <p className="text-[#475569]">
-                        Lower Secondary (Kelas 7 – 9) • Nasional, Cambridge &amp; Al-Azhar
-                      </p>
-                    </div>
+                  <div>
+                    <dt className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                      Jenjang &amp; Program
+                    </dt>
+                    <dd className="text-[#141B24] mt-0.5">
+                      Lower Secondary (Kelas 7 – 9) • Nasional, Cambridge &amp; Al-Azhar
+                    </dd>
                   </div>
-
-                  <div className="py-2.5 flex items-start gap-3">
-                    <Users className="w-4 h-4 text-[#0072BC] shrink-0 mt-0.5" />
-                    <div>
-                      <div className="font-semibold text-[#0F172A]">Layanan Informasi Sekolah</div>
-                      <p className="text-[#475569]">
-                        Front Office: +62 819-3043-7474 • syafana.sch.id
-                      </p>
-                    </div>
+                  <div>
+                    <dt className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                      Front Office
+                    </dt>
+                    <dd className="text-[#141B24] mt-0.5">
+                      +62 819-3043-7474 • syafana.sch.id
+                    </dd>
                   </div>
-                </div>
+                </dl>
               </div>
 
-              <div className="bg-[#FFFFFF] border border-slate-200 rounded-[16px] shadow-xs p-6 sm:p-7 space-y-3.5">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#0072BC]">
-                    Informasi Singkat
-                  </span>
-                  <h3 className="font-editorial text-lg font-bold text-[#003366] mt-0.5">
-                    Pertanyaan Umum
-                  </h3>
-                </div>
-
-                <div className="space-y-3 text-sm">
-                  <div className="border-l-2 border-[#0072BC] pl-3.5 space-y-0.5">
-                    <div className="font-bold text-[#0F172A]">
+              <div className="border-t border-stone-300/80 pt-6 space-y-4">
+                <h3 className="font-editorial text-lg font-bold text-[#0B2545]">
+                  Pertanyaan Umum
+                </h3>
+                <div className="space-y-3.5 text-sm">
+                  <div>
+                    <div className="font-semibold text-[#141B24]">
                       Apakah agenda publik ini sudah resmi?
                     </div>
-                    <p className="text-[#475569] leading-relaxed">
-                      Ya, seluruh kegiatan yang tampil telah melewati verifikasi kurikulum dan
-                      pengesahan Yayasan Syafana.
+                    <p className="text-[#475569] mt-0.5 leading-relaxed">
+                      Ya, seluruh kegiatan telah melewati verifikasi kurikulum dan pengesahan Yayasan
+                      Syafana.
                     </p>
                   </div>
-
-                  <div className="border-l-2 border-[#F59E0B] pl-3.5 space-y-0.5">
-                    <div className="font-bold text-[#0F172A]">
+                  <div>
+                    <div className="font-semibold text-[#141B24]">
                       Bagaimana wali murid melihat rapor?
                     </div>
-                    <p className="text-[#475569] leading-relaxed">
-                      Gunakan akun sekolah melalui tombol Masuk di kanan atas untuk membuka rapor
-                      yang telah disahkan Kepala Sekolah.
+                    <p className="text-[#475569] mt-0.5 leading-relaxed">
+                      Masuk menggunakan akun sekolah melalui tombol Masuk di kanan atas untuk
+                      membuka rapor yang telah disahkan Kepala Sekolah.
                     </p>
                   </div>
                 </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       ) : (

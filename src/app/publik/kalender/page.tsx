@@ -5,17 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowLeft,
-  Building2,
   Calendar,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Clock,
   Download,
   Globe,
   LayoutGrid,
   List,
-  MapPin,
   Search,
   X,
 } from "lucide-react";
@@ -177,10 +174,10 @@ export default function PublicCalendarPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#EEF2F6] text-[#0F172A] overflow-x-clip">
-      {/* Pure White Header with Syafana Blue, Sky & Gold Accent */}
-      <header className="bg-[#FFFFFF] border-b border-slate-200 shadow-xs">
-        <div className="h-1.5 bg-gradient-to-r from-[#0072BC] via-[#38A3E2] to-[#F59E0B]" />
+    <div className="min-h-screen bg-[#F7F6F2] text-[#141B24] overflow-x-clip">
+      {/* Clean Institutional Header */}
+      <header className="bg-[#FFFFFF] border-b border-stone-200">
+        <div className="h-1 bg-[#0B2545]" />
         <div className="max-w-6xl mx-auto px-4 lg:px-8 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
             <div className="py-1 shrink-0">
@@ -476,25 +473,21 @@ export default function PublicCalendarPage() {
       {/* Modal Detail Agenda */}
       {selectedEvent && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setSelectedEvent(null)}
         >
           <div
-            className="animate-bouncy-pop w-full max-w-xl bg-[#FFFFFF] border border-slate-200 rounded-[16px] overflow-hidden shadow-2xl"
+            className="animate-bouncy-pop w-full max-w-xl bg-[#FFFFFF] border border-stone-200 rounded-[12px] overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-1.5 w-full bg-gradient-to-r from-[#0072BC] via-[#38A3E2] to-[#F59E0B]" />
-            <div className="px-6 py-5 bg-gradient-to-br from-[#002850] via-[#004480] to-[#005E9C] text-white flex items-start justify-between gap-4">
-              <div className="space-y-2.5 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 text-xs font-bold rounded-full bg-[#F59E0B] text-[#0F172A]">
+            <div className="px-6 py-5 bg-[#0B2545] text-white flex items-start justify-between gap-4">
+              <div className="space-y-2 min-w-0">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="px-2.5 py-0.5 font-bold rounded-full bg-white text-[#0B2545]">
                     {CURRICULUM_META[selectedEvent.curriculum].shortLabel}
                   </span>
-                  <span className="px-3 py-1 text-xs font-semibold rounded-full bg-white/15 border border-white/25 text-white">
-                    {formatHumanLabel(selectedEvent.grade)}
-                  </span>
-                  <span className="px-3 py-1 text-xs font-semibold rounded-full bg-white/15 border border-white/25 text-[#BAE6FD]">
-                    {formatHumanLabel(selectedEvent.campus)}
+                  <span className="text-slate-300">
+                    {formatHumanLabel(selectedEvent.grade)} • {formatHumanLabel(selectedEvent.campus)}
                   </span>
                 </div>
                 <h2 className="font-editorial text-xl sm:text-2xl font-bold text-white leading-snug">
@@ -506,73 +499,53 @@ export default function PublicCalendarPage() {
                 type="button"
                 aria-label="Tutup detail agenda"
                 onClick={() => setSelectedEvent(null)}
-                className="btn-bouncy min-w-[40px] min-h-[40px] rounded-[10px] border border-white/25 bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0"
+                className="min-w-[38px] min-h-[38px] rounded-[8px] bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0 transition-colors"
               >
-                <X className="w-5 h-5 text-white" />
+                <X className="w-4 h-4 text-white" />
               </button>
             </div>
 
-            <div className="p-6 space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="p-4 rounded-[10px] bg-[#F8FAFC] border border-slate-200/90 flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-[8px] bg-[#0072BC] text-white flex items-center justify-center shrink-0 mt-0.5">
-                    <Calendar className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                      Tanggal &amp; Hari
-                    </div>
-                    <p className="text-sm sm:text-base font-bold text-[#0F172A] mt-0.5">
-                      {formatDayAndDate(selectedEvent.startDate)}
-                    </p>
-                  </div>
+            <div className="p-6 space-y-5">
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                    Tanggal &amp; Hari
+                  </dt>
+                  <dd className="font-semibold text-[#141B24] mt-1">
+                    {formatDayAndDate(selectedEvent.startDate)}
+                  </dd>
                 </div>
 
-                <div className="p-4 rounded-[10px] bg-[#F8FAFC] border border-slate-200/90 flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-[8px] bg-[#003366] text-white flex items-center justify-center shrink-0 mt-0.5">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                      Waktu Pelaksanaan
-                    </div>
-                    <p className="text-sm sm:text-base font-bold text-[#0F172A] mt-0.5 tabular-nums">
-                      {formatTimeRange(selectedEvent.startDate, selectedEvent.endDate)}
-                    </p>
-                  </div>
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                    Waktu Pelaksanaan
+                  </dt>
+                  <dd className="font-semibold text-[#141B24] mt-1 tabular-nums">
+                    {formatTimeRange(selectedEvent.startDate, selectedEvent.endDate)}
+                  </dd>
                 </div>
 
-                <div className="p-4 rounded-[10px] bg-[#F8FAFC] border border-slate-200/90 flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-[8px] bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center shrink-0 mt-0.5">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                      Cabang / Lokasi
-                    </div>
-                    <p className="text-sm sm:text-base font-bold text-[#0F172A] mt-0.5">
-                      {formatHumanLabel(selectedEvent.campus)}
-                    </p>
-                  </div>
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                    Cabang / Lokasi
+                  </dt>
+                  <dd className="font-semibold text-[#141B24] mt-1">
+                    {formatHumanLabel(selectedEvent.campus)}
+                  </dd>
                 </div>
 
-                <div className="p-4 rounded-[10px] bg-[#F8FAFC] border border-slate-200/90 flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-[8px] bg-[#FEF3C7] text-[#B45309] flex items-center justify-center shrink-0 mt-0.5">
-                    <Building2 className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                      Penanggung Jawab
-                    </div>
-                    <p className="text-sm font-bold text-[#0F172A] mt-0.5 leading-snug">
-                      {UNIT_PIC_MAP[selectedEvent.curriculum]}
-                    </p>
-                  </div>
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                    Penanggung Jawab
+                  </dt>
+                  <dd className="font-semibold text-[#141B24] mt-1">
+                    {UNIT_PIC_MAP[selectedEvent.curriculum]}
+                  </dd>
                 </div>
-              </div>
+              </dl>
 
-              <div className="p-4 rounded-[10px] bg-[#F8FAFC] border border-slate-200 border-l-4 border-l-[#0072BC] space-y-1">
-                <div className="text-xs font-bold uppercase tracking-wider text-[#004A87]">
+              <div className="border-t border-stone-200 pt-4 space-y-1">
+                <div className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                   Deskripsi Kegiatan
                 </div>
                 <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
@@ -582,20 +555,20 @@ export default function PublicCalendarPage() {
               </div>
             </div>
 
-            <div className="px-6 py-4 border-t border-slate-200 bg-[#F8FAFC] flex flex-wrap items-center justify-end gap-3">
+            <div className="px-6 py-4 border-t border-stone-200 bg-[#F7F6F2] flex flex-wrap items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setSelectedEvent(null)}
-                className="btn-bouncy min-h-[44px] px-5 rounded-[8px] border border-slate-300 bg-white hover:bg-slate-50 text-[#334155] text-sm font-semibold"
+                className="min-h-[42px] px-4 rounded-[6px] border border-stone-300 bg-white hover:bg-stone-50 text-[#334155] text-sm font-semibold transition-colors"
               >
                 Tutup
               </button>
               <button
                 type="button"
                 onClick={() => downloadEventIcs(selectedEvent)}
-                className="btn-bouncy min-h-[44px] px-5 rounded-[8px] bg-[#004A87] hover:bg-[#003366] text-white text-sm font-semibold inline-flex items-center gap-2 shadow-xs"
+                className="min-h-[42px] px-5 rounded-[6px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
               >
-                <Download className="w-4 h-4 text-[#7DD3FC]" />
+                <Download className="w-4 h-4" />
                 <span>Unduh Pengingat (.ics)</span>
               </button>
             </div>

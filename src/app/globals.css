@@ -6,17 +6,17 @@
 }
 
 :root {
-  --bg-canvas: #EEF2F6;
+  --bg-canvas: #F7F6F2;
   --bg-surface: #FFFFFF;
-  --border-subtle: #CBD5E1;
-  --text-primary: #0F172A;
-  --text-secondary: #334155;
+  --border-subtle: #E2DFD7;
+  --text-primary: #141B24;
+  --text-secondary: #475569;
   --syafana-blue: #0072BC;
   --syafana-blue-hover: #005A96;
-  --syafana-navy: #004A87;
-  --syafana-navy-deep: #002F5D;
+  --syafana-navy: #0B2545;
+  --syafana-navy-deep: #071A30;
   --syafana-sky: #38A3E2;
-  --syafana-gold: #D97706;
+  --syafana-gold: #B45309;
   --syafana-slate: #64748B;
 }
 

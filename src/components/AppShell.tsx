@@ -111,42 +111,40 @@ export function AppShell({
       ];
 
   return (
-    <div className="min-h-screen w-full max-w-full flex flex-col bg-[#EEF2F6] text-[#0F172A] overflow-x-clip">
-      {/* Top Bar — Deep Institutional Navy */}
-      <header className="no-print sticky top-0 z-30 w-full min-w-0 bg-[#003366] shadow-sm">
-        <div className="h-1 w-full bg-gradient-to-r from-[#0072BC] via-[#38A3E2] to-[#F59E0B]" />
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 min-h-[68px] py-2.5 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
-          <Link href="/" className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
+    <div className="min-h-screen w-full max-w-full flex flex-col bg-[#F7F6F2] text-[#141B24] overflow-x-clip">
+      {/* Top Bar — Restrained Institutional Navy */}
+      <header className="no-print sticky top-0 z-30 w-full min-w-0 bg-[#0B2545]">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 min-h-[64px] py-2.5 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+          <Link href="/" className="flex items-center gap-3 min-w-0 flex-1">
             <Image
               src="/images/syafana-logo.jpeg"
               alt="Logo Syafana Islamic School"
-              width={40}
-              height={40}
-              className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-white p-0.5 object-contain shadow-sm ring-2 ring-white/25 shrink-0"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-full bg-white p-0.5 object-contain shrink-0"
             />
             <div className="min-w-0">
-              <div className="font-editorial font-semibold text-sm sm:text-lg leading-tight text-white truncate">
+              <div className="font-editorial font-semibold text-sm sm:text-[1.05rem] leading-tight text-white truncate">
                 Syafana Academic Portal
               </div>
-              <div className="hidden sm:block text-xs text-[#BAE6FD] font-medium tracking-wide">
+              <div className="hidden sm:block text-[11px] text-slate-300 tracking-wide">
                 Secondary BSD • Islamic School
               </div>
             </div>
           </Link>
 
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/publik/kalender"
-              className="btn-bouncy min-h-[40px] sm:min-h-[42px] px-2.5 sm:px-4 inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold rounded-[8px] border border-white/25 bg-white/10 text-white hover:bg-white/20 backdrop-blur-xs"
+              className="min-h-[38px] px-3 sm:px-3.5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium rounded-[6px] text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
             >
-              <Globe className="w-4 h-4 text-[#7DD3FC] shrink-0" />
-              <span>Publik</span>
+              <span>Kalender Publik</span>
             </Link>
 
             {isAuthenticated && actor ? (
               <>
-                <div className="hidden md:inline-flex items-center gap-2 min-h-[42px] px-4 rounded-[8px] bg-[#004A87] border border-[#38A3E2]/40 text-sm font-semibold text-white">
-                  <UserCheck className="w-4 h-4 shrink-0 text-[#7DD3FC]" />
+                <div className="hidden md:inline-flex items-center gap-2 min-h-[38px] px-3.5 rounded-[6px] bg-white/10 text-xs font-semibold text-white">
+                  <UserCheck className="w-3.5 h-3.5 shrink-0 text-slate-300" />
                   <span>{formatHumanLabel(actor.role)}</span>
                 </div>
 
@@ -154,67 +152,45 @@ export function AppShell({
                   type="button"
                   onClick={handleSignOut}
                   aria-label="Keluar dari Portal"
-                  className="btn-bouncy min-h-[40px] sm:min-h-[42px] px-2.5 sm:px-4 inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold rounded-[8px] bg-white text-[#003366] hover:bg-[#E0F2FE] transition-colors"
+                  className="min-h-[38px] px-3 sm:px-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold rounded-[6px] bg-white text-[#0B2545] hover:bg-slate-100 transition-colors"
                 >
-                  <LogOut className="w-4 h-4 text-[#004A87] shrink-0" />
+                  <LogOut className="w-3.5 h-3.5 shrink-0" />
                   <span>Keluar</span>
                 </button>
               </>
             ) : (
               <Link
                 href="/login"
-                className="btn-bouncy min-h-[40px] sm:min-h-[42px] px-3 sm:px-5 inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold rounded-[8px] bg-[#F59E0B] hover:bg-[#D97706] text-[#0F172A] shadow-xs"
+                className="min-h-[38px] px-3.5 sm:px-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold rounded-[6px] bg-white text-[#0B2545] hover:bg-slate-100 transition-colors"
               >
-                <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>Masuk</span>
               </Link>
             )}
           </div>
         </div>
 
-        {/* Horizontal Top-Navigation Bar */}
-        <div className="w-full min-w-0 border-t border-white/10 border-b border-b-slate-200 bg-[#FFFFFF]">
+        {/* Clean Underline Sub-Navigation Bar */}
+        <div className="w-full min-w-0 border-b border-stone-200 bg-[#FFFFFF]">
           <nav
             aria-label="Menu Utama"
-            className="no-scrollbar w-full max-w-7xl mx-auto px-4 lg:px-8 py-2 flex items-center gap-1.5 sm:gap-2 overflow-x-auto"
+            className="no-scrollbar w-full max-w-7xl mx-auto px-4 lg:px-8 flex items-center gap-5 sm:gap-7 overflow-x-auto"
           >
             {navItems.map((item) => {
-              const Icon = item.icon;
               const isActive =
                 item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-              const requiresAuth =
-                !isAuthenticated &&
-                INTERNAL_ROUTES.some((p) => item.href.startsWith(p));
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`btn-bouncy min-h-[40px] sm:min-h-[42px] px-3.5 sm:px-4 inline-flex items-center gap-2 rounded-[8px] text-sm font-semibold whitespace-nowrap shrink-0 ${
+                  className={`min-h-[44px] py-2.5 inline-flex items-center gap-2 text-sm font-semibold whitespace-nowrap shrink-0 border-b-2 transition-colors ${
                     isActive
-                      ? "bg-[#004A87] text-white shadow-xs"
-                      : "text-[#334155] hover:bg-[#EEF2F6] hover:text-[#003366]"
+                      ? "border-[#0B2545] text-[#0B2545]"
+                      : "border-transparent text-[#64748B] hover:text-[#141B24]"
                   }`}
                 >
-                  <Icon
-                    className={`w-4 h-4 shrink-0 ${
-                      isActive ? "text-[#7DD3FC]" : "text-[#64748B]"
-                    }`}
-                  />
                   <span>{item.label}</span>
-                  {requiresAuth && (
-                    <Lock
-                      className="w-3.5 h-3.5 shrink-0 text-[#64748B]/80"
-                      aria-label="Memerlukan login"
-                    />
-                  )}
                   {item.badge > 0 && (
-                    <span
-                      className={`px-2 py-0.5 rounded-full text-xs font-bold tabular-nums ${
-                        isActive
-                          ? "bg-[#F59E0B] text-[#0F172A]"
-                          : "bg-[#0072BC] text-white"
-                      }`}
-                    >
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums bg-[#0072BC] text-white">
                       {item.badge}
                     </span>
                   )}
