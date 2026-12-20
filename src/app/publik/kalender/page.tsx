@@ -1,21 +1,17 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import {
-  ArrowLeft,
   Calendar,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Download,
-  Globe,
   LayoutGrid,
   List,
   Search,
   X,
 } from "lucide-react";
+import { AppShell } from "@/components/AppShell";
 import {
   CURRICULUM_META,
   formatHumanLabel,
@@ -205,60 +201,27 @@ export default function PublicCalendarPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F6F2] text-[#141B24] overflow-x-clip">
-      {/* Clean Institutional Header */}
-      <header className="bg-[#FFFFFF] border-b border-stone-200">
-        <div className="h-1 bg-[#0B2545]" />
-        <div className="max-w-6xl mx-auto px-4 lg:px-8 py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-6">
-            <div className="py-1 shrink-0">
-              <Image
-                src="/images/syafana-banner.jpeg"
-                alt="Syafana Islamic School"
-                width={588}
-                height={150}
-                className="h-14 md:h-16 w-auto object-contain"
-              />
+    <AppShell>
+      <div className="space-y-8 py-2 sm:py-4">
+        {/* Editorial Page Title — Unified with Home Theme */}
+        <div className="border-b border-stone-300/90 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
+              Syafana Islamic School • Portal Publik
             </div>
-
-            <div className="hidden md:block w-px h-12 bg-slate-300 shrink-0" />
-
-            <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-editorial text-2xl md:text-3xl lg:text-4xl font-semibold leading-snug text-[#004A87]">
-                Kalender Akademik Resmi
-              </h1>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-[#004A87] text-[0.8125rem] font-bold">
-                <Globe className="w-3.5 h-3.5 text-[#0072BC]" />
-                <span>Portal Publik</span>
-              </span>
-            </div>
+            <h1 className="font-editorial text-3xl sm:text-4xl font-bold text-[#0B2545] tracking-tight mt-1">
+              Kalender Akademik Resmi
+            </h1>
+            {academicYear && (
+              <p className="text-sm text-[#475569] mt-1.5">
+                {academicYear.label} • Disetujui Yayasan
+              </p>
+            )}
           </div>
-
-          <Link
-            href="/"
-            className="btn-bouncy min-h-[44px] inline-flex items-center gap-2 px-5 rounded-[8px] border border-[#0072BC] text-[#0072BC] hover:bg-[#0072BC] hover:text-white text-sm font-bold self-start lg:self-auto shrink-0"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Kembali ke Beranda</span>
-          </Link>
+          <div className="text-sm font-semibold text-[#0B2545] tabular-nums shrink-0">
+            {events.length} Agenda Terdaftar
+          </div>
         </div>
-      </header>
-
-      <main className="max-w-6xl mx-auto p-4 lg:p-8 space-y-6">
-        {academicYear && (
-          <div className="animate-bouncy-in bg-[#FFFFFF] border border-slate-300/80 rounded-[10px] p-5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <CheckCircle2 className="w-5 h-5 text-[#0072BC] shrink-0" />
-              <span className="font-editorial text-lg md:text-xl font-semibold text-[#004A87]">
-                {academicYear.label}
-              </span>
-              <span className="px-3 py-1 rounded-full bg-[#E0F2FE] border border-[#38A3E2] text-[#004A87] text-[0.8125rem] font-bold">
-                Disetujui Yayasan
-              </span>
-            </div>
-            <span className="text-sm font-bold text-[#334155]">{events.length} Agenda</span>
-          </div>
-        )}
 
         {/* Filters + View Mode Switcher */}
         <div className="bg-[#FFFFFF] border border-slate-200 rounded-[12px] p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -537,7 +500,7 @@ export default function PublicCalendarPage() {
             )}
           </div>
         )}
-      </main>
+      </div>
 
       {/* Modal Detail Agenda */}
       {selectedEvent && (
@@ -644,6 +607,6 @@ export default function PublicCalendarPage() {
           </div>
         </div>
       )}
-    </div>
+    </AppShell>
   );
 }
