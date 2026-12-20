@@ -95,8 +95,6 @@ const MONTH_OPTIONS = [
   "Desember",
 ];
 
-const YEAR_OPTIONS = [2024, 2025, 2026, 2027, 2028];
-
 function getMonthDays(year: number, month: number) {
   const firstDay = new Date(Date.UTC(year, month, 1));
   const lastDay = new Date(Date.UTC(year, month + 1, 0));
@@ -166,6 +164,16 @@ export default function PublicCalendarPage() {
       active = false;
     };
   }, [curriculum, grade, search, monthInitialized]);
+
+  const yearOptions = Array.from(
+    new Set([
+      ...Array.from({ length: 21 }, (_, i) => activeMonth.year - 10 + i),
+      new Date().getUTCFullYear(),
+      ...events.map((ev) => new Date(ev.startDate).getUTCFullYear()),
+    ])
+  )
+    .filter((yr) => !Number.isNaN(yr))
+    .sort((a, b) => a - b);
 
   const monthLabel = new Intl.DateTimeFormat("id-ID", {
     month: "long",
@@ -377,7 +385,7 @@ export default function PublicCalendarPage() {
                   }
                   className="min-h-[40px] px-3 rounded-[8px] border border-slate-300 bg-white text-sm font-semibold text-[#003366] tabular-nums focus:outline-none focus:border-[#0072BC]"
                 >
-                  {YEAR_OPTIONS.map((yr) => (
+                  {yearOptions.map((yr) => (
                     <option key={yr} value={yr}>
                       {yr}
                     </option>
