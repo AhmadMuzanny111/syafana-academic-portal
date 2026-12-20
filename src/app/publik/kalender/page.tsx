@@ -80,6 +80,23 @@ function formatTimeRange(startStr: string, endStr: string): string {
 
 const WEEKDAY_HEADERS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 
+const MONTH_OPTIONS = [
+  "Januari",
+  "Februari",
+  "Maret",
+  "April",
+  "Mei",
+  "Juni",
+  "Juli",
+  "Agustus",
+  "September",
+  "Oktober",
+  "November",
+  "Desember",
+];
+
+const YEAR_OPTIONS = [2024, 2025, 2026, 2027, 2028];
+
 function getMonthDays(year: number, month: number) {
   const firstDay = new Date(Date.UTC(year, month, 1));
   const lastDay = new Date(Date.UTC(year, month + 1, 0));
@@ -325,28 +342,66 @@ export default function PublicCalendarPage() {
           </div>
         ) : viewMode === "calendar" ? (
           <div className="bg-[#FFFFFF] border border-slate-200 rounded-[14px] shadow-sm overflow-hidden">
-            {/* Month Header */}
-            <div className="px-5 sm:px-6 py-4 bg-[#F8FAFC] border-b border-slate-200 flex items-center justify-between gap-3">
+            {/* Month & Year Header with Direct Selectors */}
+            <div className="px-5 sm:px-6 py-4 bg-[#F8FAFC] border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-editorial text-xl sm:text-2xl font-bold text-[#003366] capitalize">
                 {monthLabel}
               </h2>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="Bulan sebelumnya"
-                  onClick={() => shiftMonth(-1)}
-                  className="btn-bouncy min-w-[40px] min-h-[40px] rounded-[8px] border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-center text-[#003366]"
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Pilih Bulan"
+                  value={activeMonth.month}
+                  onChange={(e) =>
+                    setActiveMonth((prev) => ({
+                      ...prev,
+                      month: Number(e.target.value),
+                    }))
+                  }
+                  className="min-h-[40px] px-3 rounded-[8px] border border-slate-300 bg-white text-sm font-semibold text-[#003366] focus:outline-none focus:border-[#0072BC]"
                 >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Bulan berikutnya"
-                  onClick={() => shiftMonth(1)}
-                  className="btn-bouncy min-w-[40px] min-h-[40px] rounded-[8px] border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-center text-[#003366]"
+                  {MONTH_OPTIONS.map((name, idx) => (
+                    <option key={name} value={idx}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  aria-label="Pilih Tahun"
+                  value={activeMonth.year}
+                  onChange={(e) =>
+                    setActiveMonth((prev) => ({
+                      ...prev,
+                      year: Number(e.target.value),
+                    }))
+                  }
+                  className="min-h-[40px] px-3 rounded-[8px] border border-slate-300 bg-white text-sm font-semibold text-[#003366] tabular-nums focus:outline-none focus:border-[#0072BC]"
                 >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                  {YEAR_OPTIONS.map((yr) => (
+                    <option key={yr} value={yr}>
+                      {yr}
+                    </option>
+                  ))}
+                </select>
+
+                <div className="flex items-center gap-1.5 ml-1">
+                  <button
+                    type="button"
+                    aria-label="Bulan sebelumnya"
+                    onClick={() => shiftMonth(-1)}
+                    className="btn-bouncy min-w-[40px] min-h-[40px] rounded-[8px] border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-center text-[#003366]"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Bulan berikutnya"
+                    onClick={() => shiftMonth(1)}
+                    className="btn-bouncy min-w-[40px] min-h-[40px] rounded-[8px] border border-slate-300 bg-white hover:bg-slate-50 flex items-center justify-center text-[#003366]"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
 
