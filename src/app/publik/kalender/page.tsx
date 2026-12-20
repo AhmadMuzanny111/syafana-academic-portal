@@ -586,7 +586,7 @@ export default function PublicCalendarPage() {
                 </div>
                 <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
                   {sanitizeHumanText(selectedEvent.description) ||
-                    "Kegiatan resmi terdaftar pada Kalender Akademik Syafana Islamic School."}
+                    "Kegiatan resmi ini tercatat dalam Kalender Akademik Syafana Islamic School."}
                 </p>
               </div>
             </div>

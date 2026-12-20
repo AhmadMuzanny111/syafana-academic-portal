@@ -178,8 +178,8 @@ export default function DashboardOverviewPage() {
               </h1>
 
               <p className="text-base sm:text-[1.1rem] text-[#475569] leading-[1.7] max-w-xl">
-                Akses resmi kalender akademik sekolah, penyelarasan kurikulum Nasional, Cambridge,
-                dan Al-Azhar, serta distribusi rapor hasil belajar siswa.
+                Lihat kalender akademik resmi, pantau jadwal lintas kurikulum Nasional, Cambridge,
+                dan Al-Azhar, serta akses rapor hasil belajar siswa.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -283,7 +283,7 @@ export default function DashboardOverviewPage() {
               <div className="flex items-end justify-between gap-4">
                 <div>
                   <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
-                    Jadwal Terpublikasi
+                    Jadwal Resmi
                   </div>
                   <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B2545] mt-1">
                     Agenda Akademik Resmi
@@ -308,7 +308,7 @@ export default function DashboardOverviewPage() {
                 </div>
               ) : upcomingEvents.length === 0 ? (
                 <p className="text-base text-[#64748B] py-6 border-t border-stone-200">
-                  Belum ada agenda resmi yang dipublikasikan.
+                  Belum ada agenda resmi saat ini.
                 </p>
               ) : (
                 <div className="divide-y divide-stone-200 border-t border-b border-stone-200">
@@ -385,8 +385,8 @@ export default function DashboardOverviewPage() {
                       Apakah agenda publik ini sudah resmi?
                     </div>
                     <p className="text-[#475569] mt-0.5 leading-relaxed">
-                      Ya, seluruh kegiatan telah melewati verifikasi kurikulum dan pengesahan Yayasan
-                      Syafana.
+                      Ya, seluruh kegiatan di sini sudah diverifikasi tim kurikulum dan disahkan oleh
+                      Yayasan Syafana.
                     </p>
                   </div>
                   <div>
