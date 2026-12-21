@@ -112,3 +112,57 @@ export async function PATCH(
     return guardErrorResponse(err);
   }
 }
+
+export async function DELETE(
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  const rl = checkRateLimit(req, "review-thread-delete", 20, 60_000);
+  if (!rl.allowed) return rl.response!;
+
+  try {
+    const actor = await requireActor();
+    requireRole(actor, [
+      "ADMIN_AKADEMIK",
+      "GURU",
+      "WALI_KELAS",
+      "HEAD_LEVEL",
+      "VP_AKADEMIK",
+      "PRINCIPAL",
+    ]);
+    const { id } = await context.params;
+
+    const existing = await prisma.reviewThread.findUnique({ where: { id } });
+    if (!existing) {
+      return NextResponse.json({ error: "Utas tidak ditemukan." }, { status: 404 });
+    }
+
+    const isPrivileged = ["ADMIN_AKADEMIK", "VP_AKADEMIK", "PRINCIPAL"].includes(actor.role);
+    if (!isPrivileged && existing.authorId !== actor.id) {
+      return NextResponse.json(
+        { error: "Hanya pembuat utas atau Admin/VP/Kepala Sekolah yang dapat menghapus utas ini." },
+        { status: 403 }
+      );
+    }
+
+    await prisma.reviewThread.delete({ where: { id } });
+
+    await prisma.auditLog.create({
+      data: {
+        academicYearId: existing.academicYearId,
+        actorId: actor.id,
+        actorName: actor.name,
+        actorRole: actor.role,
+        action: "REVIEW_THREAD_DELETED",
+        entityType: "REVIEW_THREAD",
+        entityId: id,
+        summary: `Menghapus utas diskusi "${existing.title}"`,
+        beforeSnapshot: { title: existing.title, status: existing.status },
+      },
+    });
+
+    return NextResponse.json({ deleted: true });
+  } catch (err) {
+    return guardErrorResponse(err);
+  }
+}

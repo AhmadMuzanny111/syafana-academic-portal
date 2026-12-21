@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { CheckCircle2, Clock, MessageSquarePlus, Send } from "lucide-react";
+import { CheckCircle2, Clock, MessageSquarePlus, Send, Trash2 } from "lucide-react";
 import { AppShell, ClientActor } from "@/components/AppShell";
 import {
   formatHumanLabel,
@@ -128,9 +128,31 @@ export default function ReviewPage() {
     }
   }
 
+  async function handleDeleteThread(threadId: string) {
+    if (!window.confirm("Hapus utas diskusi ini secara permanen?")) return;
+    setErrorMsg(null);
+    const res = await fetch(`/api/review/threads/${threadId}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      await loadThreads();
+    } else {
+      const data = await res.json();
+      setErrorMsg(data.error ?? "Gagal menghapus utas.");
+    }
+  }
+
   const canResolve =
     actor !== null &&
     ["ADMIN_AKADEMIK", "HEAD_LEVEL", "VP_AKADEMIK", "PRINCIPAL"].includes(actor.role);
+
+  function canDeleteThread(t: ThreadItem) {
+    if (!actor) return false;
+    return (
+      ["ADMIN_AKADEMIK", "VP_AKADEMIK", "PRINCIPAL"].includes(actor.role) ||
+      t.author.id === actor.id
+    );
+  }
 
   return (
     <AppShell onActorChange={setActor}>
@@ -242,19 +264,34 @@ export default function ReviewPage() {
                     </h2>
                   </div>
 
-                  {canResolve && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        handleToggleStatus(
-                          t.id,
-                          t.status === "RESOLVED" ? "NEEDS_FOLLOWUP" : "RESOLVED"
-                        )
-                      }
-                      className="min-h-[44px] px-4 rounded-[8px] border border-stone-300 text-sm font-semibold text-[#0F172A] hover:bg-slate-50 shrink-0"
-                    >
-                      {t.status === "RESOLVED" ? "Buka Lagi" : "Selesaikan"}
-                    </button>
+                  {(canResolve || canDeleteThread(t)) && (
+                    <div className="flex items-center gap-2 shrink-0">
+                      {canResolve && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleToggleStatus(
+                              t.id,
+                              t.status === "RESOLVED" ? "NEEDS_FOLLOWUP" : "RESOLVED"
+                            )
+                          }
+                          className="min-h-[44px] px-4 rounded-[8px] border border-stone-300 text-sm font-semibold text-[#0F172A] hover:bg-slate-50 shrink-0"
+                        >
+                          {t.status === "RESOLVED" ? "Buka Lagi" : "Selesaikan"}
+                        </button>
+                      )}
+                      {canDeleteThread(t) && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteThread(t.id)}
+                          aria-label={`Hapus utas ${t.title}`}
+                          className="min-h-[44px] px-3.5 rounded-[8px] border border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C] hover:bg-[#FEE2E2] text-sm font-semibold inline-flex items-center gap-1.5 shrink-0"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                          <span>Hapus</span>
+                        </button>
+                      )}
+                    </div>
                   )}
                 </div>
 
