@@ -15,7 +15,6 @@ import {
   LogOut,
   MessageSquare,
   Printer,
-  UserCheck,
 } from "lucide-react";
 import { Role } from "@prisma/client";
 import { formatHumanLabel } from "@/lib/constants";
@@ -143,16 +142,16 @@ export function AppShell({
 
             {isAuthenticated && actor ? (
               <>
-                <div className="hidden md:inline-flex items-center gap-2 min-h-[38px] px-3.5 rounded-[6px] bg-white/10 text-xs font-semibold text-white">
-                  <UserCheck className="w-3.5 h-3.5 shrink-0 text-slate-300" />
+                <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-slate-300">
                   <span>{formatHumanLabel(actor.role)}</span>
-                </div>
+                </span>
+                <span aria-hidden="true" className="hidden md:inline-block w-px h-4 bg-white/20" />
 
                 <button
                   type="button"
                   onClick={handleSignOut}
                   aria-label="Keluar dari Portal"
-                  className="min-h-[38px] px-3 sm:px-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold rounded-[6px] bg-white text-[#0B2545] hover:bg-slate-100 transition-colors"
+                  className="min-h-[36px] px-3 sm:px-3.5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold rounded-[6px] bg-white text-[#0B2545] hover:bg-slate-100 transition-colors"
                 >
                   <LogOut className="w-3.5 h-3.5 shrink-0" />
                   <span>Keluar</span>
@@ -190,7 +189,7 @@ export function AppShell({
                 >
                   <span>{item.label}</span>
                   {item.badge > 0 && (
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums bg-[#0072BC] text-white">
+                    <span className="px-1.5 py-0.5 rounded-[4px] text-[11px] font-semibold tabular-nums bg-stone-100 text-[#0B2545] border border-stone-200">
                       {item.badge}
                     </span>
                   )}
