@@ -111,47 +111,49 @@ export function AppShell({
 
   return (
     <div className="min-h-screen w-full max-w-full flex flex-col bg-[#F7F6F2] text-[#141B24] overflow-x-clip">
-      {/* Top Bar — Restrained Institutional Navy */}
-      <header className="no-print sticky top-0 z-30 w-full min-w-0 bg-[#0B2545]">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 min-h-[64px] py-2.5 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+      {/* Top Bar — Clean White Institutional Header with Real School Banner */}
+      <header className="no-print sticky top-0 z-30 w-full min-w-0 bg-[#FFFFFF] border-t-[3px] border-t-[#0B2545]">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 min-h-[64px] py-2.5 flex items-center justify-between gap-3 sm:gap-5 min-w-0 border-b border-stone-200/80">
           <Link href="/" className="flex items-center gap-3 min-w-0 flex-1">
             <Image
-              src="/images/syafana-logo.jpeg"
+              src="/images/syafana-banner.jpeg"
               alt="Logo Syafana Islamic School"
-              width={36}
-              height={36}
-              className="h-9 w-9 rounded-full bg-white p-0.5 object-contain shrink-0"
+              width={168}
+              height={42}
+              className="h-9 sm:h-10 w-auto object-contain shrink-0"
+              priority
             />
-            <div className="min-w-0">
-              <div className="font-editorial font-semibold text-sm sm:text-[1.05rem] leading-tight text-white truncate">
-                Syafana Academic Portal
+            <span aria-hidden="true" className="hidden sm:inline-block w-px h-6 bg-stone-300 shrink-0" />
+            <div className="hidden sm:block min-w-0">
+              <div className="font-editorial font-semibold text-sm leading-tight text-[#0B2545] truncate">
+                Portal Akademik
               </div>
-              <div className="hidden sm:block text-[11px] text-slate-300 tracking-wide">
+              <div className="text-[11px] text-[#64748B] truncate">
                 Secondary BSD
               </div>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
             <Link
               href="/publik/kalender"
-              className="min-h-[38px] px-3 sm:px-3.5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium rounded-[6px] text-slate-200 hover:text-white hover:bg-white/10 transition-colors"
+              className="min-h-[36px] px-2.5 sm:px-3 inline-flex items-center text-xs sm:text-sm font-medium rounded-[6px] text-[#475569] hover:text-[#0B2545] hover:bg-stone-100 transition-colors"
             >
               <span>Kalender Publik</span>
             </Link>
 
             {isAuthenticated && actor ? (
               <>
-                <span className="hidden md:inline-flex items-center gap-1.5 text-xs font-medium text-slate-300">
-                  <span>{formatHumanLabel(actor.role)}</span>
+                <span className="hidden md:inline-flex items-center text-xs font-medium text-[#64748B]">
+                  {formatHumanLabel(actor.role)}
                 </span>
-                <span aria-hidden="true" className="hidden md:inline-block w-px h-4 bg-white/20" />
+                <span aria-hidden="true" className="hidden md:inline-block w-px h-4 bg-stone-300" />
 
                 <button
                   type="button"
                   onClick={handleSignOut}
                   aria-label="Keluar dari Portal"
-                  className="min-h-[36px] px-3 sm:px-3.5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold rounded-[6px] bg-white text-[#0B2545] hover:bg-slate-100 transition-colors"
+                  className="min-h-[36px] px-3 sm:px-3.5 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold rounded-[6px] border border-stone-300 bg-white text-[#0B2545] hover:bg-stone-50 transition-colors"
                 >
                   <LogOut className="w-3.5 h-3.5 shrink-0" />
                   <span>Keluar</span>
@@ -160,7 +162,7 @@ export function AppShell({
             ) : (
               <Link
                 href="/login"
-                className="min-h-[38px] px-3.5 sm:px-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold rounded-[6px] bg-white text-[#0B2545] hover:bg-slate-100 transition-colors"
+                className="min-h-[36px] px-3.5 sm:px-4 inline-flex items-center text-xs sm:text-sm font-semibold rounded-[6px] bg-[#0B2545] text-white hover:bg-[#133863] transition-colors"
               >
                 <span>Masuk</span>
               </Link>
@@ -169,7 +171,7 @@ export function AppShell({
         </div>
 
         {/* Clean Underline Sub-Navigation Bar */}
-        <div className="w-full min-w-0 border-b border-stone-200 bg-[#FFFFFF]">
+        <div className="w-full min-w-0 border-b border-stone-200 bg-[#FAF9F5]">
           <nav
             aria-label="Menu Utama"
             className="no-scrollbar w-full max-w-7xl mx-auto px-4 lg:px-8 flex items-center gap-5 sm:gap-7 overflow-x-auto"

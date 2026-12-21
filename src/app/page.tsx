@@ -218,59 +218,50 @@ export default function DashboardOverviewPage() {
             </div>
           </section>
 
-          {/* Tiga Pilar Kurikulum — Open Typographic Grid */}
+          {/* Kurikulum SMP Syafana — Natural School Copy */}
           <section className="border-t border-stone-300/90 pt-10 space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
                 <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
-                  Fondasi Pendidikan
+                  Program Belajar
                 </div>
                 <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B2545] mt-1">
-                  Tiga Pilar Kurikulum Terintegrasi
+                  Kurikulum SMP Syafana
                 </h2>
               </div>
               <p className="text-sm text-[#64748B]">
-                Penyelarasan program Kelas 7 hingga Kelas 9
+                Kelas 7 sampai Kelas 9
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
-              <div className="space-y-2.5">
-                <div className="font-editorial text-2xl font-bold text-[#0072BC]/60 tabular-nums">
-                  01
-                </div>
+              <div className="space-y-2 border-t-2 border-[#0072BC] pt-4">
                 <h3 className="font-editorial text-xl font-bold text-[#0B2545]">
                   Kurikulum Nasional
                 </h3>
                 <p className="text-sm text-[#475569] leading-[1.7]">
-                  Standar kompetensi nasional terpadu dengan asesmen sumatif, proyek penguatan profil
-                  pelajar, dan pelaporan rapor berkala.
+                  Mengacu pada Kurikulum Merdeka untuk mata pelajaran inti, projek P5, dan evaluasi
+                  hasil belajar tiap semester.
                 </p>
               </div>
 
-              <div className="space-y-2.5">
-                <div className="font-editorial text-2xl font-bold text-[#0B2545]/45 tabular-nums">
-                  02
-                </div>
+              <div className="space-y-2 border-t-2 border-[#0B2545] pt-4">
                 <h3 className="font-editorial text-xl font-bold text-[#0B2545]">
-                  Cambridge International
+                  Cambridge Lower Secondary
                 </h3>
                 <p className="text-sm text-[#475569] leading-[1.7]">
-                  Program Cambridge Lower Secondary untuk penguatan literasi sains, matematika, dan
-                  bahasa Inggris berstandar global.
+                  Pembelajaran Mathematics, Science, dan English berbasis standar Cambridge sebagai
+                  bekal jenjang lanjutan.
                 </p>
               </div>
 
-              <div className="space-y-2.5">
-                <div className="font-editorial text-2xl font-bold text-[#B45309]/60 tabular-nums">
-                  03
-                </div>
+              <div className="space-y-2 border-t-2 border-[#B45309] pt-4">
                 <h3 className="font-editorial text-xl font-bold text-[#0B2545]">
                   Ma&apos;had Al-Azhar &amp; Tahfidz
                 </h3>
                 <p className="text-sm text-[#475569] leading-[1.7]">
-                  Pembinaan tahfidz Al-Qur&apos;an, bahasa Arab, dan dirasah Islamiyah menuju
-                  kelulusan berkarakter Qur&apos;ani.
+                  Program hafalan Al-Qur&apos;an, bahasa Arab, dan materi keislaman yang terintegrasi
+                  dalam jadwal harian siswa.
                 </p>
               </div>
             </div>
@@ -278,22 +269,22 @@ export default function DashboardOverviewPage() {
 
           {/* Open Editorial Split: Jadwal Akademik + Info Kampus */}
           <div className="border-t border-stone-300/90 pt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Agenda Akademik Resmi — Clean Horizontal Rows (7 cols) */}
+            {/* Agenda Terdekat — Clean Horizontal Rows (7 cols) */}
             <div className="lg:col-span-7 space-y-5 min-w-0">
               <div className="flex items-end justify-between gap-4">
                 <div>
                   <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#0072BC]">
-                    Jadwal Resmi
+                    Kalender Sekolah
                   </div>
                   <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B2545] mt-1">
-                    Agenda Akademik Resmi
+                    Agenda Terdekat
                   </h2>
                 </div>
                 <Link
                   href="/publik/kalender"
                   className="text-sm font-semibold text-[#0B2545] hover:text-[#0072BC] underline underline-offset-4 shrink-0"
                 >
-                  Semua agenda
+                  Lihat semua
                 </Link>
               </div>
 
