@@ -135,13 +135,6 @@ export function AppShell({
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
-            <Link
-              href="/publik/kalender"
-              className="min-h-[36px] px-2.5 sm:px-3 inline-flex items-center text-xs sm:text-sm font-medium rounded-[6px] text-[#475569] hover:text-[#0B2545] hover:bg-stone-100 transition-colors"
-            >
-              <span>Kalender Publik</span>
-            </Link>
-
             {isAuthenticated && actor ? (
               <>
                 <span className="hidden md:inline-flex items-center text-xs font-medium text-[#64748B]">
