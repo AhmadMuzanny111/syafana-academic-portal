@@ -211,7 +211,7 @@ export default function DashboardOverviewPage() {
                 />
               </div>
               <p className="text-xs text-[#64748B] mt-2.5 flex items-center gap-2">
-                <span className="font-medium text-[#475569]">Kampus Secondary BSD</span>
+                <span className="font-medium text-[#475569]">Cabang Secondary BSD</span>
                 <span aria-hidden="true" className="w-px h-3 bg-stone-300" />
                 <span>Jl. Lengkong Kyai, Pagedangan, Tangerang</span>
               </p>
@@ -335,7 +335,7 @@ export default function DashboardOverviewPage() {
             <aside className="lg:col-span-5 bg-[#EFECE6] rounded-[8px] p-6 sm:p-8 space-y-7">
               <div className="space-y-4">
                 <h3 className="font-editorial text-xl font-bold text-[#0B2545]">
-                  Kampus Secondary BSD
+                  Cabang Secondary BSD
                 </h3>
 
                 <dl className="space-y-3.5 text-sm">
