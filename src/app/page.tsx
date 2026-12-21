@@ -174,12 +174,12 @@ export default function DashboardOverviewPage() {
               </div>
 
               <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[3.15rem] font-bold leading-[1.12] text-[#0B2545] tracking-tight">
-                Portal Akademik Terpadu Secondary BSD
+                Portal Akademik &amp; Rapor Siswa
               </h1>
 
               <p className="text-base sm:text-[1.1rem] text-[#475569] leading-[1.7] max-w-xl">
-                Lihat kalender akademik resmi, pantau jadwal lintas kurikulum Nasional, Cambridge,
-                dan Al-Azhar, serta akses rapor hasil belajar siswa.
+                Cek jadwal kegiatan sekolah, agenda belajar Nasional, Cambridge, dan Al-Azhar, serta
+                rapor hasil belajar siswa dalam satu tempat.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -187,14 +187,14 @@ export default function DashboardOverviewPage() {
                   href="/publik/kalender"
                   className="min-h-[46px] px-6 rounded-[6px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-2.5 transition-colors"
                 >
-                  <span>Lihat Kalender Resmi</span>
+                  <span>Buka Kalender</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/login"
                   className="min-h-[46px] px-5 rounded-[6px] border border-stone-300 bg-white/70 hover:bg-white text-[#0B2545] text-sm font-semibold inline-flex items-center transition-colors"
                 >
-                  Masuk Portal
+                  Masuk Akun
                 </Link>
               </div>
             </div>
