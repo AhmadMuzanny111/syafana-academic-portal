@@ -1,7 +1,7 @@
 import { CalendarStatus, Curriculum, GradeLevel, RaporStatus, Role } from "@prisma/client";
 
 export const SYAFANA_CAMPUSES = [
-  "Semua Cabang",
+  "Semua Branch",
   "Secondary BSD",
   "Primary BSD",
   "Gading Serpong",
@@ -182,8 +182,8 @@ const HUMAN_LABEL_DICTIONARY: Record<string, string> = {
   LIBUR: "Libur",
   KEAGAMAAN: "Keagamaan",
   RAPOR: "Rapor",
-  "Semua Kampus": "Semua Cabang",
-  "Semua Cabang": "Semua Cabang",
+  "Semua Kampus": "Semua Branch",
+  "Semua Cabang": "Semua Branch",
   "Secondary BSD": "Secondary BSD",
   "Primary BSD": "Primary BSD",
   status: "Status",
@@ -192,7 +192,7 @@ const HUMAN_LABEL_DICTIONARY: Record<string, string> = {
   endDate: "Tanggal Selesai",
   curriculum: "Kurikulum",
   grade: "Jenjang",
-  campus: "Cabang",
+  campus: "Branch",
   version: "Versi",
   lockedAt: "Waktu Penguncian",
   approvedBy: "Disahkan Oleh",
@@ -248,10 +248,10 @@ export function sanitizeHumanText(text: string | null | undefined): string {
     .replace(/\bSPARK\b/gi, "")
     .replace(/\s*\(v\d+\.\d+\)/gi, "")
     .replace(/\bv\d+\.\d+\b/gi, "")
-    .replace(/7\s+Kampus/g, "7 Cabang")
-    .replace(/7\s+kampus/g, "7 cabang")
-    .replace(/\bKampus\b/g, "Cabang")
-    .replace(/\bkampus\b/g, "cabang");
+    .replace(/7\s+Kampus/g, "7 Branch")
+    .replace(/7\s+kampus/g, "7 branch")
+    .replace(/\bKampus\b/g, "Branch")
+    .replace(/\bkampus\b/g, "branch");
 
   // Replace any remaining UPPER_SNAKE_CASE or ALL_CAPS enum tokens
   out = out.replace(
