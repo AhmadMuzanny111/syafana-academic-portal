@@ -28,7 +28,7 @@ export interface ClientActor {
   isDemo: boolean;
 }
 
-const INTERNAL_ROUTES = ["/kalender", "/review", "/approval", "/publikasi", "/rapor"];
+const INTERNAL_ROUTES = ["/kalender", "/review", "/approval", "/publikasi"];
 
 export function AppShell({
   children,
@@ -92,7 +92,6 @@ export function AppShell({
   const navItems = isAuthenticated
     ? [
         { href: "/", label: "Beranda", icon: LayoutGrid, show: true, badge: 0 },
-        { href: "/rapor", label: "Rapor Hasil Belajar", icon: FileText, show: true, badge: 0 },
         { href: "/kalender", label: "Kalender Kerja", icon: Calendar, show: isStaff, badge: 0 },
         { href: "/review", label: "Tinjauan & Masukan", icon: MessageSquare, show: isStaff, badge: 0 },
         {

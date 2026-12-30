@@ -192,7 +192,7 @@ function LoginFormContent() {
             </div>
 
             <div className="space-y-2 max-h-80 overflow-y-auto pr-1">
-              {(Object.keys(ROLE_META) as Role[]).map((role) => (
+              {(["ADMIN_AKADEMIK", "VP_AKADEMIK", "HEAD_LEVEL", "GURU", "YAYASAN"] as Role[]).map((role) => (
                 <button
                   key={role}
                   type="button"
@@ -210,6 +210,9 @@ function LoginFormContent() {
                   </div>
                 </button>
               ))}
+              <p className="text-xs text-[#475569] pt-2">
+                Unit Terkait dapat langsung melihat kalender resmi (view-only) melalui halaman Kalender Publik.
+              </p>
             </div>
           </div>
         )}

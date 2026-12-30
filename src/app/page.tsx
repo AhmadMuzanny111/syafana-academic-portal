@@ -174,12 +174,12 @@ export default function DashboardOverviewPage() {
               </div>
 
               <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[3.15rem] font-bold leading-[1.12] text-[#0B2545] tracking-tight">
-                Portal Akademik &amp; Rapor Siswa
+                Portal Akademik &amp; Kalender Sekolah
               </h1>
 
               <p className="text-base sm:text-[1.1rem] text-[#475569] leading-[1.7] max-w-xl">
-                Cek jadwal kegiatan sekolah, agenda belajar Nasional, Cambridge, dan Al-Azhar, serta
-                rapor hasil belajar siswa dalam satu tempat.
+                Pantau jadwal kegiatan sekolah, agenda belajar Nasional, Cambridge, dan Al-Azhar,
+                serta alur persetujuan kalender akademik dalam satu tempat.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -379,11 +379,11 @@ export default function DashboardOverviewPage() {
                   </div>
                   <div>
                     <div className="font-semibold text-[#141B24]">
-                      Bagaimana wali murid melihat rapor?
+                      Bagaimana unit terkait melihat kalender resmi?
                     </div>
                     <p className="text-[#475569] mt-0.5 leading-relaxed">
-                      Masuk menggunakan akun sekolah melalui tombol Masuk di kanan atas untuk
-                      membuka rapor yang telah disahkan Kepala Sekolah.
+                      Unit terkait dapat langsung membuka menu Kalender Akademik secara view-only
+                      tanpa perlu masuk akun.
                     </p>
                   </div>
                 </div>
@@ -410,9 +410,8 @@ export default function DashboardOverviewPage() {
                 Selamat Datang{actor?.name ? `, ${actor.name}` : ""}
               </h1>
               <p className="text-sm sm:text-base text-[#475569] max-w-2xl leading-relaxed">
-                {isStaff
-                  ? "Pantau agenda kalender akademik, deteksi bentrok jadwal, persetujuan yayasan, dan progres rapor siswa."
-                  : "Pantau agenda resmi sekolah dan rapor hasil belajar putra-putri Anda."}
+                Pantau agenda kalender akademik, deteksi bentrok jadwal, masukan tim kurikulum, dan
+                pengesahan yayasan.
               </p>
             </div>
           </div>
@@ -646,56 +645,43 @@ export default function DashboardOverviewPage() {
               </div>
             </div>
 
-            {/* Right: Progres Rapor per Kelas */}
+            {/* Right: Akses Cepat & Distribusi Unit Terkait */}
             <div className="bg-[#FFFFFF] border border-stone-200 rounded-[8px] overflow-hidden min-w-0">
               <div className="px-6 py-4 border-b border-stone-200 flex items-center justify-between gap-2">
                 <h2 className="font-editorial text-xl font-bold text-[#0B2545] truncate">
-                  {isStaff ? "Progres Rapor per Kelas" : "Rapor Hasil Belajar"}
+                  Status Distribusi Unit Terkait
                 </h2>
                 <span className="text-xs font-semibold text-[#64748B] shrink-0 tabular-nums">
-                  {classProgress.length} Kelas
+                  3 Unit
                 </span>
               </div>
 
               <div className="p-6 space-y-5">
-                {classProgress.length === 0 ? (
-                  <p className="text-sm font-medium text-[#64748B] text-center py-6">
-                    Belum ada data rapor kelas terdaftar.
-                  </p>
-                ) : (
-                  classProgress.map((cls) => (
-                    <div key={cls.className} className="space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-editorial text-base font-bold text-[#141B24]">
-                          Kelas {cls.className}
-                        </span>
-                        <span className="text-xs font-semibold text-[#0072BC]">
-                          {cls.summaryText}
-                        </span>
-                      </div>
-
-                      <div className="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-[#0B2545] transition-all duration-300"
-                          style={{ width: `${cls.pct}%` }}
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between text-xs text-[#64748B]">
-                        <span>{cls.total} siswa terdaftar</span>
-                        <span className="font-semibold text-[#0B2545] tabular-nums">{cls.pct}%</span>
-                      </div>
+                {[
+                  { name: "Tim Kurikulum Nasional", meta: "Secondary BSD", status: "Siap Sosialisasi" },
+                  { name: "Tim Cambridge Assessment", meta: "Secondary BSD", status: "Tersinkronisasi" },
+                  { name: "Tim Ma'had Al-Azhar & Tahfidz", meta: "Secondary BSD", status: "Menunggu Pengesahan" },
+                ].map((unit) => (
+                  <div key={unit.name} className="space-y-1.5 border-b border-stone-200 last:border-b-0 pb-4 last:pb-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-editorial text-base font-bold text-[#141B24]">
+                        {unit.name}
+                      </span>
+                      <span className="text-xs font-semibold text-[#0072BC]">
+                        {unit.status}
+                      </span>
                     </div>
-                  ))
-                )}
+                    <p className="text-xs text-[#64748B]">{unit.meta}</p>
+                  </div>
+                ))}
               </div>
 
               <div className="px-6 py-4 border-t border-stone-200 bg-[#F7F6F2]/70 flex justify-end">
                 <Link
-                  href="/rapor"
+                  href="/publikasi"
                   className="min-h-[40px] px-4 rounded-[6px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
                 >
-                  <span>{isStaff ? "Kelola Rapor Kelas" : "Buka Rapor Siswa"}</span>
+                  <span>Buka Publikasi &amp; Arsip</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
