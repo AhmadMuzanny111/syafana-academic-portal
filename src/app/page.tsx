@@ -551,14 +551,14 @@ export default function DashboardOverviewPage() {
               </>
             ) : (
               <Link
-                href="/rapor"
+                href="/publik/kalender"
                 className="group p-5 sm:p-6 block space-y-1 hover:bg-[#F7F6F2]/60 transition-colors"
               >
                 <div className="text-xs font-bold uppercase tracking-wider text-[#64748B] group-hover:text-[#0072BC] transition-colors">
-                  Rapor Diterbitkan
+                  Unit Terkait
                 </div>
                 <div className="font-editorial text-3xl sm:text-4xl font-bold text-[#0B2545] tabular-nums">
-                  {raporList.length}
+                  3
                 </div>
               </Link>
             )}
