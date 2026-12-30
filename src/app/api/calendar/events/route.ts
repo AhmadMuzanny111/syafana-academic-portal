@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const actor = await requireActor();
-    requireRole(actor, ["ADMIN_AKADEMIK", "VP_AKADEMIK", "HEAD_LEVEL"]);
+    requireRole(actor, ["ADMIN_AKADEMIK"]);
 
     const body = await req.json();
     const parsed = createEventSchema.safeParse(body);

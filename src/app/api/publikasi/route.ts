@@ -49,7 +49,7 @@ export async function PATCH(req: NextRequest) {
 
   try {
     const actor = await requireActor();
-    requireRole(actor, ["ADMIN_AKADEMIK", "VP_AKADEMIK", "PRINCIPAL", "HEAD_LEVEL"]);
+    requireRole(actor, ["ADMIN_AKADEMIK"]);
 
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");

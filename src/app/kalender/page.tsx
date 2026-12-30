@@ -137,14 +137,10 @@ export default function KalenderWorkspacePage() {
     academicYear?.status === "APPROVED" || academicYear?.status === "ARCHIVED";
 
   const canMutate =
-    !isLocked &&
-    actor !== null &&
-    ["ADMIN_AKADEMIK", "VP_AKADEMIK", "HEAD_LEVEL"].includes(actor.role);
+    !isLocked && actor !== null && actor.role === "ADMIN_AKADEMIK";
 
   const canDelete =
-    !isLocked &&
-    actor !== null &&
-    ["ADMIN_AKADEMIK", "VP_AKADEMIK"].includes(actor.role);
+    !isLocked && actor !== null && actor.role === "ADMIN_AKADEMIK";
 
   const liveDrawerConflicts = useMemo(() => {
     if (!drawerOpen || !formStartDate || !formEndDate) return [];

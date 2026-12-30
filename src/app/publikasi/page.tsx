@@ -93,9 +93,7 @@ export default function PublikasiPage() {
     }
   }
 
-  const canManageDist =
-    actor !== null &&
-    ["ADMIN_AKADEMIK", "VP_AKADEMIK", "PRINCIPAL", "HEAD_LEVEL"].includes(actor.role);
+  const canManageDist = actor !== null && actor.role === "ADMIN_AKADEMIK";
 
   return (
     <AppShell onActorChange={setActor}>

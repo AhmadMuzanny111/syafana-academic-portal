@@ -97,7 +97,7 @@ export async function POST(req: NextRequest) {
     let summary = "";
 
     if (action === "SUBMIT_TO_REVIEW") {
-      requireRole(actor, ["ADMIN_AKADEMIK", "HEAD_LEVEL"]);
+      requireRole(actor, ["ADMIN_AKADEMIK"]);
       if (academicYear.status !== "DRAFT" && academicYear.status !== "REJECTED") {
         throw new GuardError(
           `Tidak dapat mengajukan ke Review Guru dari status ${academicYear.status}.`,
@@ -109,7 +109,7 @@ export async function POST(req: NextRequest) {
       rejectionNote = null;
       summary = "Mengajukan draf kalender ke tahap Review Guru & Head Level.";
     } else if (action === "SUBMIT_TO_VP") {
-      requireRole(actor, ["HEAD_LEVEL", "VP_AKADEMIK", "ADMIN_AKADEMIK"]);
+      requireRole(actor, ["HEAD_LEVEL"]);
       if (academicYear.status !== "REVIEW_GURU") {
         throw new GuardError(
           `Kalender harus berada pada tahap Review Guru sebelum diajukan ke VP Akademik.`,
@@ -120,7 +120,7 @@ export async function POST(req: NextRequest) {
       nextStatus = "PENGAJUAN_VP";
       summary = "Mengajukan kalender tervalidasi ke VP Akademik & Yayasan untuk pengesahan.";
     } else if (action === "APPROVE") {
-      requireRole(actor, ["YAYASAN", "PRINCIPAL"]);
+      requireRole(actor, ["YAYASAN"]);
       if (academicYear.status !== "PENGAJUAN_VP") {
         throw new GuardError(
           "Pengesahan Yayasan hanya dapat dilakukan setelah tahap Pengajuan VP.",
@@ -135,7 +135,7 @@ export async function POST(req: NextRequest) {
       auditAction = "CALENDAR_APPROVED";
       summary = `Mengesahkan Kalender Akademik ${academicYear.code} (${academicYear.version}) menjadi APPROVED & terkunci read-only.`;
     } else if (action === "REJECT") {
-      requireRole(actor, ["YAYASAN", "PRINCIPAL", "VP_AKADEMIK"]);
+      requireRole(actor, ["YAYASAN"]);
       if (!note || note.length < 5) {
         throw new GuardError(
           "Catatan revisi wajib diisi minimal 5 karakter saat menolak pengajuan.",
@@ -149,7 +149,7 @@ export async function POST(req: NextRequest) {
       auditAction = "CALENDAR_REJECTED";
       summary = `Mengembalikan draf kalender dengan catatan revisi: "${note}"`;
     } else if (action === "POLICY_REVISION") {
-      requireRole(actor, ["YAYASAN", "VP_AKADEMIK"]);
+      requireRole(actor, ["VP_AKADEMIK"]);
       if (academicYear.status !== "APPROVED") {
         throw new GuardError(
           "Policy Revision hanya berlaku untuk kalender berstatus APPROVED.",

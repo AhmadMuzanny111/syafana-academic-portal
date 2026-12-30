@@ -70,7 +70,7 @@ export async function PATCH(
 
   try {
     const actor = await requireActor();
-    requireRole(actor, ["ADMIN_AKADEMIK", "HEAD_LEVEL", "VP_AKADEMIK", "PRINCIPAL"]);
+    requireRole(actor, ["HEAD_LEVEL"]);
     const { id } = await context.params;
 
     const existing = await prisma.reviewThread.findUnique({ where: { id } });

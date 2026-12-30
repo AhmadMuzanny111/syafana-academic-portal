@@ -199,57 +199,77 @@ export default function ApprovalPage() {
           )}
 
           <div className="pt-4 border-t border-stone-200 flex flex-wrap items-center gap-3">
-            {(academicYear?.status === "DRAFT" || academicYear?.status === "REJECTED") && (
-              <button
-                type="button"
-                onClick={() => runAction("SUBMIT_TO_REVIEW")}
-                className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold"
-              >
-                Ajukan Tinjauan
-              </button>
-            )}
-
-            {academicYear?.status === "REVIEW_GURU" && (
-              <button
-                type="button"
-                onClick={() => runAction("SUBMIT_TO_VP")}
-                className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold"
-              >
-                Ajukan ke Wakil Kepala
-              </button>
-            )}
-
-            {academicYear?.status === "PENGAJUAN_VP" && (
-              <>
+            {(academicYear?.status === "DRAFT" || academicYear?.status === "REJECTED") &&
+              (actor?.role === "ADMIN_AKADEMIK" ? (
                 <button
                   type="button"
-                  onClick={() => setConfirmApproveOpen(true)}
-                  className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-2"
+                  onClick={() => runAction("SUBMIT_TO_REVIEW")}
+                  className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold"
                 >
-                  <Lock className="w-4 h-4" />
-                  <span>Sahkan & Kunci</span>
+                  Ajukan Tinjauan
                 </button>
+              ) : (
+                <span className="text-sm text-[#64748B]">
+                  Menunggu Admin Akademik mengajukan draf ke tahap Tinjauan.
+                </span>
+              ))}
+
+            {academicYear?.status === "REVIEW_GURU" &&
+              (actor?.role === "HEAD_LEVEL" ? (
                 <button
                   type="button"
-                  onClick={() => setShowRejectBox((v) => !v)}
-                  className="min-h-[44px] px-5 rounded-[8px] border border-[#B91C1C] text-[#B91C1C] hover:bg-[#FEF2F2] text-sm font-semibold inline-flex items-center gap-2"
+                  onClick={() => runAction("SUBMIT_TO_VP")}
+                  className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold"
                 >
-                  <XCircle className="w-4 h-4" />
-                  <span>Tolak</span>
+                  Ajukan ke Wakil Kepala
                 </button>
-              </>
-            )}
+              ) : (
+                <span className="text-sm text-[#64748B]">
+                  Menunggu Head Level mengajukan draf ke VP Akademik.
+                </span>
+              ))}
 
-            {academicYear?.status === "APPROVED" && (
-              <button
-                type="button"
-                onClick={() => runAction("POLICY_REVISION")}
-                className="min-h-[44px] px-5 rounded-[8px] bg-[#B91C1C] hover:bg-[#B91C1C] text-white text-sm font-semibold inline-flex items-center gap-2"
-              >
-                <RotateCcw className="w-4 h-4" />
-                <span>Revisi Kebijakan</span>
-              </button>
-            )}
+            {academicYear?.status === "PENGAJUAN_VP" &&
+              (actor?.role === "YAYASAN" ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmApproveOpen(true)}
+                    className="min-h-[44px] px-5 rounded-[8px] bg-[#0B2545] hover:bg-[#133863] text-white text-sm font-semibold inline-flex items-center gap-2"
+                  >
+                    <Lock className="w-4 h-4" />
+                    <span>Sahkan & Kunci</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowRejectBox((v) => !v)}
+                    className="min-h-[44px] px-5 rounded-[8px] border border-[#B91C1C] text-[#B91C1C] hover:bg-[#FEF2F2] text-sm font-semibold inline-flex items-center gap-2"
+                  >
+                    <XCircle className="w-4 h-4" />
+                    <span>Tolak</span>
+                  </button>
+                </>
+              ) : (
+                <span className="text-sm text-[#64748B]">
+                  Menunggu keputusan akhir (Sahkan atau Tolak) dari Yayasan.
+                </span>
+              ))}
+
+            {academicYear?.status === "APPROVED" &&
+              (actor?.role === "VP_AKADEMIK" ? (
+                <button
+                  type="button"
+                  onClick={() => runAction("POLICY_REVISION")}
+                  className="min-h-[44px] px-5 rounded-[8px] bg-[#B91C1C] hover:bg-[#991B1B] text-white text-sm font-semibold inline-flex items-center gap-2"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  <span>Revisi Kebijakan</span>
+                </button>
+              ) : (
+                <span className="text-sm text-[#64748B]">
+                  Kalender terkunci (Approved). Revisi kebijakan hanya dapat dibuka oleh VP Akademik.
+                </span>
+              ))}
           </div>
 
           {confirmApproveOpen && (

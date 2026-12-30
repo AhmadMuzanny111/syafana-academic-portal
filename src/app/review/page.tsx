@@ -142,9 +142,7 @@ export default function ReviewPage() {
     }
   }
 
-  const canResolve =
-    actor !== null &&
-    ["ADMIN_AKADEMIK", "HEAD_LEVEL", "VP_AKADEMIK", "PRINCIPAL"].includes(actor.role);
+  const canResolve = actor !== null && actor.role === "HEAD_LEVEL";
 
   function canDeleteThread(t: ThreadItem) {
     if (!actor) return false;
