@@ -218,7 +218,7 @@ export default function DashboardOverviewPage() {
             </div>
           </section>
 
-          {/* Kurikulum SMP Syafana — Natural School Copy */}
+          {/* Kurikulum Secondary Syafana — Natural School Copy */}
           <section className="border-t border-stone-300/90 pt-10 space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
@@ -226,7 +226,7 @@ export default function DashboardOverviewPage() {
                   Program Belajar
                 </div>
                 <h2 className="font-editorial text-2xl sm:text-3xl font-bold text-[#0B2545] mt-1">
-                  Kurikulum SMP Syafana
+                  Kurikulum Secondary Syafana
                 </h2>
               </div>
               <p className="text-sm text-[#64748B]">
