@@ -229,9 +229,6 @@ export default function DashboardOverviewPage() {
                   Kurikulum Secondary Syafana
                 </h2>
               </div>
-              <p className="text-sm text-[#64748B]">
-                Kelas 7 sampai Kelas 9
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
